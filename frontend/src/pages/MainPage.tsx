@@ -1,5 +1,7 @@
 import {useCharacter} from '@/context/CharacterContext';
+import {useVtm} from '@/context/VtmContext';
 import {Card} from '@/components/common/Card';
+import {VtmCharacterSheet} from '@/components/vtm/VtmCharacterSheet';
 import {CharacterHeader} from '@/components/character/CharacterHeader';
 import {AbilityScore} from '@/components/character/AbilityScore';
 import {SavingThrows} from '@/components/character/SavingThrows';
@@ -15,6 +17,11 @@ import styles from './MainPage.module.css';
 
 export function MainPage() {
   const {currentCharacter, loading} = useCharacter();
+  const vtm = useVtm();
+
+  if (vtm.currentCharacter) {
+    return <VtmCharacterSheet/>;
+  }
 
   if (loading && !currentCharacter) {
     return <div className={styles.loading}>Loading character...</div>;

@@ -1,5 +1,7 @@
 package dev.ushki.livedndlist.dto.vtm.response;
 
+import dev.ushki.livedndlist.entity.vtm.VtmAttributes;
+import dev.ushki.livedndlist.entity.vtm.VtmSkills;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -41,6 +43,12 @@ public class VtmCharacterResponse {
 
   @Schema(description = "Blood potency", example = "2")
   private Integer bloodPotency;
+
+  @Schema(description = "VtM attributes (dot ratings 0-5)")
+  private VtmAttributes attributes;
+
+  @Schema(description = "VtM skills (dot ratings 0-5)")
+  private VtmSkills skills;
 
   @Schema(description = "Id of the character's clan", example = "1")
   private Long clanId;

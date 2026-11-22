@@ -4,6 +4,7 @@ import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom';
 import {AuthProvider, useAuth} from './context/AuthContext';
 import {ThemeProvider} from './context/ThemeContext';
 import {CharacterProvider} from './context/CharacterContext';
+import {VtmProvider} from './context/VtmContext';
 import {Layout} from './components/layout/Layout';
 import {MainPage} from './pages/MainPage';
 import {AuthPage} from './pages/AuthPage';
@@ -49,7 +50,9 @@ function App() {
         <ThemeProvider>
           <AuthProvider>
             <CharacterProvider>
-              <AppRoutes/>
+              <VtmProvider>
+                <AppRoutes/>
+              </VtmProvider>
             </CharacterProvider>
           </AuthProvider>
         </ThemeProvider>

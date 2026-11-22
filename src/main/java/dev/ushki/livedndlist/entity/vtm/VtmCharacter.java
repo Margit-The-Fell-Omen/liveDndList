@@ -1,6 +1,7 @@
 package dev.ushki.livedndlist.entity.vtm;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -73,6 +74,14 @@ public class VtmCharacter {
 
   @Column(name = "blood_potency")
   private Integer bloodPotency;
+
+  @Builder.Default
+  @Embedded
+  private VtmAttributes attributes = new VtmAttributes();
+
+  @Builder.Default
+  @Embedded
+  private VtmSkills skills = new VtmSkills();
 
   @Column(name = "created_at", nullable = false)
   private LocalDateTime createdAt;

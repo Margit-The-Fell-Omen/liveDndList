@@ -410,6 +410,7 @@ public class CharacterMapper {
     return CharacterSummaryResponse.builder()
         .id(character.getId())
         .name(character.getName())
+        .characterType(character.getCharacterType())
         .raceKey(character.getRace() != null ? character.getRace().getKey() : null)
         .classDisplay(classDisplay)
         .totalLevel(totalLevel)

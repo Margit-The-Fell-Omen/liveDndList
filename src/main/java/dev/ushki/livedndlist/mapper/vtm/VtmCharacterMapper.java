@@ -5,6 +5,7 @@ import dev.ushki.livedndlist.dto.vtm.response.DisciplineDotsResponse;
 import dev.ushki.livedndlist.dto.vtm.response.MortalMaskResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmCharacterResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmPowerResponse;
+import dev.ushki.livedndlist.entity.vtm.VtmAttributes;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacter;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacterDiscipline;
 import dev.ushki.livedndlist.entity.vtm.VtmClan;
@@ -12,6 +13,7 @@ import dev.ushki.livedndlist.entity.vtm.VtmChronicle;
 import dev.ushki.livedndlist.entity.vtm.VtmDiscipline;
 import dev.ushki.livedndlist.entity.vtm.VtmMortalMask;
 import dev.ushki.livedndlist.entity.vtm.VtmPredatorType;
+import dev.ushki.livedndlist.entity.vtm.VtmSkills;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterDisciplineRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmDisciplineRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmMortalMaskRepository;
@@ -47,6 +49,8 @@ public class VtmCharacterMapper {
         .generation(request.getGeneration())
         .humanity(request.getHumanity())
         .bloodPotency(request.getBloodPotency())
+        .attributes(request.getAttributes() != null ? request.getAttributes() : new VtmAttributes())
+        .skills(request.getSkills() != null ? request.getSkills() : new VtmSkills())
         .build();
   }
 
@@ -95,6 +99,8 @@ public class VtmCharacterMapper {
         .generation(character.getGeneration())
         .humanity(character.getHumanity())
         .bloodPotency(character.getBloodPotency())
+        .attributes(character.getAttributes())
+        .skills(character.getSkills())
         .clanId(character.getClan() != null ? character.getClan().getId() : null)
         .clanName(character.getClan() != null ? character.getClan().getName() : null)
         .predatorTypeId(

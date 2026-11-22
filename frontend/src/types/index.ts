@@ -384,6 +384,7 @@ export interface CharacterSummary {
   maxHitPoints: number;
   portraitUrl?: string;
   updatedAt: string;
+  characterType?: CharacterType;
 }
 
 
@@ -605,4 +606,186 @@ export interface PublicCharacterResponse {
   characterType: CharacterType;
   dndCharacter?: Character;
   vtmCharacter?: Record<string, unknown>;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// VAMPIRE: THE MASQUERADE 5TH EDITION (VTM5) TYPES
+// ═══════════════════════════════════════════════════════════════
+
+export type VtmChronicleStatus =
+    | 'PLANNED' | 'ACTIVE' | 'ON_HOLD' | 'COMPLETED' | 'ARCHIVED';
+
+export type VtmDisciplineType = 'PHYSICAL' | 'MENTAL' | 'SOCIAL';
+
+export interface VtmClan {
+  id: number;
+  name: string;
+  description?: string;
+  curse?: string;
+  compulsion?: string;
+  sourcebook?: string;
+}
+
+export interface VtmDiscipline {
+  id: number;
+  name: string;
+  description?: string;
+  disciplineType: VtmDisciplineType;
+  sourcebook?: string;
+}
+
+export interface VtmPower {
+  id: number;
+  name: string;
+  description?: string;
+  level: number;
+  amalgam?: string | null;
+  prerequisite?: string | null;
+  disciplineId?: number;
+  disciplineName?: string;
+}
+
+export interface VtmPredatorType {
+  id: number;
+  name: string;
+  description?: string;
+  grantedSpecialty?: string;
+  sourcebook?: string;
+}
+
+export interface VtmMortalMask {
+  id: number;
+  mortalName: string;
+  occupation?: string;
+  coverStory?: string;
+  description?: string;
+}
+
+export interface VtmDisciplineDots {
+  disciplineId: number;
+  disciplineName: string;
+  disciplineType: VtmDisciplineType;
+  dots: number;
+  powers: VtmPower[];
+}
+
+export interface VtmAttributes {
+  strength: number;
+  dexterity: number;
+  stamina: number;
+  charisma: number;
+  manipulation: number;
+  composure: number;
+  intelligence: number;
+  wits: number;
+  resolve: number;
+}
+
+export interface VtmSkills {
+  athletics: number;
+  brawl: number;
+  craft: number;
+  drive: number;
+  firearms: number;
+  larceny: number;
+  melee: number;
+  stealth: number;
+  survival: number;
+  animalKen: number;
+  etiquette: number;
+  insight: number;
+  intimidation: number;
+  leadership: number;
+  performance: number;
+  persuasion: number;
+  streetwise: number;
+  subterfuge: number;
+  academics: number;
+  awareness: number;
+  finance: number;
+  investigation: number;
+  medicine: number;
+  occult: number;
+  politics: number;
+  science: number;
+  technology: number;
+}
+
+export interface VtmCharacter {
+  id: number;
+  chronicleId: number;
+  name: string;
+  concept?: string;
+  ambition?: string;
+  desire?: string;
+  generation?: number;
+  humanity?: number;
+  bloodPotency?: number;
+  attributes?: VtmAttributes;
+  skills?: VtmSkills;
+  clanId?: number;
+  clanName?: string;
+  predatorTypeId?: number;
+  predatorTypeName?: string;
+  disciplines: VtmDisciplineDots[];
+  mask?: VtmMortalMask | null;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface VtmChronicleSummary {
+  id: number;
+  title: string;
+  startDate?: string;
+  status: VtmChronicleStatus;
+  characterCount: number;
+}
+
+export interface VtmChronicle {
+  id: number;
+  playerUsername: string;
+  title: string;
+  description?: string;
+  setting?: string;
+  startDate?: string;
+  status: VtmChronicleStatus;
+  characterCount: number;
+}
+
+export interface VtmCharacterRequest {
+  clanId: number;
+  predatorTypeId: number;
+  name: string;
+  concept?: string;
+  ambition?: string;
+  desire?: string;
+  generation?: number;
+  humanity?: number;
+  bloodPotency?: number;
+  attributes?: VtmAttributes;
+  skills?: VtmSkills;
+}
+
+export interface VtmChronicleRequest {
+  title: string;
+  description?: string;
+  setting?: string;
+  startDate?: string;
+  status?: VtmChronicleStatus;
+}
+
+export interface VtmDisciplineAssignmentRequest {
+  disciplineId: number;
+  dots: number;
+}
+
+export interface VtmDotsUpdateRequest {
+  dots: number;
+}
+
+export interface VtmMortalMaskRequest {
+  mortalName: string;
+  occupation?: string;
+  coverStory?: string;
+  description?: string;
 }

@@ -112,6 +112,12 @@ public class VtmCharacterService {
     if (request.getBloodPotency() != null) {
       character.setBloodPotency(request.getBloodPotency());
     }
+    if (request.getAttributes() != null) {
+      character.setAttributes(request.getAttributes());
+    }
+    if (request.getSkills() != null) {
+      character.setSkills(request.getSkills());
+    }
 
     VtmCharacter saved = characterRepository.save(character);
     return characterMapper.toResponse(saved);

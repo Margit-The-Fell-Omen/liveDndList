@@ -1,5 +1,7 @@
 package dev.ushki.livedndlist.dto.vtm.request;
 
+import dev.ushki.livedndlist.entity.vtm.VtmAttributes;
+import dev.ushki.livedndlist.entity.vtm.VtmSkills;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -52,4 +54,10 @@ public class VtmCharacterRequest {
   @Max(value = 10, message = "Blood potency must be at most 10")
   @Schema(description = "Blood potency", example = "2")
   private Integer bloodPotency;
+
+  @Schema(description = "VtM attributes (dot ratings 0-5)")
+  private VtmAttributes attributes;
+
+  @Schema(description = "VtM skills (dot ratings 0-5)")
+  private VtmSkills skills;
 }

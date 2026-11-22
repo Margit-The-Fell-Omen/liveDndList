@@ -1,13 +1,19 @@
 import {useCharacter} from '@/context/CharacterContext';
+import {useVtm} from '@/context/VtmContext';
 import {Button} from '@/components/common/Button';
 import {ConfirmModal} from '@/components/common/Modal';
 import {CreateCharacterModal} from '@/components/character/CreateCharacterModal';
+import {CreateVtmCharacterModal} from '@/components/vtm/CreateVtmCharacterModal';
 import {useState} from 'react';
-import {getRaceDisplayName} from '@/utils/races';
+import {getRaceDisplayName, is2024Race} from '@/utils/races';
+import type {VtmCharacter} from '@/types';
 import styles from './Sidebar.module.css';
+
+type DeleteKind = 'dnd' | 'vtm' | null;
 
 interface DeleteModalState {
   open: boolean;
+  kind: DeleteKind;
   id: number | null;
 }
 
@@ -16,6 +22,8 @@ interface SidebarProps {
   setIsExpanded: (isExpanded: boolean) => void;
   isDesktop: boolean;
 }
+
+const initialFor = (name: string) => name.trim().charAt(0).toUpperCase() || '?';
 
 export function Sidebar({isExpanded, setIsExpanded, isDesktop}: SidebarProps) {
   const {
@@ -26,15 +34,40 @@ export function Sidebar({isExpanded, setIsExpanded, isDesktop}: SidebarProps) {
     selectCharacter,
     deleteCharacter,
   } = useCharacter();
+  const vtm = useVtm();
 
-  const [deleteModal, setDeleteModal] = useState<DeleteModalState>({open: false, id: null});
+  const [deleteModal, setDeleteModal] = useState<DeleteModalState>(
+      {open: false, kind: null, id: null});
   const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false);
+  const [isCreateVtmOpen, setIsCreateVtmOpen] = useState<boolean>(false);
+
+  const is2024Character = (character: typeof characters[number]): boolean => {
+    if (character.characterType) {
+      return character.characterType === 'DND24';
+    }
+    return is2024Race(races, character.raceKey);
+  };
+
+  const dnd14 = characters.filter(character => !is2024Character(character));
+  const dnd24 = characters.filter(character => is2024Character(character));
+
+  const vtmChroniclesWithCharacters = vtm.chronicles.filter(chronicle =>
+      vtm.characters.some(character => character.chronicleId === chronicle.id));
+
+  const knownChronicleIds = new Set(vtm.chronicles.map(chronicle => chronicle.id));
+  const orphanVtmCharacters = vtm.characters.filter(
+      character => !knownChronicleIds.has(character.chronicleId));
 
   const handleDeleteConfirm = async (): Promise<void> => {
     if (deleteModal.id !== null) {
-      await deleteCharacter(deleteModal.id);
+      if (deleteModal.kind === 'dnd') {
+        await deleteCharacter(deleteModal.id);
+      } else if (deleteModal.kind === 'vtm') {
+        const target = vtm.characters.find(c => c.id === deleteModal.id);
+        if (target) await vtm.deleteCharacter(target);
+      }
     }
-    setDeleteModal({open: false, id: null});
+    setDeleteModal({open: false, kind: null, id: null});
   };
 
   const handleMouseEnter = () => {
@@ -45,12 +78,102 @@ export function Sidebar({isExpanded, setIsExpanded, isDesktop}: SidebarProps) {
     if (isDesktop) setIsExpanded(false);
   };
 
-  const handleSelect = (id: number) => {
+  const handleSelectDnd = (id: number) => {
+    vtm.clearCurrent();
     selectCharacter(id);
     if (!isDesktop) setIsExpanded(false);
   };
 
-  const initialFor = (name: string) => name.trim().charAt(0).toUpperCase() || '?';
+  const handleSelectVtm = (id: number) => {
+    vtm.selectCharacter(id);
+    if (!isDesktop) setIsExpanded(false);
+  };
+
+  const renderDndItem = (character: typeof characters[number]) => {
+    const isActive = !vtm.currentCharacter && currentCharacter?.id === character.id;
+    const raceDisplay = getRaceDisplayName(races, character.raceKey);
+    const metaParts = [raceDisplay, character.classDisplay].filter(Boolean);
+
+    return (
+        <div
+            key={`dnd-${character.id}`}
+            className={`${styles.characterItem} ${isActive ? styles.active : ''}`}
+        >
+          <button
+              className={styles.characterButton}
+              onClick={() => handleSelectDnd(character.id)}
+          >
+            <div className={styles.characterAvatar}>{initialFor(character.name)}</div>
+            <div className={styles.characterInfo}>
+              <span className={styles.characterName}>{character.name}</span>
+              <span className={styles.characterMeta}>
+                {metaParts.join(' • ') || 'Level ' + character.totalLevel}
+              </span>
+            </div>
+          </button>
+          <button
+              className={styles.deleteButton}
+              onClick={() => setDeleteModal({open: true, kind: 'dnd', id: character.id})}
+              aria-label={`Delete ${character.name}`}
+          >
+            🗑️
+          </button>
+        </div>
+    );
+  };
+
+  const renderVtmItem = (character: VtmCharacter) => {
+    const isActive = vtm.currentCharacter?.id === character.id;
+    const metaParts = [character.clanName, character.predatorTypeName].filter(Boolean);
+
+    return (
+        <div
+            key={`vtm-${character.id}`}
+            className={`${styles.characterItem} ${styles.vtmItem} ${isActive ? styles.active : ''}`}
+        >
+          <button
+              className={styles.characterButton}
+              onClick={() => handleSelectVtm(character.id)}
+          >
+            <div className={`${styles.characterAvatar} ${styles.vtmAvatar}`}>
+              {initialFor(character.name)}
+            </div>
+            <div className={styles.characterInfo}>
+              <span className={styles.characterName}>{character.name}</span>
+              <span className={styles.characterMeta}>
+                {metaParts.join(' • ') || 'Vampire'}
+              </span>
+            </div>
+          </button>
+          <button
+              className={styles.deleteButton}
+              onClick={() => setDeleteModal({open: true, kind: 'vtm', id: character.id})}
+              aria-label={`Delete ${character.name}`}
+          >
+            🗑️
+          </button>
+        </div>
+    );
+  };
+
+  const railDnd = characters;
+  const railVtm = vtm.characters;
+
+  const isDndActive = !vtm.currentCharacter;
+  const isVtmActive = (id: number) => vtm.currentCharacter?.id === id;
+
+  const deleteTitle = deleteModal.kind === 'vtm' ? 'Delete Vampire' : 'Delete Character';
+  const deleteMessage = deleteModal.kind === 'vtm'
+      ? 'Are you sure you want to delete this vampire? This action cannot be undone.'
+      : 'Are you sure you want to delete this character? This action cannot be undone.';
+
+  const openDndCreate = () => {
+    vtm.clearCurrent();
+    setIsCreateModalOpen(true);
+  };
+  const openVtmCreate = () => {
+    setIsCreateVtmOpen(true);
+  };
 
   return (
       <>
@@ -63,29 +186,52 @@ export function Sidebar({isExpanded, setIsExpanded, isDesktop}: SidebarProps) {
             <button
                 type="button"
                 className={styles.railCreateButton}
-                onClick={() => setIsCreateModalOpen(true)}
-                title="Create new character"
-                aria-label="Create new character"
+                onClick={openDndCreate}
+                title="Create new D&D character"
+                aria-label="Create new D&D character"
                 disabled={loading}
             >
               +
             </button>
+            <button
+                type="button"
+                className={`${styles.railCreateButton} ${styles.railCreateVtm}`}
+                onClick={openVtmCreate}
+                title="Create new vampire"
+                aria-label="Create new vampire"
+                disabled={vtm.loading}
+            >
+              V
+            </button>
             <div className={styles.railList}>
-              {characters.map(character => {
-                const isActive = currentCharacter?.id === character.id;
+              {railDnd.map(character => {
+                const isActive = isDndActive && currentCharacter?.id === character.id;
                 const raceDisplay = getRaceDisplayName(races, character.raceKey);
-                const tooltip = [
-                  character.name,
-                  raceDisplay,
-                  character.classDisplay,
-                ].filter(Boolean).join(' — ');
-
+                const tooltip = [character.name, raceDisplay, character.classDisplay]
+                    .filter(Boolean).join(' — ');
                 return (
                     <button
-                        key={character.id}
+                        key={`rail-dnd-${character.id}`}
                         type="button"
                         className={`${styles.railAvatar} ${isActive ? styles.railAvatarActive : ''}`}
-                        onClick={() => handleSelect(character.id)}
+                        onClick={() => handleSelectDnd(character.id)}
+                        title={tooltip}
+                        aria-label={tooltip}
+                    >
+                      {initialFor(character.name)}
+                    </button>
+                );
+              })}
+              {railVtm.length > 0 && <div className={styles.railDivider}/>}
+              {railVtm.map(character => {
+                const tooltip = [character.name, character.clanName, character.predatorTypeName]
+                    .filter(Boolean).join(' — ');
+                return (
+                    <button
+                        key={`rail-vtm-${character.id}`}
+                        type="button"
+                        className={`${styles.railAvatar} ${styles.vtmAvatar} ${isVtmActive(character.id) ? styles.railAvatarActive : ''}`}
+                        onClick={() => handleSelectVtm(character.id)}
                         title={tooltip}
                         aria-label={tooltip}
                     >
@@ -105,51 +251,78 @@ export function Sidebar({isExpanded, setIsExpanded, isDesktop}: SidebarProps) {
                   variant="primary"
                   size="small"
                   fullWidth
-                  onClick={() => setIsCreateModalOpen(true)}
+                  onClick={openDndCreate}
                   disabled={loading}
               >
-                + New Character
+                + D&D Character
+              </Button>
+              <Button
+                  variant="secondary"
+                  size="small"
+                  fullWidth
+                  onClick={openVtmCreate}
+                  disabled={vtm.loading}
+              >
+                + Vampire
               </Button>
             </div>
-            <nav className={styles.characterList}>
-              {characters.length === 0 && !loading ? (
-                  <p className={styles.emptyMessage}>No characters yet.</p>
-              ) : (
-                  characters.map(character => {
-                    const isActive = currentCharacter?.id === character.id;
-                    const raceDisplay = getRaceDisplayName(races, character.raceKey);
-                    const metaParts = [raceDisplay, character.classDisplay].filter(Boolean);
 
-                    return (
-                        <div
-                            key={character.id}
-                            className={`${styles.characterItem} ${isActive ? styles.active : ''}`}
-                        >
-                          <button
-                              className={styles.characterButton}
-                              onClick={() => handleSelect(character.id)}
-                          >
-                            <div className={styles.characterAvatar}>
-                              {initialFor(character.name)}
-                            </div>
-                            <div className={styles.characterInfo}>
-                              <span className={styles.characterName}>{character.name}</span>
-                              <span className={styles.characterMeta}>
-                          {metaParts.join(' • ') || 'Level ' + character.totalLevel}
-                        </span>
-                            </div>
-                          </button>
-                          <button
-                              className={styles.deleteButton}
-                              onClick={() => setDeleteModal({open: true, id: character.id})}
-                              aria-label={`Delete ${character.name}`}
-                          >
-                            🗑️
-                          </button>
-                        </div>
-                    );
-                  })
-              )}
+            <nav className={styles.characterList}>
+              <div className={styles.section}>
+                <div className={styles.sectionHeader}>
+                  <span className={styles.sectionTitle}>D&D 2014</span>
+                  <span className={styles.sectionCount}>{dnd14.length}</span>
+                </div>
+                {dnd14.length === 0 ? (
+                    <p className={styles.sectionEmpty}>No characters.</p>
+                ) : (
+                    dnd14.map(renderDndItem)
+                )}
+              </div>
+
+              <div className={styles.section}>
+                <div className={styles.sectionHeader}>
+                  <span className={styles.sectionTitle}>D&D 2024</span>
+                  <span className={styles.sectionCount}>{dnd24.length}</span>
+                </div>
+                {dnd24.length === 0 ? (
+                    <p className={styles.sectionEmpty}>No characters.</p>
+                ) : (
+                    dnd24.map(renderDndItem)
+                )}
+              </div>
+
+              <div className={styles.section}>
+                <div className={styles.sectionHeader}>
+                  <span className={styles.sectionTitle}>VTM5 — Vampire</span>
+                  <span className={`${styles.sectionCount} ${styles.vtmCount}`}>
+                    {vtm.characters.length}
+                  </span>
+                </div>
+                {vtm.loading ? (
+                    <p className={styles.sectionEmpty}>Loading...</p>
+                ) : vtm.characters.length === 0 ? (
+                    <p className={styles.sectionEmpty}>No vampires yet.</p>
+                ) : (
+                    <>
+                      {vtmChroniclesWithCharacters.map(chronicle => (
+                          <div key={`chronicle-${chronicle.id}`} className={styles.chronicleGroup}>
+                            <div className={styles.chronicleLabel}>{chronicle.title}</div>
+                            {vtm.characters
+                                .filter(character => character.chronicleId === chronicle.id)
+                                .map(renderVtmItem)}
+                          </div>
+                      ))}
+                      {orphanVtmCharacters.length > 0 && (
+                          <div className={styles.chronicleGroup}>
+                            <div className={styles.chronicleLabel}>Unfiled</div>
+                            {orphanVtmCharacters.map(renderVtmItem)}
+                          </div>
+                      )}
+                    </>
+                )}
+              </div>
+
               {loading && <p className={styles.emptyMessage}>Loading...</p>}
             </nav>
           </div>
@@ -161,16 +334,20 @@ export function Sidebar({isExpanded, setIsExpanded, isDesktop}: SidebarProps) {
 
         <ConfirmModal
             isOpen={deleteModal.open}
-            onClose={() => setDeleteModal({open: false, id: null})}
+            onClose={() => setDeleteModal({open: false, kind: null, id: null})}
             onConfirm={handleDeleteConfirm}
-            title="Delete Character"
-            message="Are you sure you want to delete this character? This action cannot be undone."
+            title={deleteTitle}
+            message={deleteMessage}
             confirmText="Delete"
             variant="danger"
         />
         <CreateCharacterModal
             isOpen={isCreateModalOpen}
             onClose={() => setIsCreateModalOpen(false)}
+        />
+        <CreateVtmCharacterModal
+            isOpen={isCreateVtmOpen}
+            onClose={() => setIsCreateVtmOpen(false)}
         />
       </>
   );

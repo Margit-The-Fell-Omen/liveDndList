@@ -19,6 +19,21 @@ import type {
   SpellResponse,
   SpellSchool,
   User,
+  VtmCharacter,
+  VtmCharacterRequest,
+  VtmChronicle,
+  VtmChronicleRequest,
+  VtmChronicleStatus,
+  VtmChronicleSummary,
+  VtmClan,
+  VtmDiscipline,
+  VtmDisciplineAssignmentRequest,
+  VtmDisciplineType,
+  VtmDotsUpdateRequest,
+  VtmMortalMask,
+  VtmMortalMaskRequest,
+  VtmPower,
+  VtmPredatorType,
 } from '@/types';
 import {
   clearAuthSession,
@@ -427,4 +442,147 @@ const buildSpellQuery = (params: SpellQueryParams): string => {
 export const spellsApi = {
   list: async (params: SpellQueryParams = {}): Promise<PageResponse<SpellResponse>> =>
       fetchWithAuth<PageResponse<SpellResponse>>(`/spells${buildSpellQuery(params)}`),
+};
+
+// ═══════════════════════════════════════════════════════════════
+// VAMPIRE: THE MASQUERADE 5E (VTM5) API
+// ═══════════════════════════════════════════════════════════════
+
+const characterPath = (chronicleId: number, characterId: number): string =>
+    `/vtm/chronicles/${chronicleId}/characters/${characterId}`;
+
+export const vtmApi = {
+  // ── Catalog ──────────────────────────────────────────────────
+  getClans: async (): Promise<VtmClan[]> =>
+      fetchWithAuth<VtmClan[]>('/vtm/catalog/clans'),
+
+  getDisciplines: async (type?: VtmDisciplineType): Promise<VtmDiscipline[]> => {
+    const query = type ? `?type=${type}` : '';
+    return fetchWithAuth<VtmDiscipline[]>(`/vtm/catalog/disciplines${query}`);
+  },
+
+  getPowers: async (disciplineId: number, level?: number): Promise<VtmPower[]> => {
+    const params = new URLSearchParams({disciplineId: String(disciplineId)});
+    if (level !== undefined) params.append('level', String(level));
+    return fetchWithAuth<VtmPower[]>(`/vtm/catalog/powers?${params.toString()}`);
+  },
+
+  getPredatorTypes: async (): Promise<VtmPredatorType[]> =>
+      fetchWithAuth<VtmPredatorType[]>('/vtm/catalog/predator-types'),
+
+  // ── Chronicles ───────────────────────────────────────────────
+  listChronicles: async (
+      params: PageParams = {}
+  ): Promise<PageResponse<VtmChronicleSummary>> =>
+      fetchWithAuth<PageResponse<VtmChronicleSummary>>(
+          `/vtm/chronicles${buildPageQuery(params)}`),
+
+  getChronicle: async (id: number): Promise<VtmChronicle> =>
+      fetchWithAuth<VtmChronicle>(`/vtm/chronicles/${id}`),
+
+  createChronicle: async (data: VtmChronicleRequest): Promise<VtmChronicle> =>
+      fetchWithAuth<VtmChronicle>('/vtm/chronicles', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+  updateChronicle: async (id: number, data: VtmChronicleRequest): Promise<VtmChronicle> =>
+      fetchWithAuth<VtmChronicle>(`/vtm/chronicles/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data),
+      }),
+
+  updateChronicleStatus: async (
+      id: number,
+      status: VtmChronicleStatus
+  ): Promise<VtmChronicle> =>
+      fetchWithAuth<VtmChronicle>(`/vtm/chronicles/${id}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({status}),
+      }),
+
+  deleteChronicle: async (id: number): Promise<void> =>
+      fetchWithAuth<void>(`/vtm/chronicles/${id}`, {method: 'DELETE'}),
+
+  // ── Characters ───────────────────────────────────────────────
+  listCharacters: async (
+      chronicleId: number,
+      params: PageParams = {}
+  ): Promise<PageResponse<VtmCharacter>> =>
+      fetchWithAuth<PageResponse<VtmCharacter>>(
+          `/vtm/chronicles/${chronicleId}/characters${buildPageQuery(params)}`),
+
+  getCharacter: async (chronicleId: number, characterId: number): Promise<VtmCharacter> =>
+      fetchWithAuth<VtmCharacter>(characterPath(chronicleId, characterId)),
+
+  createCharacter: async (
+      chronicleId: number,
+      data: VtmCharacterRequest
+  ): Promise<VtmCharacter> =>
+      fetchWithAuth<VtmCharacter>(`/vtm/chronicles/${chronicleId}/characters`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+  updateCharacter: async (
+      chronicleId: number,
+      characterId: number,
+      data: VtmCharacterRequest
+  ): Promise<VtmCharacter> =>
+      fetchWithAuth<VtmCharacter>(characterPath(chronicleId, characterId), {
+        method: 'PUT',
+        body: JSON.stringify(data),
+      }),
+
+  deleteCharacter: async (chronicleId: number, characterId: number): Promise<void> =>
+      fetchWithAuth<void>(characterPath(chronicleId, characterId), {method: 'DELETE'}),
+
+  // ── Disciplines ──────────────────────────────────────────────
+  assignDiscipline: async (
+      chronicleId: number,
+      characterId: number,
+      data: VtmDisciplineAssignmentRequest
+  ): Promise<VtmCharacter> =>
+      fetchWithAuth<VtmCharacter>(`${characterPath(chronicleId, characterId)}/disciplines`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+  updateDisciplineDots: async (
+      chronicleId: number,
+      characterId: number,
+      disciplineId: number,
+      data: VtmDotsUpdateRequest
+  ): Promise<VtmCharacter> =>
+      fetchWithAuth<VtmCharacter>(
+          `${characterPath(chronicleId, characterId)}/disciplines/${disciplineId}/dots`,
+          {method: 'PUT', body: JSON.stringify(data)}),
+
+  removeDiscipline: async (
+      chronicleId: number,
+      characterId: number,
+      disciplineId: number
+  ): Promise<void> =>
+      fetchWithAuth<void>(
+          `${characterPath(chronicleId, characterId)}/disciplines/${disciplineId}`,
+          {method: 'DELETE'}),
+
+  // ── Mortal mask ──────────────────────────────────────────────
+  getMask: async (chronicleId: number, characterId: number): Promise<VtmMortalMask | null> =>
+      fetchWithAuth<VtmMortalMask | null>(`${characterPath(chronicleId, characterId)}/mask`),
+
+  saveMask: async (
+      chronicleId: number,
+      characterId: number,
+      data: VtmMortalMaskRequest
+  ): Promise<VtmMortalMask> =>
+      fetchWithAuth<VtmMortalMask>(`${characterPath(chronicleId, characterId)}/mask`, {
+        method: 'PUT',
+        body: JSON.stringify(data),
+      }),
+
+  deleteMask: async (chronicleId: number, characterId: number): Promise<void> =>
+      fetchWithAuth<void>(`${characterPath(chronicleId, characterId)}/mask`, {
+        method: 'DELETE',
+      }),
 };

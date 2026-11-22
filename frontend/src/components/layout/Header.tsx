@@ -1,4 +1,6 @@
 import {useAuth} from '@/context/AuthContext';
+import {useCharacter} from '@/context/CharacterContext';
+import {useVtm} from '@/context/VtmContext';
 import {ThemeToggle} from '@/components/common/ThemeToggle';
 import {Button} from '@/components/common/Button';
 import DndIcon from '@assets/icons/dndIcon.svg?react';
@@ -11,6 +13,15 @@ interface HeaderProps {
 
 export function Header({isSidebarExpanded, onToggleSidebar}: HeaderProps) {
   const {user, logout} = useAuth();
+  const {currentCharacter} = useCharacter();
+  const vtm = useVtm();
+
+  const isVtmActive = Boolean(vtm.currentCharacter);
+  const title = isVtmActive
+      ? 'Vampire Sheet'
+      : currentCharacter
+          ? 'D&D Sheet'
+          : 'Character Sheet';
 
   return (
       <header className={styles.header}>
@@ -30,7 +41,7 @@ export function Header({isSidebarExpanded, onToggleSidebar}: HeaderProps) {
           <span className={styles.logoIcon}>
             <DndIcon/>
           </span>
-            <span className={styles.logoText}>D&D Sheet</span>
+            <span className={styles.logoText}>{title}</span>
           </h1>
         </div>
 

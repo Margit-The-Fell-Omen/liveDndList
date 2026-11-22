@@ -80,3 +80,17 @@ export function getRaceDisplayName(races: Race[], raceKey: string): string {
 
   return parentRace ? `${parentRace.name} — ${race.name}` : race.name;
 }
+
+/**
+ * Best-effort detection of whether a race belongs to the 2024 rules revision.
+ * Mirrors the logic used by the character wizard / header, which lacks an explicit
+ * character-level game-system field on the summary DTO.
+ */
+export function is2024Race(races: Race[], raceKey: string): boolean {
+  if (!raceKey) return false;
+
+  const race = getRaceByKey(races, raceKey);
+  const systemKey = race?.document?.gamesystem?.key?.toLowerCase() ?? '';
+
+  return systemKey.includes('2024') || raceKey.toLowerCase().includes('2024');
+}
