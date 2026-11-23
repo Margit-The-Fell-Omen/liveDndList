@@ -1,0 +1,36 @@
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-accent-primary);
+  background: transparent;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.dotFilled {
+  background-color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+}
+
+button.dot {
+  cursor: pointer;
+}
+
+button.dot:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-accent-primary) 25%, transparent);
+}
+
+button.dot:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

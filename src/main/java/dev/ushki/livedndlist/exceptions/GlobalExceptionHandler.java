@@ -1,7 +1,7 @@
 package dev.ushki.livedndlist.exceptions;
 
 import dev.ushki.livedndlist.dto.response.ApiResponse;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -65,11 +65,13 @@ public class GlobalExceptionHandler {
   @ResponseStatus(HttpStatus.BAD_REQUEST)
   public ApiResponse<Map<String, String>> handleValidationErrors(
       MethodArgumentNotValidException ex) {
-    Map<String, String> errors = new HashMap<>();
+    Map<String, String> errors = new LinkedHashMap<>();
     ex.getBindingResult().getAllErrors().forEach(error -> {
-      String fieldName = ((FieldError) error).getField();
+      String fieldName = error instanceof FieldError fieldError
+          ? fieldError.getField()
+          : error.getObjectName();
       String errorMessage = error.getDefaultMessage();
-      log.error("Validation failed: {}", ex.getMessage());
+      log.error("Validation failed for field '{}': {}", fieldName, errorMessage);
       errors.put(fieldName, errorMessage);
     });
 

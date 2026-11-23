@@ -4,6 +4,13 @@
   gap: var(--space-lg);
 }
 
+.stepBody {
+  min-height: 400px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--space-xs);
+}
+
 .section {
   display: flex;
   flex-direction: column;

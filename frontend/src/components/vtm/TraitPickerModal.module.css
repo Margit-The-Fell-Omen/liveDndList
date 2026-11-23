@@ -4,6 +4,13 @@
   gap: var(--space-md);
 }
 
+.controls {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
 .empty {
   color: var(--color-text-muted);
   font-style: italic;

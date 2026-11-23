@@ -110,6 +110,23 @@
   overflow-wrap: anywhere;
 }
 
+.traitInfoButton {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.traitInfoButton:hover .traitName {
+  color: var(--color-accent-primary);
+}
+
 .traitMeta {
   font-style: normal;
   font-size: var(--font-size-xs);
@@ -173,6 +190,18 @@
   border-radius: var(--radius-md);
   padding: var(--space-xs) var(--space-sm);
   min-width: 120px;
+}
+
+.chipButton {
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.chipButton:hover {
+  border-color: var(--color-accent-primary);
 }
 
 .chipLabel {
@@ -462,6 +491,22 @@
   gap: var(--space-sm);
 }
 
+.attributeList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.attributeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-tertiary);
+}
+
 .attributeTile {
   display: flex;
   flex-direction: column;
@@ -477,7 +522,7 @@
   font-weight: 600;
   text-transform: uppercase;
   color: var(--color-text-secondary);
-  text-align: center;
+  text-align: left;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }

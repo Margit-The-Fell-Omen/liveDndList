@@ -20,6 +20,9 @@ import type {
   VtmSkills,
 } from '@/types';
 import styles from './VtmCharacterSheet.module.css';
+import {VtmDotRating} from './VtmDotRating';
+import {VtmInfoModal} from './VtmInfoModal';
+import {clampInt} from './vtmOptions';
 
 const DOT_VALUES = [1, 2, 3, 4, 5];
 
@@ -184,16 +187,33 @@ const SKILL_GROUPS: {
   },
 ];
 
-const clampRating = (raw: string): number => {
-  const parsed = parseInt(raw, 10);
-  if (Number.isNaN(parsed)) return 0;
-  return Math.min(5, Math.max(0, parsed));
+const NUMBER_BOUNDS: Record<
+  'generation' | 'humanity' | 'bloodPotency',
+  { min: number; max?: number }
+> = {
+  generation: {min: 1, max: 16},
+  humanity: {min: 0, max: 10},
+  bloodPotency: {min: 0, max: 10},
+};
+
+const EXTRA_BOUNDS: Record<
+  'experience' | 'health' | 'willpower' | 'hunger',
+  { min: number; max?: number }
+> = {
+  experience: {min: 0},
+  health: {min: 0},
+  willpower: {min: 0},
+  hunger: {min: 0, max: 5},
 };
 
 export function VtmCharacterSheet() {
   const {
     currentCharacter,
     chronicles,
+    clans,
+    predatorTypes,
+    merits,
+    flaws,
     saving,
     updateCharacter,
     updateDisciplineDots,
@@ -223,6 +243,12 @@ export function VtmCharacterSheet() {
   const [traitModal, setTraitModal] = useState<{open: boolean; kind: 'merit' | 'flaw'}>(
       {open: false, kind: 'merit'});
   const [isTouchstoneModalOpen, setIsTouchstoneModalOpen] = useState(false);
+
+  const [infoClanId, setInfoClanId] = useState<number | null>(null);
+  const [infoPredatorId, setInfoPredatorId] = useState<number | null>(null);
+  const [infoMeritId, setInfoMeritId] = useState<number | null>(null);
+  const [infoFlawId, setInfoFlawId] = useState<number | null>(null);
+  const [infoTouchstoneId, setInfoTouchstoneId] = useState<number | null>(null);
 
   useEffect(() => {
     if (!currentCharacter) return;
@@ -256,6 +282,20 @@ export function VtmCharacterSheet() {
   const chronicle = chronicles.find(c => c.id === currentCharacter.chronicleId);
   const chronicleTitle = chronicle?.title ?? 'Chronicle';
 
+  const infoClan = clans.find(clan => clan.id === infoClanId);
+  const infoPredator = predatorTypes.find(predator => predator.id === infoPredatorId);
+  const infoMerit = merits.find(merit => merit.id === infoMeritId);
+  const infoFlaw = flaws.find(flaw => flaw.id === infoFlawId);
+  const infoTouchstone = infoTouchstoneId !== null
+      ? (currentCharacter.touchstones ?? []).find(t => t.id === infoTouchstoneId)
+      : undefined;
+  const assignedMerit = infoMeritId !== null
+      ? (currentCharacter.merits ?? []).find(m => m.meritId === infoMeritId)
+      : undefined;
+  const assignedFlaw = infoFlawId !== null
+      ? (currentCharacter.flaws ?? []).find(f => f.flawId === infoFlawId)
+      : undefined;
+
   const handleTextChange = (
       key: 'name' | 'concept' | 'ambition' | 'desire',
       raw: string,
@@ -270,11 +310,10 @@ export function VtmCharacterSheet() {
       raw: string,
       setter: (value: string) => void,
   ) => {
-    setter(raw);
-    const parsed = parseInt(raw, 10);
-    if (!Number.isNaN(parsed)) {
-      debouncedUpdate({[key]: parsed});
-    }
+    const bounds = NUMBER_BOUNDS[key];
+    const clamped = clampInt(parseInt(raw, 10), bounds.min, bounds.max);
+    setter(String(clamped));
+    debouncedUpdate({[key]: clamped});
   };
 
   const handleText = (key: 'name' | 'concept' | 'ambition' | 'desire') =>
@@ -298,19 +337,17 @@ export function VtmCharacterSheet() {
         handleNumberChange(key, event.target.value, setters[key]);
       };
 
-  const handleAttributeChange = (key: keyof VtmAttributes) =>
-      (event: ChangeEvent<HTMLInputElement>) => {
-        const next = {...attributesDraft, [key]: clampRating(event.target.value)};
-        setAttributesDraft(next);
-        debouncedUpdate({attributes: next});
-      };
+  const updateAttribute = (key: keyof VtmAttributes, value: number) => {
+    const next = {...attributesDraft, [key]: value};
+    setAttributesDraft(next);
+    debouncedUpdate({attributes: next});
+  };
 
-  const handleSkillChange = (key: keyof VtmSkills) =>
-      (event: ChangeEvent<HTMLInputElement>) => {
-        const next = {...skillsDraft, [key]: clampRating(event.target.value)};
-        setSkillsDraft(next);
-        debouncedUpdate({skills: next});
-      };
+  const updateSkill = (key: keyof VtmSkills, value: number) => {
+    const next = {...skillsDraft, [key]: value};
+    setSkillsDraft(next);
+    debouncedUpdate({skills: next});
+  };
 
   const handleSireChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSireDraft(event.target.value);
@@ -322,11 +359,10 @@ export function VtmCharacterSheet() {
       raw: string,
       setter: (value: string) => void,
   ) => {
-    setter(raw);
-    const parsed = parseInt(raw, 10);
-    if (!Number.isNaN(parsed)) {
-      debouncedUpdate({[key]: parsed});
-    }
+    const bounds = EXTRA_BOUNDS[key];
+    const clamped = clampInt(parseInt(raw, 10), bounds.min, bounds.max);
+    setter(String(clamped));
+    debouncedUpdate({[key]: clamped});
   };
 
   const handleExtra = (key: 'experience' | 'health' | 'willpower' | 'hunger') =>
@@ -358,16 +394,24 @@ export function VtmCharacterSheet() {
               </span>
             </div>
             <div className={styles.chipRow}>
-              <div className={styles.chip}>
+              <button
+                  type="button"
+                  className={`${styles.chip} ${styles.chipButton}`}
+                  onClick={() => setInfoClanId(currentCharacter.clanId ?? null)}
+              >
                 <span className={styles.chipLabel}>Clan</span>
                 <span className={styles.chipValue}>{currentCharacter.clanName ?? '—'}</span>
-              </div>
-              <div className={styles.chip}>
+              </button>
+              <button
+                  type="button"
+                  className={`${styles.chip} ${styles.chipButton}`}
+                  onClick={() => setInfoPredatorId(currentCharacter.predatorTypeId ?? null)}
+              >
                 <span className={styles.chipLabel}>Predator Type</span>
                 <span className={styles.chipValue}>
                   {currentCharacter.predatorTypeName ?? '—'}
                 </span>
-              </div>
+              </button>
               <div className={styles.chip}>
                 <span className={styles.chipLabel}>Chronicle</span>
                 <span className={styles.chipValue}>{chronicleTitle}</span>
@@ -490,17 +534,15 @@ export function VtmCharacterSheet() {
               {ATTRIBUTE_GROUPS.map(group => (
                   <div key={group.title} className={styles.attributeGroup}>
                     <div className={styles.groupTitle}>{group.title}</div>
-                    <div className={styles.attributeGrid}>
+                    <div className={styles.attributeList}>
                       {group.fields.map(field => (
-                          <div key={field.key} className={styles.attributeTile}>
-                            <label className={styles.attributeLabel}>{field.label}</label>
-                            <Input
-                                type="number"
-                                min={0}
-                                max={5}
+                          <div key={field.key} className={styles.attributeRow}>
+                            <span className={styles.attributeLabel}>{field.label}</span>
+                            <VtmDotRating
                                 value={attributesDraft[field.key]}
-                                onChange={handleAttributeChange(field.key)}
-                                className={styles.attributeInput}
+                                label={field.label}
+                                onChange={value => updateAttribute(field.key, value)}
+                                disabled={saving}
                             />
                           </div>
                       ))}
@@ -519,13 +561,11 @@ export function VtmCharacterSheet() {
                       {group.fields.map(field => (
                           <div key={field.key} className={styles.skillRow}>
                             <span className={styles.skillLabel}>{field.label}</span>
-                            <Input
-                                type="number"
-                                min={0}
-                                max={5}
+                            <VtmDotRating
                                 value={skillsDraft[field.key]}
-                                onChange={handleSkillChange(field.key)}
-                                className={styles.skillInput}
+                                label={field.label}
+                                onChange={value => updateSkill(field.key, value)}
+                                disabled={saving}
                             />
                           </div>
                       ))}
@@ -609,12 +649,18 @@ export function VtmCharacterSheet() {
                 <ul className={styles.traitList}>
                   {(currentCharacter.merits ?? []).map(merit => (
                       <li key={merit.meritId} className={styles.traitRow}>
-                        <span className={styles.traitName}>
-                          {merit.name}
-                          <em className={styles.traitMeta}>
-                            {merit.category} • {merit.dots ?? merit.points}
-                          </em>
-                        </span>
+                        <button
+                            type="button"
+                            className={styles.traitInfoButton}
+                            onClick={() => setInfoMeritId(merit.meritId)}
+                        >
+                          <span className={styles.traitName}>
+                            {merit.name}
+                            <em className={styles.traitMeta}>
+                              {merit.category} • {merit.dots ?? merit.points}
+                            </em>
+                          </span>
+                        </button>
                         <button
                             type="button"
                             className={styles.removeButton}
@@ -651,12 +697,18 @@ export function VtmCharacterSheet() {
                 <ul className={styles.traitList}>
                   {(currentCharacter.flaws ?? []).map(flaw => (
                       <li key={flaw.flawId} className={styles.traitRow}>
-                        <span className={styles.traitName}>
-                          {flaw.name}
-                          <em className={styles.traitMeta}>
-                            {flaw.category} • {flaw.dots ?? flaw.points}
-                          </em>
-                        </span>
+                        <button
+                            type="button"
+                            className={styles.traitInfoButton}
+                            onClick={() => setInfoFlawId(flaw.flawId)}
+                        >
+                          <span className={styles.traitName}>
+                            {flaw.name}
+                            <em className={styles.traitMeta}>
+                              {flaw.category} • {flaw.dots ?? flaw.points}
+                            </em>
+                          </span>
+                        </button>
                         <button
                             type="button"
                             className={styles.removeButton}
@@ -693,12 +745,18 @@ export function VtmCharacterSheet() {
                 <ul className={styles.traitList}>
                   {(currentCharacter.touchstones ?? []).map(touchstone => (
                       <li key={touchstone.id} className={styles.traitRow}>
-                        <span className={styles.traitName}>
-                          {touchstone.name}
-                          {touchstone.conviction && (
-                              <em className={styles.traitMeta}>{touchstone.conviction}</em>
-                          )}
-                        </span>
+                        <button
+                            type="button"
+                            className={styles.traitInfoButton}
+                            onClick={() => setInfoTouchstoneId(touchstone.id)}
+                        >
+                          <span className={styles.traitName}>
+                            {touchstone.name}
+                            {touchstone.conviction && (
+                                <em className={styles.traitMeta}>{touchstone.conviction}</em>
+                            )}
+                          </span>
+                        </button>
                         <button
                             type="button"
                             className={styles.removeButton}
@@ -861,6 +919,50 @@ export function VtmCharacterSheet() {
         <TouchstoneModal
             isOpen={isTouchstoneModalOpen}
             onClose={() => setIsTouchstoneModalOpen(false)}
+        />
+        <VtmInfoModal
+            isOpen={infoClan !== undefined}
+            onClose={() => setInfoClanId(null)}
+            title={infoClan?.name ?? ''}
+            subtitle={infoClan?.sourcebook}
+            description={infoClan?.description}
+            sections={[
+              {title: 'Clan Curse', body: infoClan?.curse},
+              {title: 'Compulsion', body: infoClan?.compulsion},
+            ]}
+        />
+        <VtmInfoModal
+            isOpen={infoPredator !== undefined}
+            onClose={() => setInfoPredatorId(null)}
+            title={infoPredator?.name ?? ''}
+            subtitle={infoPredator?.sourcebook}
+            description={infoPredator?.description}
+            sections={[{title: 'Granted Specialty', body: infoPredator?.grantedSpecialty}]}
+        />
+        <VtmInfoModal
+            isOpen={infoMerit !== undefined}
+            onClose={() => setInfoMeritId(null)}
+            title={infoMerit?.name ?? ''}
+            subtitle={infoMerit?.sourcebook}
+            badges={infoMerit ? [infoMerit.category, `${infoMerit.points} pt`] : undefined}
+            description={infoMerit?.description}
+            sections={[{title: 'Details', body: assignedMerit?.details}]}
+        />
+        <VtmInfoModal
+            isOpen={infoFlaw !== undefined}
+            onClose={() => setInfoFlawId(null)}
+            title={infoFlaw?.name ?? ''}
+            subtitle={infoFlaw?.sourcebook}
+            badges={infoFlaw ? [infoFlaw.category, `${infoFlaw.points} pt`] : undefined}
+            description={infoFlaw?.description}
+            sections={[{title: 'Details', body: assignedFlaw?.details}]}
+        />
+        <VtmInfoModal
+            isOpen={infoTouchstone !== undefined}
+            onClose={() => setInfoTouchstoneId(null)}
+            title={infoTouchstone?.name ?? ''}
+            description={infoTouchstone?.description}
+            sections={[{title: 'Conviction', body: infoTouchstone?.conviction}]}
         />
       </div>
   );

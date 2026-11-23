@@ -54,6 +54,52 @@ interface ApiResponse<T> {
   timestamp: string;
 }
 
+function humanizeFieldName(field: string): string {
+  return field
+      .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+      .replace(/[_.]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/\b\w/g, char => char.toUpperCase())
+      .replace(/\bId\b/g, 'ID');
+}
+
+/**
+ * Builds a user-readable message from an error response. Backend validation errors carry a
+ * generic message ("Validation failed") plus a per-field map in `data`; include those field
+ * messages so the UI can explain exactly what failed.
+ */
+function formatApiErrorMessage(errorData: unknown, fallback: string): string {
+  if (!errorData || typeof errorData !== 'object') {
+    return fallback;
+  }
+
+  const body = errorData as { message?: unknown; data?: unknown };
+  const message = typeof body.message === 'string' && body.message.trim().length > 0
+      ? body.message.trim()
+      : '';
+
+  // Only the validation handler pairs a generic message with a field -> message map.
+  if (message !== 'Validation failed') {
+    return message || fallback;
+  }
+
+  const details = body.data;
+  if (!details || typeof details !== 'object' || Array.isArray(details)) {
+    return message;
+  }
+
+  const fieldMessages = Object.entries(details as Record<string, unknown>)
+      .filter(([, value]) => typeof value === 'string' && value.trim().length > 0)
+      .map(([field, value]) => `${humanizeFieldName(field)}: ${(value as string).trim()}`);
+
+  if (fieldMessages.length === 0) {
+    return message;
+  }
+
+  return `${message}: ${fieldMessages.join('; ')}`;
+}
+
 interface BackendAuthData {
   accessToken: string;
   refreshToken?: string;
@@ -157,7 +203,8 @@ async function parseResponse<T>(response: Response): Promise<T> {
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || `Request failed with status ${response.status}`);
+    throw new Error(
+        formatApiErrorMessage(errorData, `Request failed with status ${response.status}`));
   }
 
   if (response.status === 204) {
@@ -168,7 +215,7 @@ async function parseResponse<T>(response: Response): Promise<T> {
 
   if (jsonResponse.success !== undefined && jsonResponse.data !== undefined) {
     if (!jsonResponse.success) {
-      throw new Error(jsonResponse.message || 'Request failed');
+      throw new Error(formatApiErrorMessage(jsonResponse, 'Request failed'));
     }
     return jsonResponse.data as T;
   }
@@ -212,13 +259,13 @@ export const authApi = {
 
     if (!response.ok) {
       const errorResponse = await response.json().catch(() => ({}));
-      throw new Error(errorResponse.message || 'Login failed');
+      throw new Error(formatApiErrorMessage(errorResponse, 'Login failed'));
     }
 
     const jsonResponse: ApiResponse<BackendAuthData> = await response.json();
 
     if (!jsonResponse.success) {
-      throw new Error(jsonResponse.message || 'Login failed');
+      throw new Error(formatApiErrorMessage(jsonResponse, 'Login failed'));
     }
 
     return {
@@ -237,13 +284,13 @@ export const authApi = {
 
     if (!response.ok) {
       const errorResponse = await response.json().catch(() => ({}));
-      throw new Error(errorResponse.message || 'Registration failed');
+      throw new Error(formatApiErrorMessage(errorResponse, 'Registration failed'));
     }
 
     const jsonResponse: ApiResponse<BackendAuthData> = await response.json();
 
     if (!jsonResponse.success) {
-      throw new Error(jsonResponse.message || 'Registration failed');
+      throw new Error(formatApiErrorMessage(jsonResponse, 'Registration failed'));
     }
 
     return {

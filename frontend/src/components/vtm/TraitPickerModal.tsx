@@ -3,6 +3,9 @@ import {useVtm} from '@/context/VtmContext';
 import {Modal} from '@/components/common/Modal';
 import {Button} from '@/components/common/Button';
 import {Input, Select} from '@/components/common/Input';
+import {VtmCatalogPickerLayout} from './VtmCatalogPickerLayout';
+import {VtmDetailPanel} from './VtmDetailPanel';
+import {DOT_VALUES} from './vtmOptions';
 import styles from './TraitPickerModal.module.css';
 
 interface TraitPickerModalProps {
@@ -11,7 +14,7 @@ interface TraitPickerModalProps {
   kind: 'merit' | 'flaw';
 }
 
-const DOT_OPTIONS = [1, 2, 3, 4, 5].map(value => ({value, label: String(value)}));
+const DOT_OPTIONS = DOT_VALUES.map(value => ({value, label: String(value)}));
 
 export function TraitPickerModal({isOpen, onClose, kind}: TraitPickerModalProps) {
   const {currentCharacter, merits, flaws, saving, addMerit, addFlaw} = useVtm();
@@ -38,11 +41,12 @@ export function TraitPickerModal({isOpen, onClose, kind}: TraitPickerModalProps)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
-  const handleTraitChange = (value: string) => {
-    const id = Number(value);
+  const selected = catalog.find(trait => trait.id === traitId);
+
+  const handleTraitChange = (id: number) => {
     setTraitId(id);
-    const selected = catalog.find(trait => trait.id === id);
-    if (selected) setDots(selected.points);
+    const trait = catalog.find(item => item.id === id);
+    if (trait) setDots(trait.points);
   };
 
   const handleSubmit = async () => {
@@ -78,34 +82,52 @@ export function TraitPickerModal({isOpen, onClose, kind}: TraitPickerModalProps)
   );
 
   return (
-      <Modal isOpen={isOpen} onClose={onClose} title={`Add ${label}`} footer={footer}>
+      <Modal
+          isOpen={isOpen}
+          onClose={onClose}
+          title={`Add ${label}`}
+          size="large"
+          footer={footer}
+      >
         {available.length === 0 ? (
             <p className={styles.empty}>No more {kind}s available in the catalog.</p>
         ) : (
-            <div className={styles.form}>
-              <Select
-                  label={label}
-                  value={traitId}
-                  onChange={e => handleTraitChange(e.target.value)}
-                  options={available.map(trait => ({
-                    value: trait.id,
-                    label: `${trait.name} (${trait.points} • ${trait.category})`,
-                  }))}
-              />
-              <Select
-                  label="Dots"
-                  value={dots}
-                  onChange={e => setDots(Number(e.target.value))}
-                  options={DOT_OPTIONS}
-              />
-              <Input
-                  label="Details"
-                  value={details}
-                  onChange={e => setDetails(e.target.value)}
-                  placeholder="Optional notes (e.g. chosen specialty)"
-                  fullWidth
-              />
-            </div>
+            <VtmCatalogPickerLayout
+                items={available.map(trait => ({
+                  id: trait.id,
+                  name: trait.name,
+                  meta: `${trait.category} • ${trait.points} pt`,
+                }))}
+                selectedId={traitId}
+                onSelect={handleTraitChange}
+            >
+              {selected ? (
+                  <VtmDetailPanel
+                      title={selected.name}
+                      subtitle={selected.sourcebook}
+                      badges={[selected.category, `${selected.points} pt`]}
+                      description={selected.description}
+                  >
+                    <div className={styles.controls}>
+                      <Select
+                          label="Dots"
+                          value={dots}
+                          onChange={e => setDots(Number(e.target.value))}
+                          options={DOT_OPTIONS}
+                      />
+                      <Input
+                          label="Details"
+                          value={details}
+                          onChange={e => setDetails(e.target.value)}
+                          placeholder="Optional notes (e.g. chosen specialty)"
+                          fullWidth
+                      />
+                    </div>
+                  </VtmDetailPanel>
+              ) : (
+                  <p className={styles.empty}>Select a {kind} to read its description.</p>
+              )}
+            </VtmCatalogPickerLayout>
         )}
       </Modal>
   );
