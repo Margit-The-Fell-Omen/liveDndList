@@ -9,8 +9,11 @@
   grid-template-areas:
     "header      header       header"
     "attributes  skills       kindred"
-    "attributes  disciplines  kindred"
-    "chronicle   disciplines  mask";
+    "attributes  skills       kindred"
+    "blood       disciplines  kindred"
+    "merits      disciplines  mask"
+    "flaws       touchstones  mask"
+    "chronicle   touchstones  mask";
 }
 
 .sheetGrid > * {
@@ -43,6 +46,76 @@
 
 .chronicleArea {
   grid-area: chronicle;
+}
+
+.bloodArea {
+  grid-area: blood;
+}
+
+.meritsArea {
+  grid-area: merits;
+}
+
+.flawsArea {
+  grid-area: flaws;
+}
+
+.touchstonesArea {
+  grid-area: touchstones;
+}
+
+.bloodGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.traitHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.traitList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.traitRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-tertiary);
+}
+
+.traitName {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.traitMeta {
+  font-style: normal;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .header {
@@ -480,9 +553,11 @@
     grid-template-areas:
       "header      header"
       "attributes  skills"
-      "attributes  kindred"
-      "disciplines kindred"
-      "disciplines mask"
+      "attributes  skills"
+      "blood       kindred"
+      "merits      kindred"
+      "flaws       disciplines"
+      "touchstones disciplines"
       "chronicle   mask";
   }
 }
@@ -493,14 +568,22 @@
     grid-template-areas:
       "header"
       "kindred"
-      "skills"
       "attributes"
+      "skills"
+      "blood"
+      "merits"
+      "flaws"
       "disciplines"
+      "touchstones"
       "mask"
       "chronicle";
   }
 
   .skillGroups {
+    grid-template-columns: 1fr;
+  }
+
+  .bloodGrid {
     grid-template-columns: 1fr;
   }
 }

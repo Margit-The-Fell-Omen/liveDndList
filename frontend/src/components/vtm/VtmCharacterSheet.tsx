@@ -2,14 +2,67 @@ import {type ChangeEvent, useEffect, useState} from 'react';
 import {useVtm} from '@/context/VtmContext';
 import {Card} from '@/components/common/Card';
 import {Button} from '@/components/common/Button';
-import {Input} from '@/components/common/Input';
+import {Input, Select} from '@/components/common/Input';
 import {useDebouncedCallback} from '@/hooks/useDebounce';
 import {DisciplinePickerModal} from './DisciplinePickerModal';
 import {MortalMaskModal} from './MortalMaskModal';
-import type {VtmAttributes, VtmCharacterRequest, VtmSkills} from '@/types';
+import {TraitPickerModal} from './TraitPickerModal';
+import {TouchstoneModal} from './TouchstoneModal';
+import type {
+  BloodSeverity,
+  BloodSurge,
+  FeedingPenalty,
+  MendAmount,
+  PowerBonus,
+  RouseReroll,
+  VtmAttributes,
+  VtmCharacterRequest,
+  VtmSkills,
+} from '@/types';
 import styles from './VtmCharacterSheet.module.css';
 
 const DOT_VALUES = [1, 2, 3, 4, 5];
+
+const BLOOD_SURGE_OPTIONS: { value: BloodSurge; label: string }[] = [
+  {value: 'ONE_DIE', label: '1 die'},
+  {value: 'TWO_DICE', label: '2 dice'},
+  {value: 'THREE_DICE', label: '3 dice'},
+  {value: 'FOUR_DICE', label: '4 dice'},
+  {value: 'FIVE_DICE', label: '5 dice'},
+  {value: 'SIX_DICE', label: '6 dice'},
+  {value: 'SEVEN_DICE', label: '7 dice'},
+  {value: 'EIGHT_DICE', label: '8 dice'},
+  {value: 'NINE_DICE', label: '9 dice'},
+  {value: 'TEN_DICE', label: '10 dice'},
+];
+
+const BLOOD_SEVERITY_OPTIONS: { value: BloodSeverity; label: string }[] = [
+  {value: 'ZERO', label: '0'}, {value: 'ONE', label: '1'}, {value: 'TWO', label: '2'},
+  {value: 'THREE', label: '3'}, {value: 'FOUR', label: '4'}, {value: 'FIVE', label: '5'},
+];
+
+const FEEDING_PENALTY_OPTIONS: { value: FeedingPenalty; label: string }[] = [
+  {value: 'NONE', label: 'None'},
+  {value: 'ANIMAL_BLOOD', label: 'Animal blood reduced'},
+  {value: 'ANIMAL_AND_BAGGED', label: 'Animal & bagged reduced'},
+  {value: 'ANIMAL_BAGGED_AND_COLD', label: 'Animal, bagged & cold reduced'},
+  {value: 'ALL_BLOOD', label: 'All blood reduced'},
+];
+
+const POWER_BONUS_OPTIONS: { value: PowerBonus; label: string }[] = [
+  {value: 'ZERO', label: '+0'}, {value: 'ONE', label: '+1'}, {value: 'TWO', label: '+2'},
+  {value: 'THREE', label: '+3'}, {value: 'FOUR', label: '+4'}, {value: 'FIVE', label: '+5'},
+];
+
+const MEND_AMOUNT_OPTIONS: { value: MendAmount; label: string }[] = [
+  {value: 'ONE', label: '1'}, {value: 'TWO', label: '2'}, {value: 'THREE', label: '3'},
+  {value: 'FOUR', label: '4'}, {value: 'FIVE', label: '5'}, {value: 'SIX', label: '6'},
+];
+
+const ROUSE_REROLL_OPTIONS: { value: RouseReroll; label: string }[] = [
+  {value: 'ONE', label: '1'}, {value: 'TWO', label: '2'}, {value: 'THREE', label: '3'},
+  {value: 'FOUR', label: '4'}, {value: 'FIVE', label: '5'},
+];
 
 const DEFAULT_ATTRIBUTES: VtmAttributes = {
   strength: 0,
@@ -145,6 +198,9 @@ export function VtmCharacterSheet() {
     updateCharacter,
     updateDisciplineDots,
     removeDiscipline,
+    removeMerit,
+    removeFlaw,
+    removeTouchstone,
   } = useVtm();
 
   const [nameDraft, setNameDraft] = useState('');
@@ -156,9 +212,17 @@ export function VtmCharacterSheet() {
   const [bloodPotencyDraft, setBloodPotencyDraft] = useState('0');
   const [attributesDraft, setAttributesDraft] = useState<VtmAttributes>(DEFAULT_ATTRIBUTES);
   const [skillsDraft, setSkillsDraft] = useState<VtmSkills>(DEFAULT_SKILLS);
+  const [sireDraft, setSireDraft] = useState('');
+  const [experienceDraft, setExperienceDraft] = useState('0');
+  const [healthDraft, setHealthDraft] = useState('0');
+  const [willpowerDraft, setWillpowerDraft] = useState('0');
+  const [hungerDraft, setHungerDraft] = useState('0');
 
   const [isDisciplinePickerOpen, setIsDisciplinePickerOpen] = useState(false);
   const [isMaskModalOpen, setIsMaskModalOpen] = useState(false);
+  const [traitModal, setTraitModal] = useState<{open: boolean; kind: 'merit' | 'flaw'}>(
+      {open: false, kind: 'merit'});
+  const [isTouchstoneModalOpen, setIsTouchstoneModalOpen] = useState(false);
 
   useEffect(() => {
     if (!currentCharacter) return;
@@ -171,6 +235,11 @@ export function VtmCharacterSheet() {
     setBloodPotencyDraft(String(currentCharacter.bloodPotency ?? 0));
     setAttributesDraft({...DEFAULT_ATTRIBUTES, ...(currentCharacter.attributes ?? {})});
     setSkillsDraft({...DEFAULT_SKILLS, ...(currentCharacter.skills ?? {})});
+    setSireDraft(currentCharacter.sire ?? '');
+    setExperienceDraft(String(currentCharacter.experience ?? 0));
+    setHealthDraft(String(currentCharacter.health ?? 0));
+    setWillpowerDraft(String(currentCharacter.willpower ?? 0));
+    setHungerDraft(String(currentCharacter.hunger ?? 0));
   }, [currentCharacter?.id]);
 
   const debouncedUpdate = useDebouncedCallback(
@@ -241,6 +310,34 @@ export function VtmCharacterSheet() {
         const next = {...skillsDraft, [key]: clampRating(event.target.value)};
         setSkillsDraft(next);
         debouncedUpdate({skills: next});
+      };
+
+  const handleSireChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setSireDraft(event.target.value);
+    debouncedUpdate({sire: event.target.value});
+  };
+
+  const handleExtraNumber = (
+      key: 'experience' | 'health' | 'willpower' | 'hunger',
+      raw: string,
+      setter: (value: string) => void,
+  ) => {
+    setter(raw);
+    const parsed = parseInt(raw, 10);
+    if (!Number.isNaN(parsed)) {
+      debouncedUpdate({[key]: parsed});
+    }
+  };
+
+  const handleExtra = (key: 'experience' | 'health' | 'willpower' | 'hunger') =>
+      (event: ChangeEvent<HTMLInputElement>) => {
+        const setters = {
+          experience: setExperienceDraft,
+          health: setHealthDraft,
+          willpower: setWillpowerDraft,
+          hunger: setHungerDraft,
+        };
+        handleExtraNumber(key, event.target.value, setters[key]);
       };
 
   return (
@@ -336,6 +433,56 @@ export function VtmCharacterSheet() {
                 placeholder="What do you hunger for?"
                 fullWidth
             />
+            <Input
+                label="Sire"
+                value={sireDraft}
+                onChange={handleSireChange}
+                placeholder="Who Embraced you?"
+                fullWidth
+            />
+            <div className={styles.stats}>
+              <div className={styles.stat}>
+                <label className={styles.statLabel}>Experience</label>
+                <Input
+                    type="number"
+                    min={0}
+                    value={experienceDraft}
+                    onChange={handleExtra('experience')}
+                    className={styles.statInput}
+                />
+              </div>
+              <div className={styles.stat}>
+                <label className={styles.statLabel}>Health</label>
+                <Input
+                    type="number"
+                    min={0}
+                    value={healthDraft}
+                    onChange={handleExtra('health')}
+                    className={styles.statInput}
+                />
+              </div>
+              <div className={styles.stat}>
+                <label className={styles.statLabel}>Willpower</label>
+                <Input
+                    type="number"
+                    min={0}
+                    value={willpowerDraft}
+                    onChange={handleExtra('willpower')}
+                    className={styles.statInput}
+                />
+              </div>
+              <div className={styles.stat}>
+                <label className={styles.statLabel}>Hunger</label>
+                <Input
+                    type="number"
+                    min={0}
+                    max={5}
+                    value={hungerDraft}
+                    onChange={handleExtra('hunger')}
+                    className={styles.statInput}
+                />
+              </div>
+            </div>
           </Card>
 
           <Card title="Attributes" className={styles.attributesArea}>
@@ -386,6 +533,185 @@ export function VtmCharacterSheet() {
                   </div>
               ))}
             </div>
+          </Card>
+
+          <Card title="Blood" className={styles.bloodArea}>
+            <div className={styles.bloodGrid}>
+              <Select
+                  label="Blood Surge"
+                  value={currentCharacter.bloodSurge ?? ''}
+                  onChange={e => void updateCharacter({
+                    bloodSurge: e.target.value as BloodSurge,
+                  })}
+                  options={BLOOD_SURGE_OPTIONS}
+              />
+              <Select
+                  label="Bane Severity"
+                  value={currentCharacter.bloodSeverity ?? ''}
+                  onChange={e => void updateCharacter({
+                    bloodSeverity: e.target.value as BloodSeverity,
+                  })}
+                  options={BLOOD_SEVERITY_OPTIONS}
+              />
+              <Select
+                  label="Feeding Penalty"
+                  value={currentCharacter.feedingPenalty ?? ''}
+                  onChange={e => void updateCharacter({
+                    feedingPenalty: e.target.value as FeedingPenalty,
+                  })}
+                  options={FEEDING_PENALTY_OPTIONS}
+              />
+              <Select
+                  label="Power Bonus"
+                  value={currentCharacter.powerBonus ?? ''}
+                  onChange={e => void updateCharacter({
+                    powerBonus: e.target.value as PowerBonus,
+                  })}
+                  options={POWER_BONUS_OPTIONS}
+              />
+              <Select
+                  label="Mend Amount"
+                  value={currentCharacter.mendAmount ?? ''}
+                  onChange={e => void updateCharacter({
+                    mendAmount: e.target.value as MendAmount,
+                  })}
+                  options={MEND_AMOUNT_OPTIONS}
+              />
+              <Select
+                  label="Rouse Re-roll"
+                  value={currentCharacter.rouseReroll ?? ''}
+                  onChange={e => void updateCharacter({
+                    rouseReroll: e.target.value as RouseReroll,
+                  })}
+                  options={ROUSE_REROLL_OPTIONS}
+              />
+            </div>
+          </Card>
+
+          <Card title="Merits" className={styles.meritsArea}>
+            <div className={styles.traitHeader}>
+              <span className={styles.hint}>
+                {currentCharacter.merits?.length ?? 0} merit
+                {(currentCharacter.merits?.length ?? 0) === 1 ? '' : 's'}
+              </span>
+              <Button
+                  variant="secondary"
+                  size="small"
+                  onClick={() => setTraitModal({open: true, kind: 'merit'})}
+                  disabled={saving}
+              >
+                + Add Merit
+              </Button>
+            </div>
+            {(currentCharacter.merits ?? []).length === 0 ? (
+                <p className={styles.empty}>No merits.</p>
+            ) : (
+                <ul className={styles.traitList}>
+                  {(currentCharacter.merits ?? []).map(merit => (
+                      <li key={merit.meritId} className={styles.traitRow}>
+                        <span className={styles.traitName}>
+                          {merit.name}
+                          <em className={styles.traitMeta}>
+                            {merit.category} • {merit.dots ?? merit.points}
+                          </em>
+                        </span>
+                        <button
+                            type="button"
+                            className={styles.removeButton}
+                            onClick={() => removeMerit(merit.meritId)}
+                            disabled={saving}
+                            aria-label={`Remove ${merit.name}`}
+                        >
+                          🗑️
+                        </button>
+                      </li>
+                  ))}
+                </ul>
+            )}
+          </Card>
+
+          <Card title="Flaws" className={styles.flawsArea}>
+            <div className={styles.traitHeader}>
+              <span className={styles.hint}>
+                {currentCharacter.flaws?.length ?? 0} flaw
+                {(currentCharacter.flaws?.length ?? 0) === 1 ? '' : 's'}
+              </span>
+              <Button
+                  variant="secondary"
+                  size="small"
+                  onClick={() => setTraitModal({open: true, kind: 'flaw'})}
+                  disabled={saving}
+              >
+                + Add Flaw
+              </Button>
+            </div>
+            {(currentCharacter.flaws ?? []).length === 0 ? (
+                <p className={styles.empty}>No flaws.</p>
+            ) : (
+                <ul className={styles.traitList}>
+                  {(currentCharacter.flaws ?? []).map(flaw => (
+                      <li key={flaw.flawId} className={styles.traitRow}>
+                        <span className={styles.traitName}>
+                          {flaw.name}
+                          <em className={styles.traitMeta}>
+                            {flaw.category} • {flaw.dots ?? flaw.points}
+                          </em>
+                        </span>
+                        <button
+                            type="button"
+                            className={styles.removeButton}
+                            onClick={() => removeFlaw(flaw.flawId)}
+                            disabled={saving}
+                            aria-label={`Remove ${flaw.name}`}
+                        >
+                          🗑️
+                        </button>
+                      </li>
+                  ))}
+                </ul>
+            )}
+          </Card>
+
+          <Card title="Touchstones" className={styles.touchstonesArea}>
+            <div className={styles.traitHeader}>
+              <span className={styles.hint}>
+                {currentCharacter.touchstones?.length ?? 0} touchstone
+                {(currentCharacter.touchstones?.length ?? 0) === 1 ? '' : 's'}
+              </span>
+              <Button
+                  variant="secondary"
+                  size="small"
+                  onClick={() => setIsTouchstoneModalOpen(true)}
+                  disabled={saving}
+              >
+                + Add Touchstone
+              </Button>
+            </div>
+            {(currentCharacter.touchstones ?? []).length === 0 ? (
+                <p className={styles.empty}>No touchstones.</p>
+            ) : (
+                <ul className={styles.traitList}>
+                  {(currentCharacter.touchstones ?? []).map(touchstone => (
+                      <li key={touchstone.id} className={styles.traitRow}>
+                        <span className={styles.traitName}>
+                          {touchstone.name}
+                          {touchstone.conviction && (
+                              <em className={styles.traitMeta}>{touchstone.conviction}</em>
+                          )}
+                        </span>
+                        <button
+                            type="button"
+                            className={styles.removeButton}
+                            onClick={() => removeTouchstone(touchstone.id)}
+                            disabled={saving}
+                            aria-label={`Remove ${touchstone.name}`}
+                        >
+                          🗑️
+                        </button>
+                      </li>
+                  ))}
+                </ul>
+            )}
           </Card>
 
           <Card title="Disciplines" className={styles.disciplinesArea}>
@@ -526,6 +852,15 @@ export function VtmCharacterSheet() {
         <MortalMaskModal
             isOpen={isMaskModalOpen}
             onClose={() => setIsMaskModalOpen(false)}
+        />
+        <TraitPickerModal
+            isOpen={traitModal.open}
+            kind={traitModal.kind}
+            onClose={() => setTraitModal({open: false, kind: traitModal.kind})}
+        />
+        <TouchstoneModal
+            isOpen={isTouchstoneModalOpen}
+            onClose={() => setIsTouchstoneModalOpen(false)}
         />
       </div>
   );

@@ -19,9 +19,14 @@ import dev.ushki.livedndlist.entity.vtm.VtmPower;
 import dev.ushki.livedndlist.entity.vtm.VtmPredatorType;
 import dev.ushki.livedndlist.enums.DisciplineType;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterDisciplineRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmCharacterFlawRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmCharacterMeritRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmDisciplineRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmFlawRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmMeritRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmMortalMaskRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmPowerRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmTouchstoneRepository;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +46,16 @@ class VtmCharacterMapperTest {
   private VtmPowerRepository powerRepository;
   @Mock
   private VtmMortalMaskRepository maskRepository;
+  @Mock
+  private VtmCharacterMeritRepository characterMeritRepository;
+  @Mock
+  private VtmMeritRepository meritRepository;
+  @Mock
+  private VtmCharacterFlawRepository characterFlawRepository;
+  @Mock
+  private VtmFlawRepository flawRepository;
+  @Mock
+  private VtmTouchstoneRepository touchstoneRepository;
 
   private VtmCharacterMapper mapper;
 
@@ -54,7 +69,8 @@ class VtmCharacterMapperTest {
     clan = VtmClan.builder().id(1L).name("Brujah").build();
     predatorType = VtmPredatorType.builder().id(1L).name("Alleycat").build();
     mapper = new VtmCharacterMapper(new VtmCatalogMapper(), disciplineRepository,
-        disciplineCatalogRepository, powerRepository, maskRepository);
+        disciplineCatalogRepository, powerRepository, maskRepository, characterMeritRepository,
+        meritRepository, characterFlawRepository, flawRepository, touchstoneRepository);
   }
 
   @Test

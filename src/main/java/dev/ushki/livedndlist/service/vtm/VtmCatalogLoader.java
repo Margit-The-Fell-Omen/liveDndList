@@ -4,8 +4,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.ushki.livedndlist.cache.CacheManager;
 import dev.ushki.livedndlist.dto.vtm.seed.VtmClanSeed;
 import dev.ushki.livedndlist.dto.vtm.seed.VtmDisciplineSeed;
+import dev.ushki.livedndlist.dto.vtm.seed.VtmFlawSeed;
+import dev.ushki.livedndlist.dto.vtm.seed.VtmMeritSeed;
 import dev.ushki.livedndlist.dto.vtm.seed.VtmPredatorTypeSeed;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import lombok.RequiredArgsConstructor;
@@ -37,11 +40,15 @@ public class VtmCatalogLoader implements ApplicationRunner {
   private static final String DISCIPLINES_PATTERN = "classpath:vtm/disciplines/**/*.json";
   private static final String CLANS_PATTERN = "classpath:vtm/clans/**/*.json";
   private static final String PREDATOR_TYPES_PATTERN = "classpath:vtm/predator-types/**/*.json";
+  private static final String MERITS_PATTERN = "classpath:vtm/merits.json";
+  private static final String FLAWS_PATTERN = "classpath:vtm/flaws.json";
 
   private final ObjectMapper objectMapper;
   private final VtmDisciplineSeeder disciplineSeeder;
   private final VtmClanSeeder clanSeeder;
   private final VtmPredatorTypeSeeder predatorTypeSeeder;
+  private final VtmMeritSeeder meritSeeder;
+  private final VtmFlawSeeder flawSeeder;
   private final CacheManager cacheManager;
 
   @Override
@@ -61,10 +68,44 @@ public class VtmCatalogLoader implements ApplicationRunner {
     int predatorTypes = seedFrom(
         resource -> read(resource, VtmPredatorTypeSeed.class),
         PREDATOR_TYPES_PATTERN, resolver, "predator type", predatorTypeSeeder::seed);
+    int merits = seedArrayFrom(
+        resource -> readList(resource, VtmMeritSeed[].class),
+        MERITS_PATTERN, resolver, "merit", meritSeeder::seed);
+    int flaws = seedArrayFrom(
+        resource -> readList(resource, VtmFlawSeed[].class),
+        FLAWS_PATTERN, resolver, "flaw", flawSeeder::seed);
 
     cacheManager.invalidate(CACHE_NAMESPACE);
-    log.info("VtM catalog seed applied: {} disciplines, {} clans, {} predator types",
-        disciplines, clans, predatorTypes);
+    log.info("VtM catalog seed applied: {} disciplines, {} clans, {} predator types, "
+            + "{} merits, {} flaws",
+        disciplines, clans, predatorTypes, merits, flaws);
+  }
+
+  private <T> int seedArrayFrom(
+      Function<Resource, T[]> reader,
+      String pattern,
+      PathMatchingResourcePatternResolver resolver,
+      String label,
+      Consumer<T> seeder) {
+    try {
+      Resource[] resources = resolver.getResources(pattern);
+      int count = 0;
+      for (Resource resource : resources) {
+        try {
+          for (T seed : reader.apply(resource)) {
+            seeder.accept(seed);
+            count++;
+          }
+        } catch (Exception e) {
+          log.error("Failed to seed VtM {} from {}: {}", label, resource.getFilename(),
+              e.getMessage(), e);
+        }
+      }
+      return count;
+    } catch (IOException e) {
+      log.error("Failed to scan VtM {} files: {}", label, e.getMessage(), e);
+      return 0;
+    }
   }
 
   private <T> int seedFrom(
@@ -91,7 +132,16 @@ public class VtmCatalogLoader implements ApplicationRunner {
   }
 
   private <T> T read(Resource resource, Class<T> type) {
-    try (java.io.InputStream in = resource.getInputStream()) {
+    try (InputStream in = resource.getInputStream()) {
+      return objectMapper.readValue(in, type);
+    } catch (IOException e) {
+      throw new IllegalStateException(
+          "Failed to read " + resource.getFilename(), e);
+    }
+  }
+
+  private <T> T[] readList(Resource resource, Class<T[]> type) {
+    try (InputStream in = resource.getInputStream()) {
       return objectMapper.readValue(in, type);
     } catch (IOException e) {
       throw new IllegalStateException(

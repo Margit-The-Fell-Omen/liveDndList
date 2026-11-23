@@ -3,11 +3,16 @@ package dev.ushki.livedndlist.controller.vtm;
 import dev.ushki.livedndlist.dto.response.ApiResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmClanResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmDisciplineResponse;
+import dev.ushki.livedndlist.dto.vtm.response.VtmFlawResponse;
+import dev.ushki.livedndlist.dto.vtm.response.VtmMeritResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmPowerResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmPredatorTypeResponse;
 import dev.ushki.livedndlist.enums.DisciplineType;
+import dev.ushki.livedndlist.enums.TraitCategory;
 import dev.ushki.livedndlist.service.vtm.VtmClanCatalogService;
 import dev.ushki.livedndlist.service.vtm.VtmDisciplineCatalogService;
+import dev.ushki.livedndlist.service.vtm.VtmFlawCatalogService;
+import dev.ushki.livedndlist.service.vtm.VtmMeritCatalogService;
 import dev.ushki.livedndlist.service.vtm.VtmPredatorTypeCatalogService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -32,6 +37,8 @@ public class VtmCatalogController {
   private final VtmClanCatalogService clanCatalogService;
   private final VtmDisciplineCatalogService disciplineCatalogService;
   private final VtmPredatorTypeCatalogService predatorTypeCatalogService;
+  private final VtmMeritCatalogService meritCatalogService;
+  private final VtmFlawCatalogService flawCatalogService;
 
   @GetMapping("/clans")
   @Operation(summary = "List all VtM clans",
@@ -90,5 +97,35 @@ public class VtmCatalogController {
   })
   public ApiResponse<List<VtmPredatorTypeResponse>> listPredatorTypes() {
     return ApiResponse.success(predatorTypeCatalogService.listPredatorTypes());
+  }
+
+  @GetMapping("/merits")
+  @Operation(summary = "List reusable VtM merits",
+      description = "Retrieve the standard merit catalog, optionally filtered by category")
+  @ApiResponses(value = {
+      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200",
+          description = "Merits retrieved successfully"),
+      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401",
+          description = "Unauthorized", content = @Content)
+  })
+  public ApiResponse<List<VtmMeritResponse>> listMerits(
+      @Parameter(description = "Trait category filter", example = "MENTAL")
+      @RequestParam(required = false) TraitCategory category) {
+    return ApiResponse.success(meritCatalogService.listMerits(category));
+  }
+
+  @GetMapping("/flaws")
+  @Operation(summary = "List reusable VtM flaws",
+      description = "Retrieve the standard flaw catalog, optionally filtered by category")
+  @ApiResponses(value = {
+      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200",
+          description = "Flaws retrieved successfully"),
+      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401",
+          description = "Unauthorized", content = @Content)
+  })
+  public ApiResponse<List<VtmFlawResponse>> listFlaws(
+      @Parameter(description = "Trait category filter", example = "SOCIAL")
+      @RequestParam(required = false) TraitCategory category) {
+    return ApiResponse.success(flawCatalogService.listFlaws(category));
   }
 }

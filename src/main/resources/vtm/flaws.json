@@ -1,0 +1,135 @@
+[
+  {
+    "name": "Bestial",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "Your Beast is close to the surface and harder to control.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Folkloric Bane",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "A folkloric substance harms you as if it were sunlight.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Folkloric Block",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "A folkloric substance or symbol bars your passage.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Prey Exclusion",
+    "category": "PHYSICAL",
+    "points": 1,
+    "description": "You refuse to feed from a particular kind of vessel.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Feeding Restriction",
+    "category": "PHYSICAL",
+    "points": 1,
+    "description": "You can only feed under specific conditions.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Clan Bane",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "Your clan's curse afflicts you more severely.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Ugly",
+    "category": "SOCIAL",
+    "points": 1,
+    "description": "Your appearance unsettles or repels others.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Shunned",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "Kindred society rejects you openly.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Suspect",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "You are distrusted and closely watched by the Camarilla.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Obvious Predator",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "Mortals sense the threat in you instinctively.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Enemy",
+    "category": "SOCIAL",
+    "points": 3,
+    "description": "A powerful individual or faction actively opposes you.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Dark Secret",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "You harbour a secret that would ruin you if revealed.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Infamy",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "Your reputation is notorious for all the wrong reasons.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Victim of the Masquerade",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "You have been touched by the Masquerade in a way that draws scrutiny.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Haunted",
+    "category": "MENTAL",
+    "points": 2,
+    "description": "The dead plague your waking and sleeping hours.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Nightmares",
+    "category": "MENTAL",
+    "points": 1,
+    "description": "Your rest is disturbed by horrific visions.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Phobia",
+    "category": "MENTAL",
+    "points": 1,
+    "description": "You suffer a crippling, irrational fear.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Adversary",
+    "category": "MENTAL",
+    "points": 2,
+    "description": "A specialized hunter or rival stalks you.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Compulsion",
+    "category": "MENTAL",
+    "points": 1,
+    "description": "You are prone to an uncontrollable compulsion.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  }
+]

@@ -5,24 +5,40 @@ import dev.ushki.livedndlist.dto.vtm.request.MortalMaskRequest;
 import dev.ushki.livedndlist.dto.vtm.request.VtmCharacterRequest;
 import dev.ushki.livedndlist.dto.vtm.request.VtmDisciplineAssignmentRequest;
 import dev.ushki.livedndlist.dto.vtm.request.VtmDotsUpdateRequest;
+import dev.ushki.livedndlist.dto.vtm.request.VtmFlawAssignmentRequest;
+import dev.ushki.livedndlist.dto.vtm.request.VtmMeritAssignmentRequest;
+import dev.ushki.livedndlist.dto.vtm.request.VtmTouchstoneRequest;
 import dev.ushki.livedndlist.dto.vtm.response.MortalMaskResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmCharacterResponse;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacter;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacterDiscipline;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacterDisciplineKey;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterFlaw;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterFlawKey;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterMerit;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterMeritKey;
 import dev.ushki.livedndlist.entity.vtm.VtmClan;
 import dev.ushki.livedndlist.entity.vtm.VtmChronicle;
 import dev.ushki.livedndlist.entity.vtm.VtmDiscipline;
+import dev.ushki.livedndlist.entity.vtm.VtmFlaw;
+import dev.ushki.livedndlist.entity.vtm.VtmMerit;
 import dev.ushki.livedndlist.entity.vtm.VtmMortalMask;
 import dev.ushki.livedndlist.entity.vtm.VtmPredatorType;
+import dev.ushki.livedndlist.entity.vtm.VtmTouchstone;
 import dev.ushki.livedndlist.exceptions.ResourceNotFoundException;
 import dev.ushki.livedndlist.mapper.vtm.VtmCharacterMapper;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterDisciplineRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmCharacterFlawRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmCharacterMeritRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmClanRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmDisciplineRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmFlawRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmMeritRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmMortalMaskRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmPredatorTypeRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmTouchstoneRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -41,6 +57,11 @@ public class VtmCharacterService {
   private final VtmDisciplineRepository disciplineRepository;
   private final VtmCharacterDisciplineRepository characterDisciplineRepository;
   private final VtmMortalMaskRepository maskRepository;
+  private final VtmMeritRepository meritRepository;
+  private final VtmFlawRepository flawRepository;
+  private final VtmCharacterMeritRepository characterMeritRepository;
+  private final VtmCharacterFlawRepository characterFlawRepository;
+  private final VtmTouchstoneRepository touchstoneRepository;
   private final VtmCharacterMapper characterMapper;
   private final VtmAccessControl access;
 
@@ -56,6 +77,9 @@ public class VtmCharacterService {
 
     VtmCharacter saved = characterRepository.save(
         characterMapper.toEntity(request, chronicle, clan, predatorType));
+    syncMerits(saved.getId(), request.getMerits());
+    syncFlaws(saved.getId(), request.getFlaws());
+    syncTouchstones(saved.getId(), request.getTouchstones());
     log.info("Created VtM character {} in chronicle {} for user {}", saved.getId(), chronicleId,
         username);
     return characterMapper.toResponse(saved);
@@ -118,9 +142,104 @@ public class VtmCharacterService {
     if (request.getSkills() != null) {
       character.setSkills(request.getSkills());
     }
+    if (request.getSire() != null) {
+      character.setSire(request.getSire());
+    }
+    if (request.getExperience() != null) {
+      character.setExperience(request.getExperience());
+    }
+    if (request.getHealth() != null) {
+      character.setHealth(request.getHealth());
+    }
+    if (request.getWillpower() != null) {
+      character.setWillpower(request.getWillpower());
+    }
+    if (request.getHunger() != null) {
+      character.setHunger(request.getHunger());
+    }
+    if (request.getBloodSurge() != null) {
+      character.setBloodSurge(request.getBloodSurge());
+    }
+    if (request.getBloodSeverity() != null) {
+      character.setBloodSeverity(request.getBloodSeverity());
+    }
+    if (request.getFeedingPenalty() != null) {
+      character.setFeedingPenalty(request.getFeedingPenalty());
+    }
+    if (request.getPowerBonus() != null) {
+      character.setPowerBonus(request.getPowerBonus());
+    }
+    if (request.getMendAmount() != null) {
+      character.setMendAmount(request.getMendAmount());
+    }
+    if (request.getRouseReroll() != null) {
+      character.setRouseReroll(request.getRouseReroll());
+    }
 
     VtmCharacter saved = characterRepository.save(character);
+
+    if (request.getMerits() != null) {
+      syncMerits(saved.getId(), request.getMerits());
+    }
+    if (request.getFlaws() != null) {
+      syncFlaws(saved.getId(), request.getFlaws());
+    }
+    if (request.getTouchstones() != null) {
+      syncTouchstones(saved.getId(), request.getTouchstones());
+    }
+
     return characterMapper.toResponse(saved);
+  }
+
+  private void syncMerits(Long characterId, List<VtmMeritAssignmentRequest> assignments) {
+    characterMeritRepository.deleteByCharacterId(characterId);
+    if (assignments == null) {
+      return;
+    }
+    for (VtmMeritAssignmentRequest assignment : assignments) {
+      VtmMerit merit = meritRepository.findById(assignment.getMeritId())
+          .orElseThrow(() -> new ResourceNotFoundException("Merit", "id",
+              assignment.getMeritId()));
+      VtmCharacterMerit row = VtmCharacterMerit.builder()
+          .id(new VtmCharacterMeritKey(characterId, merit.getId()))
+          .dots(assignment.getDots() != null ? assignment.getDots() : merit.getPoints())
+          .details(assignment.getDetails())
+          .build();
+      characterMeritRepository.save(row);
+    }
+  }
+
+  private void syncFlaws(Long characterId, List<VtmFlawAssignmentRequest> assignments) {
+    characterFlawRepository.deleteByCharacterId(characterId);
+    if (assignments == null) {
+      return;
+    }
+    for (VtmFlawAssignmentRequest assignment : assignments) {
+      VtmFlaw flaw = flawRepository.findById(assignment.getFlawId())
+          .orElseThrow(() -> new ResourceNotFoundException("Flaw", "id", assignment.getFlawId()));
+      VtmCharacterFlaw row = VtmCharacterFlaw.builder()
+          .id(new VtmCharacterFlawKey(characterId, flaw.getId()))
+          .dots(assignment.getDots() != null ? assignment.getDots() : flaw.getPoints())
+          .details(assignment.getDetails())
+          .build();
+      characterFlawRepository.save(row);
+    }
+  }
+
+  private void syncTouchstones(Long characterId, List<VtmTouchstoneRequest> touchstones) {
+    touchstoneRepository.deleteByCharacterId(characterId);
+    if (touchstones == null) {
+      return;
+    }
+    for (VtmTouchstoneRequest request : touchstones) {
+      VtmTouchstone row = VtmTouchstone.builder()
+          .characterId(characterId)
+          .name(request.getName())
+          .conviction(request.getConviction())
+          .description(request.getDescription())
+          .build();
+      touchstoneRepository.save(row);
+    }
   }
 
   @Transactional
@@ -129,6 +248,9 @@ public class VtmCharacterService {
     maskRepository.findByCharacterId(characterId).ifPresent(maskRepository::delete);
     characterDisciplineRepository.deleteAll(
         characterDisciplineRepository.findByCharacterId(characterId));
+    characterMeritRepository.deleteByCharacterId(characterId);
+    characterFlawRepository.deleteByCharacterId(characterId);
+    touchstoneRepository.deleteByCharacterId(characterId);
     characterRepository.deleteById(characterId);
     log.info("Deleted VtM character {} for user {}", characterId, username);
   }

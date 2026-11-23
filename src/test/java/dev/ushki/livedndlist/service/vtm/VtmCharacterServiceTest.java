@@ -26,11 +26,16 @@ import dev.ushki.livedndlist.entity.vtm.VtmPredatorType;
 import dev.ushki.livedndlist.exceptions.ResourceNotFoundException;
 import dev.ushki.livedndlist.mapper.vtm.VtmCharacterMapper;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterDisciplineRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmCharacterFlawRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmCharacterMeritRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmClanRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmDisciplineRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmFlawRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmMeritRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmMortalMaskRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmPredatorTypeRepository;
+import dev.ushki.livedndlist.repository.vtm.VtmTouchstoneRepository;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -60,6 +65,16 @@ class VtmCharacterServiceTest {
   private VtmCharacterDisciplineRepository characterDisciplineRepository;
   @Mock
   private VtmMortalMaskRepository maskRepository;
+  @Mock
+  private VtmMeritRepository meritRepository;
+  @Mock
+  private VtmFlawRepository flawRepository;
+  @Mock
+  private VtmCharacterMeritRepository characterMeritRepository;
+  @Mock
+  private VtmCharacterFlawRepository characterFlawRepository;
+  @Mock
+  private VtmTouchstoneRepository touchstoneRepository;
   @Mock
   private VtmCharacterMapper characterMapper;
   @Mock

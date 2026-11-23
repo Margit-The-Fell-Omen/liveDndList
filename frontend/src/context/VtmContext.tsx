@@ -17,8 +17,13 @@ import type {
   VtmClan,
   VtmDiscipline,
   VtmDisciplineAssignmentRequest,
+  VtmFlaw,
+  VtmFlawAssignmentRequest,
+  VtmMerit,
+  VtmMeritAssignmentRequest,
   VtmMortalMaskRequest,
   VtmPredatorType,
+  VtmTouchstoneRequest,
 } from '@/types';
 
 interface VtmContextType {
@@ -27,6 +32,8 @@ interface VtmContextType {
   clans: VtmClan[];
   disciplines: VtmDiscipline[];
   predatorTypes: VtmPredatorType[];
+  merits: VtmMerit[];
+  flaws: VtmFlaw[];
   currentCharacter: VtmCharacter | null;
   loading: boolean;
   saving: boolean;
@@ -43,6 +50,12 @@ interface VtmContextType {
   removeDiscipline: (disciplineId: number) => Promise<void>;
   saveMask: (data: VtmMortalMaskRequest) => Promise<void>;
   deleteMask: () => Promise<void>;
+  addMerit: (request: VtmMeritAssignmentRequest) => Promise<void>;
+  removeMerit: (meritId: number) => Promise<void>;
+  addFlaw: (request: VtmFlawAssignmentRequest) => Promise<void>;
+  removeFlaw: (flawId: number) => Promise<void>;
+  addTouchstone: (request: VtmTouchstoneRequest) => Promise<void>;
+  removeTouchstone: (touchstoneId: number) => Promise<void>;
   clearError: () => void;
 }
 
@@ -58,20 +71,27 @@ export function VtmProvider({children}: { children: ReactNode }) {
   const [clans, setClans] = useState<VtmClan[]>([]);
   const [disciplines, setDisciplines] = useState<VtmDiscipline[]>([]);
   const [predatorTypes, setPredatorTypes] = useState<VtmPredatorType[]>([]);
+  const [merits, setMerits] = useState<VtmMerit[]>([]);
+  const [flaws, setFlaws] = useState<VtmFlaw[]>([]);
   const [currentCharacter, setCurrentCharacter] = useState<VtmCharacter | null>(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadCatalog = useCallback(async (): Promise<void> => {
-    const [clansData, disciplinesData, predatorTypesData] = await Promise.all([
-      vtmApi.getClans(),
-      vtmApi.getDisciplines(),
-      vtmApi.getPredatorTypes(),
-    ]);
+    const [clansData, disciplinesData, predatorTypesData, meritsData, flawsData] =
+        await Promise.all([
+          vtmApi.getClans(),
+          vtmApi.getDisciplines(),
+          vtmApi.getPredatorTypes(),
+          vtmApi.getMerits(),
+          vtmApi.getFlaws(),
+        ]);
     setClans(clansData);
     setDisciplines(disciplinesData);
     setPredatorTypes(predatorTypesData);
+    setMerits(meritsData);
+    setFlaws(flawsData);
   }, []);
 
   const refresh = useCallback(async (): Promise<void> => {
@@ -100,6 +120,8 @@ export function VtmProvider({children}: { children: ReactNode }) {
       setClans([]);
       setDisciplines([]);
       setPredatorTypes([]);
+      setMerits([]);
+      setFlaws([]);
       setCurrentCharacter(null);
       return;
     }
@@ -171,8 +193,28 @@ export function VtmProvider({children}: { children: ReactNode }) {
       generation: currentCharacter.generation,
       humanity: currentCharacter.humanity,
       bloodPotency: currentCharacter.bloodPotency,
+      sire: currentCharacter.sire,
+      experience: currentCharacter.experience,
+      health: currentCharacter.health,
+      willpower: currentCharacter.willpower,
+      hunger: currentCharacter.hunger,
+      bloodSurge: currentCharacter.bloodSurge,
+      bloodSeverity: currentCharacter.bloodSeverity,
+      feedingPenalty: currentCharacter.feedingPenalty,
+      powerBonus: currentCharacter.powerBonus,
+      mendAmount: currentCharacter.mendAmount,
+      rouseReroll: currentCharacter.rouseReroll,
       attributes: currentCharacter.attributes,
       skills: currentCharacter.skills,
+      merits: currentCharacter.merits?.map(m => ({
+        meritId: m.meritId, dots: m.dots, details: m.details,
+      })),
+      flaws: currentCharacter.flaws?.map(f => ({
+        flawId: f.flawId, dots: f.dots, details: f.details,
+      })),
+      touchstones: currentCharacter.touchstones?.map(t => ({
+        name: t.name, conviction: t.conviction, description: t.description,
+      })),
       ...patch,
     };
     setSaving(true);
@@ -184,6 +226,53 @@ export function VtmProvider({children}: { children: ReactNode }) {
       setSaving(false);
     }
   }, [currentCharacter, mergeCharacter]);
+
+  const addMerit = useCallback(async (request: VtmMeritAssignmentRequest): Promise<void> => {
+    if (!currentCharacter) return;
+    const existing = (currentCharacter.merits ?? [])
+        .filter(m => m.meritId !== request.meritId)
+        .map(m => ({meritId: m.meritId, dots: m.dots, details: m.details}));
+    await updateCharacter({merits: [...existing, request]});
+  }, [currentCharacter, updateCharacter]);
+
+  const removeMerit = useCallback(async (meritId: number): Promise<void> => {
+    if (!currentCharacter) return;
+    const remaining = (currentCharacter.merits ?? [])
+        .filter(m => m.meritId !== meritId)
+        .map(m => ({meritId: m.meritId, dots: m.dots, details: m.details}));
+    await updateCharacter({merits: remaining});
+  }, [currentCharacter, updateCharacter]);
+
+  const addFlaw = useCallback(async (request: VtmFlawAssignmentRequest): Promise<void> => {
+    if (!currentCharacter) return;
+    const existing = (currentCharacter.flaws ?? [])
+        .filter(f => f.flawId !== request.flawId)
+        .map(f => ({flawId: f.flawId, dots: f.dots, details: f.details}));
+    await updateCharacter({flaws: [...existing, request]});
+  }, [currentCharacter, updateCharacter]);
+
+  const removeFlaw = useCallback(async (flawId: number): Promise<void> => {
+    if (!currentCharacter) return;
+    const remaining = (currentCharacter.flaws ?? [])
+        .filter(f => f.flawId !== flawId)
+        .map(f => ({flawId: f.flawId, dots: f.dots, details: f.details}));
+    await updateCharacter({flaws: remaining});
+  }, [currentCharacter, updateCharacter]);
+
+  const addTouchstone = useCallback(async (request: VtmTouchstoneRequest): Promise<void> => {
+    if (!currentCharacter) return;
+    const existing = (currentCharacter.touchstones ?? [])
+        .map(t => ({name: t.name, conviction: t.conviction, description: t.description}));
+    await updateCharacter({touchstones: [...existing, request]});
+  }, [currentCharacter, updateCharacter]);
+
+  const removeTouchstone = useCallback(async (touchstoneId: number): Promise<void> => {
+    if (!currentCharacter) return;
+    const remaining = (currentCharacter.touchstones ?? [])
+        .filter(t => t.id !== touchstoneId)
+        .map(t => ({name: t.name, conviction: t.conviction, description: t.description}));
+    await updateCharacter({touchstones: remaining});
+  }, [currentCharacter, updateCharacter]);
 
   const deleteCharacter = useCallback(async (character: VtmCharacter): Promise<void> => {
     setSaving(true);
@@ -268,6 +357,8 @@ export function VtmProvider({children}: { children: ReactNode }) {
     clans,
     disciplines,
     predatorTypes,
+    merits,
+    flaws,
     currentCharacter,
     loading,
     saving,
@@ -284,6 +375,12 @@ export function VtmProvider({children}: { children: ReactNode }) {
     removeDiscipline,
     saveMask,
     deleteMask,
+    addMerit,
+    removeMerit,
+    addFlaw,
+    removeFlaw,
+    addTouchstone,
+    removeTouchstone,
     clearError: () => setError(null),
   };
 

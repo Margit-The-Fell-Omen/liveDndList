@@ -2,11 +2,18 @@ package dev.ushki.livedndlist.dto.vtm.request;
 
 import dev.ushki.livedndlist.entity.vtm.VtmAttributes;
 import dev.ushki.livedndlist.entity.vtm.VtmSkills;
+import dev.ushki.livedndlist.enums.BloodSeverity;
+import dev.ushki.livedndlist.enums.BloodSurge;
+import dev.ushki.livedndlist.enums.FeedingPenalty;
+import dev.ushki.livedndlist.enums.MendAmount;
+import dev.ushki.livedndlist.enums.PowerBonus;
+import dev.ushki.livedndlist.enums.RouseReroll;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -60,4 +67,51 @@ public class VtmCharacterRequest {
 
   @Schema(description = "VtM skills (dot ratings 0-5)")
   private VtmSkills skills;
+
+  @Schema(description = "Sire of the vampire")
+  private String sire;
+
+  @Min(value = 0, message = "Experience must be at least 0")
+  @Schema(description = "Experience points", example = "10")
+  private Integer experience;
+
+  @Min(value = 0, message = "Health must be at least 0")
+  @Schema(description = "Maximum health", example = "6")
+  private Integer health;
+
+  @Min(value = 0, message = "Willpower must be at least 0")
+  @Schema(description = "Maximum willpower", example = "5")
+  private Integer willpower;
+
+  @Min(value = 0, message = "Hunger must be at least 0")
+  @Max(value = 5, message = "Hunger must be at most 5")
+  @Schema(description = "Current hunger", example = "1")
+  private Integer hunger;
+
+  @Schema(description = "Blood surge dice (derived from blood potency)")
+  private BloodSurge bloodSurge;
+
+  @Schema(description = "Bane severity (derived from blood potency)")
+  private BloodSeverity bloodSeverity;
+
+  @Schema(description = "Feeding penalty (derived from blood potency)")
+  private FeedingPenalty feedingPenalty;
+
+  @Schema(description = "Power bonus dice (derived from blood potency)")
+  private PowerBonus powerBonus;
+
+  @Schema(description = "Superficial damage mended per Rouse Check (derived from blood potency)")
+  private MendAmount mendAmount;
+
+  @Schema(description = "Rouse Checks that may be re-rolled per night (derived from blood potency)")
+  private RouseReroll rouseReroll;
+
+  @Schema(description = "Reusable merits assigned to the character (replaces existing when provided)")
+  private List<VtmMeritAssignmentRequest> merits;
+
+  @Schema(description = "Reusable flaws assigned to the character (replaces existing when provided)")
+  private List<VtmFlawAssignmentRequest> flaws;
+
+  @Schema(description = "Mortal touchstones (replaces existing when provided)")
+  private List<VtmTouchstoneRequest> touchstones;
 }

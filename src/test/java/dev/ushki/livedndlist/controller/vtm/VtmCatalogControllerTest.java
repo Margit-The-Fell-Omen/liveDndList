@@ -15,6 +15,8 @@ import dev.ushki.livedndlist.enums.DisciplineType;
 import dev.ushki.livedndlist.exceptions.GlobalExceptionHandler;
 import dev.ushki.livedndlist.service.vtm.VtmClanCatalogService;
 import dev.ushki.livedndlist.service.vtm.VtmDisciplineCatalogService;
+import dev.ushki.livedndlist.service.vtm.VtmFlawCatalogService;
+import dev.ushki.livedndlist.service.vtm.VtmMeritCatalogService;
 import dev.ushki.livedndlist.service.vtm.VtmPredatorTypeCatalogService;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,6 +40,10 @@ class VtmCatalogControllerTest {
   private VtmDisciplineCatalogService disciplineCatalogService;
   @Mock
   private VtmPredatorTypeCatalogService predatorTypeCatalogService;
+  @Mock
+  private VtmMeritCatalogService meritCatalogService;
+  @Mock
+  private VtmFlawCatalogService flawCatalogService;
 
   private MockMvc mockMvc;
 
@@ -47,7 +53,7 @@ class VtmCatalogControllerTest {
     validator.afterPropertiesSet();
     VtmCatalogController controller =
         new VtmCatalogController(clanCatalogService, disciplineCatalogService,
-            predatorTypeCatalogService);
+            predatorTypeCatalogService, meritCatalogService, flawCatalogService);
     mockMvc = MockMvcBuilders.standaloneSetup(controller)
         .setControllerAdvice(new GlobalExceptionHandler())
         .setCustomArgumentResolvers(new AuthenticationPrincipalArgumentResolver())

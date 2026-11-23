@@ -32,8 +32,11 @@ import type {
   VtmDotsUpdateRequest,
   VtmMortalMask,
   VtmMortalMaskRequest,
+  VtmFlaw,
+  VtmMerit,
   VtmPower,
   VtmPredatorType,
+  TraitCategory,
 } from '@/types';
 import {
   clearAuthSession,
@@ -469,6 +472,16 @@ export const vtmApi = {
 
   getPredatorTypes: async (): Promise<VtmPredatorType[]> =>
       fetchWithAuth<VtmPredatorType[]>('/vtm/catalog/predator-types'),
+
+  getMerits: async (category?: TraitCategory): Promise<VtmMerit[]> => {
+    const query = category ? `?category=${category}` : '';
+    return fetchWithAuth<VtmMerit[]>(`/vtm/catalog/merits${query}`);
+  },
+
+  getFlaws: async (category?: TraitCategory): Promise<VtmFlaw[]> => {
+    const query = category ? `?category=${category}` : '';
+    return fetchWithAuth<VtmFlaw[]>(`/vtm/catalog/flaws${query}`);
+  },
 
   // ── Chronicles ───────────────────────────────────────────────
   listChronicles: async (

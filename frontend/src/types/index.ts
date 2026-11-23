@@ -711,6 +711,66 @@ export interface VtmSkills {
   technology: number;
 }
 
+export type TraitCategory = 'MENTAL' | 'PHYSICAL' | 'SOCIAL';
+
+export type BloodSurge =
+  | 'ONE_DIE' | 'TWO_DICE' | 'THREE_DICE' | 'FOUR_DICE' | 'FIVE_DICE'
+  | 'SIX_DICE' | 'SEVEN_DICE' | 'EIGHT_DICE' | 'NINE_DICE' | 'TEN_DICE';
+
+export type BloodSeverity = 'ZERO' | 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE';
+
+export type FeedingPenalty =
+  | 'NONE' | 'ANIMAL_BLOOD' | 'ANIMAL_AND_BAGGED' | 'ANIMAL_BAGGED_AND_COLD' | 'ALL_BLOOD';
+
+export type PowerBonus = 'ZERO' | 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE';
+
+export type MendAmount = 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE' | 'SIX';
+
+export type RouseReroll = 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE';
+
+export interface VtmMerit {
+  id: number;
+  name: string;
+  category: TraitCategory;
+  points: number;
+  description?: string;
+  sourcebook?: string;
+}
+
+export interface VtmFlaw {
+  id: number;
+  name: string;
+  category: TraitCategory;
+  points: number;
+  description?: string;
+  sourcebook?: string;
+}
+
+export interface CharacterMerit {
+  meritId: number;
+  name: string;
+  category: TraitCategory;
+  points: number;
+  dots?: number;
+  details?: string;
+}
+
+export interface CharacterFlaw {
+  flawId: number;
+  name: string;
+  category: TraitCategory;
+  points: number;
+  dots?: number;
+  details?: string;
+}
+
+export interface VtmTouchstone {
+  id: number;
+  name: string;
+  conviction?: string;
+  description?: string;
+}
+
 export interface VtmCharacter {
   id: number;
   chronicleId: number;
@@ -721,6 +781,17 @@ export interface VtmCharacter {
   generation?: number;
   humanity?: number;
   bloodPotency?: number;
+  sire?: string;
+  experience?: number;
+  health?: number;
+  willpower?: number;
+  hunger?: number;
+  bloodSurge?: BloodSurge;
+  bloodSeverity?: BloodSeverity;
+  feedingPenalty?: FeedingPenalty;
+  powerBonus?: PowerBonus;
+  mendAmount?: MendAmount;
+  rouseReroll?: RouseReroll;
   attributes?: VtmAttributes;
   skills?: VtmSkills;
   clanId?: number;
@@ -728,6 +799,9 @@ export interface VtmCharacter {
   predatorTypeId?: number;
   predatorTypeName?: string;
   disciplines: VtmDisciplineDots[];
+  merits?: CharacterMerit[];
+  flaws?: CharacterFlaw[];
+  touchstones?: VtmTouchstone[];
   mask?: VtmMortalMask | null;
   createdAt?: string;
   updatedAt?: string;
@@ -752,6 +826,24 @@ export interface VtmChronicle {
   characterCount: number;
 }
 
+export interface VtmMeritAssignmentRequest {
+  meritId: number;
+  dots?: number;
+  details?: string;
+}
+
+export interface VtmFlawAssignmentRequest {
+  flawId: number;
+  dots?: number;
+  details?: string;
+}
+
+export interface VtmTouchstoneRequest {
+  name: string;
+  conviction?: string;
+  description?: string;
+}
+
 export interface VtmCharacterRequest {
   clanId: number;
   predatorTypeId: number;
@@ -762,8 +854,22 @@ export interface VtmCharacterRequest {
   generation?: number;
   humanity?: number;
   bloodPotency?: number;
+  sire?: string;
+  experience?: number;
+  health?: number;
+  willpower?: number;
+  hunger?: number;
+  bloodSurge?: BloodSurge;
+  bloodSeverity?: BloodSeverity;
+  feedingPenalty?: FeedingPenalty;
+  powerBonus?: PowerBonus;
+  mendAmount?: MendAmount;
+  rouseReroll?: RouseReroll;
   attributes?: VtmAttributes;
   skills?: VtmSkills;
+  merits?: VtmMeritAssignmentRequest[];
+  flaws?: VtmFlawAssignmentRequest[];
+  touchstones?: VtmTouchstoneRequest[];
 }
 
 export interface VtmChronicleRequest {

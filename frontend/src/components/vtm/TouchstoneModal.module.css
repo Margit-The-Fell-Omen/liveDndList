@@ -1,0 +1,24 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.footerError {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
+.footerActions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-left: auto;
+}

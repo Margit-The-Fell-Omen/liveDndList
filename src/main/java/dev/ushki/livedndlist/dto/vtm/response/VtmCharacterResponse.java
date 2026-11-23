@@ -2,6 +2,12 @@ package dev.ushki.livedndlist.dto.vtm.response;
 
 import dev.ushki.livedndlist.entity.vtm.VtmAttributes;
 import dev.ushki.livedndlist.entity.vtm.VtmSkills;
+import dev.ushki.livedndlist.enums.BloodSeverity;
+import dev.ushki.livedndlist.enums.BloodSurge;
+import dev.ushki.livedndlist.enums.FeedingPenalty;
+import dev.ushki.livedndlist.enums.MendAmount;
+import dev.ushki.livedndlist.enums.PowerBonus;
+import dev.ushki.livedndlist.enums.RouseReroll;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -49,6 +55,48 @@ public class VtmCharacterResponse {
 
   @Schema(description = "VtM skills (dot ratings 0-5)")
   private VtmSkills skills;
+
+  @Schema(description = "Sire of the vampire")
+  private String sire;
+
+  @Schema(description = "Experience points", example = "10")
+  private Integer experience;
+
+  @Schema(description = "Maximum health", example = "6")
+  private Integer health;
+
+  @Schema(description = "Maximum willpower", example = "5")
+  private Integer willpower;
+
+  @Schema(description = "Current hunger", example = "1")
+  private Integer hunger;
+
+  @Schema(description = "Blood surge dice (derived from blood potency)")
+  private BloodSurge bloodSurge;
+
+  @Schema(description = "Bane severity (derived from blood potency)")
+  private BloodSeverity bloodSeverity;
+
+  @Schema(description = "Feeding penalty (derived from blood potency)")
+  private FeedingPenalty feedingPenalty;
+
+  @Schema(description = "Power bonus dice (derived from blood potency)")
+  private PowerBonus powerBonus;
+
+  @Schema(description = "Superficial damage mended per Rouse Check (derived from blood potency)")
+  private MendAmount mendAmount;
+
+  @Schema(description = "Rouse Checks that may be re-rolled per night (derived from blood potency)")
+  private RouseReroll rouseReroll;
+
+  @Schema(description = "Reusable merits possessed by the character")
+  private List<CharacterMeritResponse> merits;
+
+  @Schema(description = "Reusable flaws possessed by the character")
+  private List<CharacterFlawResponse> flaws;
+
+  @Schema(description = "Mortal touchstones of the character")
+  private List<VtmTouchstoneResponse> touchstones;
 
   @Schema(description = "Id of the character's clan", example = "1")
   private Long clanId;

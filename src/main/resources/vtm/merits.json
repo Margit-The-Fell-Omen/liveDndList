@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Acute Sense",
+    "category": "PHYSICAL",
+    "points": 1,
+    "description": "One of your senses is exceptionally sharp.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Ambidextrous",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "You can use both hands with equal dexterity.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Iron Gullet",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "You can stomach even the most degraded blood.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Eat Food",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "You can consume mortal food without immediately vomiting it back up.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Hardy",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "You recover from wounds more quickly than most Kindred.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Rapid Healing",
+    "category": "PHYSICAL",
+    "points": 2,
+    "description": "You mend superficial damage faster than normal.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Tough",
+    "category": "PHYSICAL",
+    "points": 1,
+    "description": "You are harder to hurt and recover from injury more easily.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Beautiful",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "Your appearance is striking and draws attention.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Fame",
+    "category": "SOCIAL",
+    "points": 3,
+    "description": "You are a known figure among mortals.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Resources",
+    "category": "SOCIAL",
+    "points": 3,
+    "description": "You have access to significant wealth and material assets.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Contacts",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "You know people in useful places.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Haven",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "You possess a secure and comfortable lair.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Retainer",
+    "category": "SOCIAL",
+    "points": 3,
+    "description": "A loyal mortal serves you.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Herd",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "You maintain a reliable group of mortals to feed upon.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Status",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "You hold standing within Kindred society.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Mask",
+    "category": "SOCIAL",
+    "points": 2,
+    "description": "You maintain a believable mortal identity.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Iron Will",
+    "category": "MENTAL",
+    "points": 2,
+    "description": "You resist mental influence and domination more easily.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Linguistic",
+    "category": "MENTAL",
+    "points": 1,
+    "description": "You have a gift for learning languages.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Time Sense",
+    "category": "MENTAL",
+    "points": 1,
+    "description": "You always know the time and can wake at will.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  },
+  {
+    "name": "Eidetic Memory",
+    "category": "MENTAL",
+    "points": 2,
+    "description": "You recall details with uncanny precision.",
+    "sourcebook": "Vampire: The Masquerade 5th Edition"
+  }
+]

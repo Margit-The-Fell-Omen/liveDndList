@@ -9,6 +9,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.ushki.livedndlist.cache.CacheManager;
 import dev.ushki.livedndlist.dto.vtm.seed.VtmClanSeed;
 import dev.ushki.livedndlist.dto.vtm.seed.VtmDisciplineSeed;
+import dev.ushki.livedndlist.dto.vtm.seed.VtmFlawSeed;
+import dev.ushki.livedndlist.dto.vtm.seed.VtmMeritSeed;
 import dev.ushki.livedndlist.dto.vtm.seed.VtmPredatorTypeSeed;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,12 +29,18 @@ class VtmCatalogLoaderTest {
   @Mock
   private VtmPredatorTypeSeeder predatorTypeSeeder;
   @Mock
+  private VtmMeritSeeder meritSeeder;
+  @Mock
+  private VtmFlawSeeder flawSeeder;
+  @Mock
   private CacheManager cacheManager;
 
   private VtmCatalogLoader loader;
   private List<VtmClanSeed> seededClans;
   private List<VtmDisciplineSeed> seededDisciplines;
   private List<VtmPredatorTypeSeed> seededPredatorTypes;
+  private List<VtmMeritSeed> seededMerits;
+  private List<VtmFlawSeed> seededFlaws;
 
   @BeforeEach
   void setUp() {
@@ -40,6 +48,8 @@ class VtmCatalogLoaderTest {
     seededClans = new ArrayList<>();
     seededDisciplines = new ArrayList<>();
     seededPredatorTypes = new ArrayList<>();
+    seededMerits = new ArrayList<>();
+    seededFlaws = new ArrayList<>();
     org.mockito.Mockito.doAnswer((Answer<Void>) invocation -> {
       seededDisciplines.add(invocation.getArgument(0));
       return null;
@@ -52,9 +62,17 @@ class VtmCatalogLoaderTest {
       seededPredatorTypes.add(invocation.getArgument(0));
       return null;
     }).when(predatorTypeSeeder).seed(any(VtmPredatorTypeSeed.class));
+    org.mockito.Mockito.doAnswer((Answer<Void>) invocation -> {
+      seededMerits.add(invocation.getArgument(0));
+      return null;
+    }).when(meritSeeder).seed(any(VtmMeritSeed.class));
+    org.mockito.Mockito.doAnswer((Answer<Void>) invocation -> {
+      seededFlaws.add(invocation.getArgument(0));
+      return null;
+    }).when(flawSeeder).seed(any(VtmFlawSeed.class));
 
     loader = new VtmCatalogLoader(new ObjectMapper(), disciplineSeeder, clanSeeder,
-        predatorTypeSeeder, cacheManager);
+        predatorTypeSeeder, meritSeeder, flawSeeder, cacheManager);
   }
 
   @Test
@@ -64,10 +82,14 @@ class VtmCatalogLoaderTest {
     verify(predatorTypeSeeder, times(6)).seed(any(VtmPredatorTypeSeed.class));
     verify(clanSeeder, times(7)).seed(any(VtmClanSeed.class));
     verify(disciplineSeeder, times(10)).seed(any(VtmDisciplineSeed.class));
+    verify(meritSeeder, times(20)).seed(any(VtmMeritSeed.class));
+    verify(flawSeeder, times(19)).seed(any(VtmFlawSeed.class));
 
     assertThat(seededPredatorTypes).hasSize(6);
     assertThat(seededClans).hasSize(7);
     assertThat(seededDisciplines).hasSize(10);
+    assertThat(seededMerits).hasSize(20);
+    assertThat(seededFlaws).hasSize(19);
   }
 
   @Test
@@ -83,6 +105,12 @@ class VtmCatalogLoaderTest {
     assertThat(seededPredatorTypes)
         .extracting(VtmPredatorTypeSeed::getName)
         .contains("Alleycat", "Farmer", "Cleaver", "Consensualist");
+    assertThat(seededMerits)
+        .extracting(VtmMeritSeed::getName)
+        .contains("Acute Sense", "Iron Will", "Resources", "Contacts");
+    assertThat(seededFlaws)
+        .extracting(VtmFlawSeed::getName)
+        .contains("Bestial", "Dark Secret", "Nightmares", "Phobia");
   }
 
   @Test
