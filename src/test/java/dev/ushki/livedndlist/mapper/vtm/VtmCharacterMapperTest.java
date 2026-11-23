@@ -4,20 +4,31 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 import dev.ushki.livedndlist.dto.vtm.request.VtmCharacterRequest;
+import dev.ushki.livedndlist.dto.vtm.response.CharacterFlawResponse;
+import dev.ushki.livedndlist.dto.vtm.response.CharacterMeritResponse;
 import dev.ushki.livedndlist.dto.vtm.response.DisciplineDotsResponse;
 import dev.ushki.livedndlist.dto.vtm.response.MortalMaskResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmCharacterResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmPowerResponse;
+import dev.ushki.livedndlist.dto.vtm.response.VtmTouchstoneResponse;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacter;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacterDiscipline;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacterDisciplineKey;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterFlaw;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterFlawKey;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterMerit;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterMeritKey;
 import dev.ushki.livedndlist.entity.vtm.VtmClan;
 import dev.ushki.livedndlist.entity.vtm.VtmChronicle;
 import dev.ushki.livedndlist.entity.vtm.VtmDiscipline;
+import dev.ushki.livedndlist.entity.vtm.VtmFlaw;
+import dev.ushki.livedndlist.entity.vtm.VtmMerit;
 import dev.ushki.livedndlist.entity.vtm.VtmMortalMask;
 import dev.ushki.livedndlist.entity.vtm.VtmPower;
 import dev.ushki.livedndlist.entity.vtm.VtmPredatorType;
+import dev.ushki.livedndlist.entity.vtm.VtmTouchstone;
 import dev.ushki.livedndlist.enums.DisciplineType;
+import dev.ushki.livedndlist.enums.TraitCategory;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterDisciplineRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterFlawRepository;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterMeritRepository;
@@ -195,5 +206,82 @@ class VtmCharacterMapperTest {
   @Test
   void toMaskResponseIsNullForNullMask() {
     assertThat(mapper.toMaskResponse(null)).isNull();
+  }
+
+  @Test
+  void toResponseIncludesMeritsFlawsAndTouchstones() {
+    VtmCharacter character = VtmCharacter.builder()
+        .id(10L).chronicle(chronicle).clan(clan).predatorType(predatorType)
+        .name("Anna").build();
+
+    when(disciplineRepository.findByCharacterId(10L)).thenReturn(List.of());
+    when(maskRepository.findByCharacterId(10L)).thenReturn(Optional.empty());
+
+    VtmCharacterMerit meritRow = VtmCharacterMerit.builder()
+        .id(new VtmCharacterMeritKey(10L, 1L)).dots(1).details("Sharp ears").build();
+    when(characterMeritRepository.findByCharacterId(10L)).thenReturn(List.of(meritRow));
+    when(meritRepository.findById(1L)).thenReturn(Optional.of(VtmMerit.builder()
+        .id(1L).name("Acute Sense").category(TraitCategory.PHYSICAL).points(1).build()));
+
+    VtmCharacterFlaw flawRow = VtmCharacterFlaw.builder()
+        .id(new VtmCharacterFlawKey(10L, 3L)).dots(2).details("Rage").build();
+    when(characterFlawRepository.findByCharacterId(10L)).thenReturn(List.of(flawRow));
+    when(flawRepository.findById(3L)).thenReturn(Optional.of(VtmFlaw.builder()
+        .id(3L).name("Bestial").category(TraitCategory.PHYSICAL).points(2).build()));
+
+    VtmTouchstone touchstone = VtmTouchstone.builder()
+        .id(7L).characterId(10L).name("Martha")
+        .conviction("Protect the innocent").description("Her sister").build();
+    when(touchstoneRepository.findByCharacterId(10L)).thenReturn(List.of(touchstone));
+
+    VtmCharacterResponse response = mapper.toResponse(character);
+
+    assertThat(response.getMerits()).hasSize(1);
+    CharacterMeritResponse merit = response.getMerits().get(0);
+    assertThat(merit.getMeritId()).isEqualTo(1L);
+    assertThat(merit.getName()).isEqualTo("Acute Sense");
+    assertThat(merit.getCategory()).isEqualTo(TraitCategory.PHYSICAL);
+    assertThat(merit.getPoints()).isEqualTo(1);
+    assertThat(merit.getDots()).isEqualTo(1);
+    assertThat(merit.getDetails()).isEqualTo("Sharp ears");
+
+    assertThat(response.getFlaws()).hasSize(1);
+    CharacterFlawResponse flaw = response.getFlaws().get(0);
+    assertThat(flaw.getFlawId()).isEqualTo(3L);
+    assertThat(flaw.getName()).isEqualTo("Bestial");
+    assertThat(flaw.getCategory()).isEqualTo(TraitCategory.PHYSICAL);
+    assertThat(flaw.getPoints()).isEqualTo(2);
+    assertThat(flaw.getDots()).isEqualTo(2);
+    assertThat(flaw.getDetails()).isEqualTo("Rage");
+
+    assertThat(response.getTouchstones()).hasSize(1);
+    VtmTouchstoneResponse ts = response.getTouchstones().get(0);
+    assertThat(ts.getId()).isEqualTo(7L);
+    assertThat(ts.getName()).isEqualTo("Martha");
+    assertThat(ts.getConviction()).isEqualTo("Protect the innocent");
+    assertThat(ts.getDescription()).isEqualTo("Her sister");
+  }
+
+  @Test
+  void toResponseSkipsMeritAndFlawWithMissingCatalogEntries() {
+    VtmCharacter character = VtmCharacter.builder().id(10L).chronicle(chronicle).build();
+
+    when(disciplineRepository.findByCharacterId(10L)).thenReturn(List.of());
+    when(maskRepository.findByCharacterId(10L)).thenReturn(Optional.empty());
+    when(characterMeritRepository.findByCharacterId(10L)).thenReturn(List.of(
+        VtmCharacterMerit.builder()
+            .id(new VtmCharacterMeritKey(10L, 99L)).dots(1).build()));
+    when(meritRepository.findById(99L)).thenReturn(Optional.empty());
+    when(characterFlawRepository.findByCharacterId(10L)).thenReturn(List.of(
+        VtmCharacterFlaw.builder()
+            .id(new VtmCharacterFlawKey(10L, 98L)).dots(1).build()));
+    when(flawRepository.findById(98L)).thenReturn(Optional.empty());
+    when(touchstoneRepository.findByCharacterId(10L)).thenReturn(List.of());
+
+    VtmCharacterResponse response = mapper.toResponse(character);
+
+    assertThat(response.getMerits()).isEmpty();
+    assertThat(response.getFlaws()).isEmpty();
+    assertThat(response.getTouchstones()).isEmpty();
   }
 }

@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -12,17 +13,26 @@ import dev.ushki.livedndlist.dto.vtm.request.MortalMaskRequest;
 import dev.ushki.livedndlist.dto.vtm.request.VtmCharacterRequest;
 import dev.ushki.livedndlist.dto.vtm.request.VtmDisciplineAssignmentRequest;
 import dev.ushki.livedndlist.dto.vtm.request.VtmDotsUpdateRequest;
+import dev.ushki.livedndlist.dto.vtm.request.VtmFlawAssignmentRequest;
+import dev.ushki.livedndlist.dto.vtm.request.VtmMeritAssignmentRequest;
+import dev.ushki.livedndlist.dto.vtm.request.VtmTouchstoneRequest;
 import dev.ushki.livedndlist.dto.vtm.response.MortalMaskResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmCharacterResponse;
 import dev.ushki.livedndlist.entity.User;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacter;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacterDiscipline;
 import dev.ushki.livedndlist.entity.vtm.VtmCharacterDisciplineKey;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterFlaw;
+import dev.ushki.livedndlist.entity.vtm.VtmCharacterMerit;
 import dev.ushki.livedndlist.entity.vtm.VtmChronicle;
 import dev.ushki.livedndlist.entity.vtm.VtmClan;
 import dev.ushki.livedndlist.entity.vtm.VtmDiscipline;
+import dev.ushki.livedndlist.entity.vtm.VtmFlaw;
+import dev.ushki.livedndlist.entity.vtm.VtmMerit;
 import dev.ushki.livedndlist.entity.vtm.VtmMortalMask;
 import dev.ushki.livedndlist.entity.vtm.VtmPredatorType;
+import dev.ushki.livedndlist.entity.vtm.VtmTouchstone;
+import dev.ushki.livedndlist.enums.TraitCategory;
 import dev.ushki.livedndlist.exceptions.ResourceNotFoundException;
 import dev.ushki.livedndlist.mapper.vtm.VtmCharacterMapper;
 import dev.ushki.livedndlist.repository.vtm.VtmCharacterDisciplineRepository;
@@ -400,5 +410,200 @@ class VtmCharacterServiceTest {
     service.deleteMask(10L, "alice");
 
     verify(maskRepository).delete(mask);
+  }
+
+  private VtmCharacterRequest.VtmCharacterRequestBuilder baseRequestBuilder() {
+    return VtmCharacterRequest.builder().clanId(1L).predatorTypeId(1L).name("Anna");
+  }
+
+  private VtmCharacterRequest.VtmCharacterRequestBuilder updateRequestBuilder() {
+    return VtmCharacterRequest.builder().name("Anna");
+  }
+
+  private VtmMerit merit(Long id, String name, TraitCategory category, int points) {
+    return VtmMerit.builder().id(id).name(name).category(category).points(points).build();
+  }
+
+  private VtmFlaw flaw(Long id, String name, TraitCategory category, int points) {
+    return VtmFlaw.builder().id(id).name(name).category(category).points(points).build();
+  }
+
+  private void stubCreatePrerequisites(VtmCharacterRequest request) {
+    when(access.ownedChronicle(5L, "alice")).thenReturn(chronicle);
+    when(clanRepository.findById(1L)).thenReturn(Optional.of(clan));
+    when(predatorTypeRepository.findById(1L)).thenReturn(Optional.of(predatorType));
+    when(characterMapper.toEntity(request, chronicle, clan, predatorType)).thenReturn(character);
+    when(characterRepository.save(character)).thenReturn(character);
+    when(characterMapper.toResponse(character))
+        .thenReturn(VtmCharacterResponse.builder().id(10L).build());
+  }
+
+  @Test
+  void createAssignsMeritsFlawsAndTouchstonesWithDefaultDots() {
+    VtmCharacterRequest request = baseRequestBuilder()
+        .merits(List.of(
+            VtmMeritAssignmentRequest.builder().meritId(1L).build(),
+            VtmMeritAssignmentRequest.builder().meritId(2L).dots(4)
+                .details("Old money").build()))
+        .flaws(List.of(VtmFlawAssignmentRequest.builder().flawId(3L).build()))
+        .touchstones(List.of(VtmTouchstoneRequest.builder()
+            .name("Martha").conviction("Protect the innocent")
+            .description("Her sister").build()))
+        .build();
+
+    stubCreatePrerequisites(request);
+    when(meritRepository.findById(1L))
+        .thenReturn(Optional.of(merit(1L, "Acute Sense", TraitCategory.PHYSICAL, 1)));
+    when(meritRepository.findById(2L))
+        .thenReturn(Optional.of(merit(2L, "Resources", TraitCategory.SOCIAL, 3)));
+    when(flawRepository.findById(3L))
+        .thenReturn(Optional.of(flaw(3L, "Bestial", TraitCategory.PHYSICAL, 2)));
+
+    service.create(5L, request, "alice");
+
+    verify(characterMeritRepository).deleteByCharacterId(10L);
+    ArgumentCaptor<VtmCharacterMerit> meritCaptor =
+        ArgumentCaptor.forClass(VtmCharacterMerit.class);
+    verify(characterMeritRepository, times(2)).save(meritCaptor.capture());
+    List<VtmCharacterMerit> savedMerits = meritCaptor.getAllValues();
+    VtmCharacterMerit acuteSense = savedMerits.stream()
+        .filter(m -> m.getId().getMeritId().equals(1L)).findFirst().orElseThrow();
+    assertThat(acuteSense.getId().getCharacterId()).isEqualTo(10L);
+    assertThat(acuteSense.getDots()).isEqualTo(1);
+    assertThat(acuteSense.getDetails()).isNull();
+    VtmCharacterMerit resources = savedMerits.stream()
+        .filter(m -> m.getId().getMeritId().equals(2L)).findFirst().orElseThrow();
+    assertThat(resources.getDots()).isEqualTo(4);
+    assertThat(resources.getDetails()).isEqualTo("Old money");
+
+    ArgumentCaptor<VtmCharacterFlaw> flawCaptor =
+        ArgumentCaptor.forClass(VtmCharacterFlaw.class);
+    verify(characterFlawRepository).deleteByCharacterId(10L);
+    verify(characterFlawRepository).save(flawCaptor.capture());
+    assertThat(flawCaptor.getValue().getId().getFlawId()).isEqualTo(3L);
+    assertThat(flawCaptor.getValue().getDots()).isEqualTo(2);
+
+    ArgumentCaptor<VtmTouchstone> touchstoneCaptor =
+        ArgumentCaptor.forClass(VtmTouchstone.class);
+    verify(touchstoneRepository).deleteByCharacterId(10L);
+    verify(touchstoneRepository).save(touchstoneCaptor.capture());
+    VtmTouchstone touchstone = touchstoneCaptor.getValue();
+    assertThat(touchstone.getCharacterId()).isEqualTo(10L);
+    assertThat(touchstone.getName()).isEqualTo("Martha");
+    assertThat(touchstone.getConviction()).isEqualTo("Protect the innocent");
+    assertThat(touchstone.getDescription()).isEqualTo("Her sister");
+  }
+
+  @Test
+  void createWithoutLedgerListsPersistsNoRows() {
+    VtmCharacterRequest request = baseRequestBuilder().build();
+    stubCreatePrerequisites(request);
+
+    service.create(5L, request, "alice");
+
+    verify(characterMeritRepository, never()).save(any(VtmCharacterMerit.class));
+    verify(characterFlawRepository, never()).save(any(VtmCharacterFlaw.class));
+    verify(touchstoneRepository, never()).save(any(VtmTouchstone.class));
+  }
+
+  @Test
+  void createRejectsUnknownMerit() {
+    VtmCharacterRequest request = baseRequestBuilder()
+        .merits(List.of(VtmMeritAssignmentRequest.builder().meritId(99L).build()))
+        .build();
+    when(access.ownedChronicle(5L, "alice")).thenReturn(chronicle);
+    when(clanRepository.findById(1L)).thenReturn(Optional.of(clan));
+    when(predatorTypeRepository.findById(1L)).thenReturn(Optional.of(predatorType));
+    when(characterMapper.toEntity(request, chronicle, clan, predatorType)).thenReturn(character);
+    when(characterRepository.save(character)).thenReturn(character);
+    when(meritRepository.findById(99L)).thenReturn(Optional.empty());
+
+    assertThatThrownBy(() -> service.create(5L, request, "alice"))
+        .isInstanceOf(ResourceNotFoundException.class);
+  }
+
+  @Test
+  void updateWithMeritsReplacesExistingWithoutTouchingFlawsOrTouchstones() {
+    VtmCharacterRequest request = updateRequestBuilder()
+        .merits(List.of(VtmMeritAssignmentRequest.builder().meritId(2L).dots(3).build()))
+        .build();
+
+    when(access.ownedCharacter(10L, "alice")).thenReturn(character);
+    when(characterRepository.save(character)).thenReturn(character);
+    when(meritRepository.findById(2L))
+        .thenReturn(Optional.of(merit(2L, "Resources", TraitCategory.SOCIAL, 3)));
+    when(characterMapper.toResponse(character))
+        .thenReturn(VtmCharacterResponse.builder().id(10L).build());
+
+    service.update(10L, request, "alice");
+
+    verify(characterMeritRepository).deleteByCharacterId(10L);
+    ArgumentCaptor<VtmCharacterMerit> captor =
+        ArgumentCaptor.forClass(VtmCharacterMerit.class);
+    verify(characterMeritRepository).save(captor.capture());
+    assertThat(captor.getValue().getId().getMeritId()).isEqualTo(2L);
+    assertThat(captor.getValue().getDots()).isEqualTo(3);
+    verify(characterFlawRepository, never()).deleteByCharacterId(10L);
+    verify(touchstoneRepository, never()).deleteByCharacterId(10L);
+  }
+
+  @Test
+  void updateWithEmptyMeritListClearsMerits() {
+    VtmCharacterRequest request = updateRequestBuilder().merits(List.of()).build();
+    when(access.ownedCharacter(10L, "alice")).thenReturn(character);
+    when(characterRepository.save(character)).thenReturn(character);
+    when(characterMapper.toResponse(character))
+        .thenReturn(VtmCharacterResponse.builder().id(10L).build());
+
+    service.update(10L, request, "alice");
+
+    verify(characterMeritRepository).deleteByCharacterId(10L);
+    verify(characterMeritRepository, never()).save(any(VtmCharacterMerit.class));
+  }
+
+  @Test
+  void updateWithTouchstonesReplacesExisting() {
+    VtmCharacterRequest request = updateRequestBuilder()
+        .touchstones(List.of(VtmTouchstoneRequest.builder().name("Martha").build()))
+        .build();
+    when(access.ownedCharacter(10L, "alice")).thenReturn(character);
+    when(characterRepository.save(character)).thenReturn(character);
+    when(characterMapper.toResponse(character))
+        .thenReturn(VtmCharacterResponse.builder().id(10L).build());
+
+    service.update(10L, request, "alice");
+
+    verify(touchstoneRepository).deleteByCharacterId(10L);
+    ArgumentCaptor<VtmTouchstone> captor = ArgumentCaptor.forClass(VtmTouchstone.class);
+    verify(touchstoneRepository).save(captor.capture());
+    assertThat(captor.getValue().getName()).isEqualTo("Martha");
+    assertThat(captor.getValue().getCharacterId()).isEqualTo(10L);
+  }
+
+  @Test
+  void updateRejectsUnknownFlaw() {
+    VtmCharacterRequest request = updateRequestBuilder()
+        .flaws(List.of(VtmFlawAssignmentRequest.builder().flawId(99L).build()))
+        .build();
+    when(access.ownedCharacter(10L, "alice")).thenReturn(character);
+    when(characterRepository.save(character)).thenReturn(character);
+    when(flawRepository.findById(99L)).thenReturn(Optional.empty());
+
+    assertThatThrownBy(() -> service.update(10L, request, "alice"))
+        .isInstanceOf(ResourceNotFoundException.class);
+  }
+
+  @Test
+  void deleteRemovesMeritsFlawsAndTouchstones() {
+    when(access.ownedCharacter(10L, "alice")).thenReturn(character);
+    when(maskRepository.findByCharacterId(10L)).thenReturn(Optional.empty());
+    when(characterDisciplineRepository.findByCharacterId(10L)).thenReturn(List.of());
+
+    service.delete(10L, "alice");
+
+    verify(characterMeritRepository).deleteByCharacterId(10L);
+    verify(characterFlawRepository).deleteByCharacterId(10L);
+    verify(touchstoneRepository).deleteByCharacterId(10L);
+    verify(characterRepository).deleteById(10L);
   }
 }

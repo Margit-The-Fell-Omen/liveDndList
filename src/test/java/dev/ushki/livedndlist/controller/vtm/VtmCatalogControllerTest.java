@@ -9,9 +9,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import dev.ushki.livedndlist.dto.vtm.response.VtmClanResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmDisciplineResponse;
+import dev.ushki.livedndlist.dto.vtm.response.VtmFlawResponse;
+import dev.ushki.livedndlist.dto.vtm.response.VtmMeritResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmPowerResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmPredatorTypeResponse;
 import dev.ushki.livedndlist.enums.DisciplineType;
+import dev.ushki.livedndlist.enums.TraitCategory;
 import dev.ushki.livedndlist.exceptions.GlobalExceptionHandler;
 import dev.ushki.livedndlist.service.vtm.VtmClanCatalogService;
 import dev.ushki.livedndlist.service.vtm.VtmDisciplineCatalogService;
@@ -130,5 +133,66 @@ class VtmCatalogControllerTest {
         .andExpect(jsonPath("$.data[0].name").value("Alleycat"));
 
     verify(predatorTypeCatalogService).listPredatorTypes();
+  }
+
+  @Test
+  @DisplayName("GET /merits without a category lists all")
+  void listMeritsWithoutCategory() throws Exception {
+    when(meritCatalogService.listMerits(null)).thenReturn(List.of(
+        VtmMeritResponse.builder().id(1L).name("Acute Sense")
+            .category(TraitCategory.PHYSICAL).points(1).build()));
+
+    mockMvc.perform(get("/api/v1/vtm/catalog/merits"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.data[0].name").value("Acute Sense"))
+        .andExpect(jsonPath("$.data[0].category").value("PHYSICAL"))
+        .andExpect(jsonPath("$.data[0].points").value(1));
+
+    verify(meritCatalogService).listMerits(null);
+  }
+
+  @Test
+  @DisplayName("GET /merits forwards the category filter")
+  void listMeritsWithCategory() throws Exception {
+    when(meritCatalogService.listMerits(TraitCategory.SOCIAL)).thenReturn(List.of(
+        VtmMeritResponse.builder().id(2L).name("Resources")
+            .category(TraitCategory.SOCIAL).points(3).build()));
+
+    mockMvc.perform(get("/api/v1/vtm/catalog/merits").param("category", "SOCIAL"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.data[0].name").value("Resources"))
+        .andExpect(jsonPath("$.data[0].category").value("SOCIAL"));
+
+    verify(meritCatalogService).listMerits(TraitCategory.SOCIAL);
+  }
+
+  @Test
+  @DisplayName("GET /flaws without a category lists all")
+  void listFlawsWithoutCategory() throws Exception {
+    when(flawCatalogService.listFlaws(null)).thenReturn(List.of(
+        VtmFlawResponse.builder().id(1L).name("Bestial")
+            .category(TraitCategory.PHYSICAL).points(2).build()));
+
+    mockMvc.perform(get("/api/v1/vtm/catalog/flaws"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.data[0].name").value("Bestial"))
+        .andExpect(jsonPath("$.data[0].category").value("PHYSICAL"));
+
+    verify(flawCatalogService).listFlaws(null);
+  }
+
+  @Test
+  @DisplayName("GET /flaws forwards the category filter")
+  void listFlawsWithCategory() throws Exception {
+    when(flawCatalogService.listFlaws(TraitCategory.MENTAL)).thenReturn(List.of(
+        VtmFlawResponse.builder().id(3L).name("Nightmares")
+            .category(TraitCategory.MENTAL).points(1).build()));
+
+    mockMvc.perform(get("/api/v1/vtm/catalog/flaws").param("category", "MENTAL"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.data[0].name").value("Nightmares"))
+        .andExpect(jsonPath("$.data[0].category").value("MENTAL"));
+
+    verify(flawCatalogService).listFlaws(TraitCategory.MENTAL);
   }
 }

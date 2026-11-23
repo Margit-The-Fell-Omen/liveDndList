@@ -4,13 +4,18 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.ushki.livedndlist.dto.vtm.response.VtmClanResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmDisciplineResponse;
+import dev.ushki.livedndlist.dto.vtm.response.VtmFlawResponse;
+import dev.ushki.livedndlist.dto.vtm.response.VtmMeritResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmPowerResponse;
 import dev.ushki.livedndlist.dto.vtm.response.VtmPredatorTypeResponse;
 import dev.ushki.livedndlist.entity.vtm.VtmClan;
 import dev.ushki.livedndlist.entity.vtm.VtmDiscipline;
+import dev.ushki.livedndlist.entity.vtm.VtmFlaw;
+import dev.ushki.livedndlist.entity.vtm.VtmMerit;
 import dev.ushki.livedndlist.entity.vtm.VtmPower;
 import dev.ushki.livedndlist.entity.vtm.VtmPredatorType;
 import dev.ushki.livedndlist.enums.DisciplineType;
+import dev.ushki.livedndlist.enums.TraitCategory;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -139,5 +144,47 @@ class VtmCatalogMapperTest {
   @Test
   void toPowerResponsesIsEmptyForEmptyList() {
     assertThat(mapper.toPowerResponses(List.of())).isEmpty();
+  }
+
+  @Test
+  void meritResponseMapsAllFields() {
+    VtmMerit merit = VtmMerit.builder()
+        .id(5L).name("Acute Sense").category(TraitCategory.PHYSICAL).points(1)
+        .description("Sharp senses").sourcebook("Core").build();
+
+    VtmMeritResponse response = mapper.toMeritResponse(merit);
+
+    assertThat(response.getId()).isEqualTo(5L);
+    assertThat(response.getName()).isEqualTo("Acute Sense");
+    assertThat(response.getCategory()).isEqualTo(TraitCategory.PHYSICAL);
+    assertThat(response.getPoints()).isEqualTo(1);
+    assertThat(response.getDescription()).isEqualTo("Sharp senses");
+    assertThat(response.getSourcebook()).isEqualTo("Core");
+  }
+
+  @Test
+  void meritResponseIsNullForNullMerit() {
+    assertThat(mapper.toMeritResponse(null)).isNull();
+  }
+
+  @Test
+  void flawResponseMapsAllFields() {
+    VtmFlaw flaw = VtmFlaw.builder()
+        .id(6L).name("Bestial").category(TraitCategory.SOCIAL).points(2)
+        .description("Beast within").sourcebook("Core").build();
+
+    VtmFlawResponse response = mapper.toFlawResponse(flaw);
+
+    assertThat(response.getId()).isEqualTo(6L);
+    assertThat(response.getName()).isEqualTo("Bestial");
+    assertThat(response.getCategory()).isEqualTo(TraitCategory.SOCIAL);
+    assertThat(response.getPoints()).isEqualTo(2);
+    assertThat(response.getDescription()).isEqualTo("Beast within");
+    assertThat(response.getSourcebook()).isEqualTo("Core");
+  }
+
+  @Test
+  void flawResponseIsNullForNullFlaw() {
+    assertThat(mapper.toFlawResponse(null)).isNull();
   }
 }
