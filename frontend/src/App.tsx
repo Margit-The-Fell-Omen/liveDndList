@@ -1,13 +1,16 @@
 // src/App.tsx
 
-import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom';
+import {BrowserRouter, Navigate, Outlet, Route, Routes} from 'react-router-dom';
 import {AuthProvider, useAuth} from './context/AuthContext';
 import {ThemeProvider} from './context/ThemeContext';
 import {CharacterProvider} from './context/CharacterContext';
+import {CharacterHubProvider} from './context/CharacterHubContext';
 import {VtmProvider} from './context/VtmContext';
 import {Layout} from './components/layout/Layout';
 import {MainPage} from './pages/MainPage';
 import {AuthPage} from './pages/AuthPage';
+import {PublicSharePage} from './pages/PublicSharePage';
+import {VtmDbAdminPage} from './pages/VtmDbAdminPage';
 
 function ProtectedRoute({children}: { children: React.ReactNode }) {
   const {isAuthenticated, loading} = useAuth();
@@ -23,23 +26,48 @@ function ProtectedRoute({children}: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-function AppRoutes() {
+function ProtectedLayout() {
+  return (
+      <ProtectedRoute>
+        <CharacterProvider>
+          <VtmProvider>
+            <CharacterHubProvider>
+              <Layout>
+                <Outlet/>
+              </Layout>
+            </CharacterHubProvider>
+          </VtmProvider>
+        </CharacterProvider>
+      </ProtectedRoute>
+  );
+}
+
+function AuthenticatedRoutes() {
   return (
       <Routes>
         <Route path="/auth" element={<AuthPage/>}/>
+        <Route element={<ProtectedLayout/>}>
+          <Route path="/" element={<MainPage/>}/>
+          <Route path="/vtm/admin" element={<VtmDbAdminPage/>}/>
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace/>}/>
+      </Routes>
+  );
+}
 
+function AppRoutes() {
+  return (
+      <Routes>
+        {/* Public share view must never mount auth or character providers. */}
+        <Route path="/s/:token" element={<PublicSharePage/>}/>
         <Route
-            path="/"
+            path="*"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <MainPage/>
-                </Layout>
-              </ProtectedRoute>
+              <AuthProvider>
+                <AuthenticatedRoutes/>
+              </AuthProvider>
             }
         />
-
-        <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>
   );
 }
@@ -48,13 +76,7 @@ function App() {
   return (
       <BrowserRouter>
         <ThemeProvider>
-          <AuthProvider>
-            <CharacterProvider>
-              <VtmProvider>
-                <AppRoutes/>
-              </VtmProvider>
-            </CharacterProvider>
-          </AuthProvider>
+          <AppRoutes/>
         </ThemeProvider>
       </BrowserRouter>
   );

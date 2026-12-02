@@ -1,6 +1,6 @@
+import {useLocation} from 'react-router-dom';
 import {useAuth} from '@/context/AuthContext';
-import {useCharacter} from '@/context/CharacterContext';
-import {useVtm} from '@/context/VtmContext';
+import {useCharacterHub} from '@/context/CharacterHubContext';
 import {ThemeToggle} from '@/components/common/ThemeToggle';
 import {Button} from '@/components/common/Button';
 import DndIcon from '@assets/icons/dndIcon.svg?react';
@@ -13,15 +13,17 @@ interface HeaderProps {
 
 export function Header({isSidebarExpanded, onToggleSidebar}: HeaderProps) {
   const {user, logout} = useAuth();
-  const {currentCharacter} = useCharacter();
-  const vtm = useVtm();
+  const {active} = useCharacterHub();
+  const location = useLocation();
 
-  const isVtmActive = Boolean(vtm.currentCharacter);
-  const title = isVtmActive
-      ? 'Vampire Sheet'
-      : currentCharacter
-          ? 'D&D Sheet'
-          : 'Character Sheet';
+  const isVtmAdmin = location.pathname.startsWith('/vtm/admin');
+  const title = isVtmAdmin
+      ? 'VTM DB Admin'
+      : active?.system === 'VTM5'
+          ? 'Vampire Sheet'
+          : active
+              ? 'D&D Sheet'
+              : 'Character Sheet';
 
   return (
       <header className={styles.header}>

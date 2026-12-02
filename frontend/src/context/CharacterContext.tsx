@@ -1,4 +1,4 @@
-import {createContext, type ReactNode, useCallback, useContext, useEffect, useState} from 'react';
+import {createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState} from 'react';
 import {charactersApi, equipmentApi, referenceDataApi} from '@/services/api';
 import {useAuth} from './AuthContext';
 import type {
@@ -31,6 +31,7 @@ export function CharacterProvider({children}: CharacterProviderProps) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [feats, setFeats] = useState<DndFeat[]>([]);
+  const selectionRequestRef = useRef(0);
 
   const fetchReferenceData = useCallback(async (): Promise<void> => {
     try {
@@ -60,15 +61,28 @@ export function CharacterProvider({children}: CharacterProviderProps) {
   }, [isAuthenticated]);
 
   const selectCharacter = useCallback(async (id: number): Promise<void> => {
+    const requestId = ++selectionRequestRef.current;
     setLoading(true);
     try {
       const character = await charactersApi.getById(id);
+      if (selectionRequestRef.current !== requestId) return;
       setCurrentCharacter(character);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load character.');
+      if (selectionRequestRef.current === requestId) {
+        setError(err instanceof Error ? err.message : 'Failed to load character.');
+      }
     } finally {
-      setLoading(false);
+      if (selectionRequestRef.current === requestId) {
+        setLoading(false);
+      }
     }
+  }, []);
+
+  const clearCurrent = useCallback((): void => {
+    // Invalidate any in-flight selection so a late response cannot resurrect a character.
+    selectionRequestRef.current += 1;
+    setCurrentCharacter(null);
+    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -80,6 +94,7 @@ export function CharacterProvider({children}: CharacterProviderProps) {
       };
       loadData();
     } else {
+      selectionRequestRef.current += 1;
       setCharacters([]);
       setCurrentCharacter(null);
       setRaces([]);
@@ -162,7 +177,7 @@ export function CharacterProvider({children}: CharacterProviderProps) {
 
   const deleteCharacter = async (id: number): Promise<void> => {
     await charactersApi.delete(id);
-    if (currentCharacter?.id === id) setCurrentCharacter(null);
+    if (currentCharacter?.id === id) clearCurrent();
     await fetchCharacters();
   };
 
@@ -358,6 +373,7 @@ export function CharacterProvider({children}: CharacterProviderProps) {
     fetchCharacters,
     fetchReferenceData,
     selectCharacter,
+    clearCurrent,
     createCharacter,
     updateCharacter,
     deleteCharacter,

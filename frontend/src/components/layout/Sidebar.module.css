@@ -71,16 +71,6 @@
   cursor: not-allowed;
 }
 
-.railCreateVtm {
-  color: #c084fc;
-  border-color: rgba(124, 58, 237, 0.5);
-}
-
-.railCreateVtm:hover:not(:disabled) {
-  border-color: #a855f7;
-  color: #a855f7;
-}
-
 .railList {
   display: flex;
   flex-direction: column;
@@ -168,10 +158,35 @@
   padding: var(--space-lg);
 }
 
+.adminLinkRow {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.adminLink {
+  display: block;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.adminLink:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-accent-primary);
+}
+
 .characterItem {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
+  border-left: 3px solid transparent;
   border-radius: var(--radius-md);
   transition: background-color var(--transition-fast);
 }
@@ -182,7 +197,11 @@
 
 .characterItem.active {
   background-color: var(--color-bg-tertiary);
-  border-left: 3px solid var(--color-accent-primary);
+  border-left-color: var(--color-accent-primary);
+}
+
+.vtmItem {
+  border-left-color: rgba(124, 58, 237, 0.35);
 }
 
 .characterButton {
@@ -226,11 +245,41 @@
 }
 
 .characterMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
+}
+
+.characterMetaText {
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.systemBadge {
+  flex-shrink: 0;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.systemBadgeVtm {
+  background-color: rgba(124, 58, 237, 0.14);
+  color: #c084fc;
+}
+
+.systemBadgeDnd {
+  color: var(--color-text-secondary);
 }
 
 .deleteButton {
@@ -322,14 +371,6 @@
 
 .vtmAvatar {
   background: linear-gradient(135deg, #7c3aed, #db2777);
-}
-
-.railDivider {
-  width: 24px;
-  height: 1px;
-  margin: var(--space-xs) 0;
-  background-color: var(--color-border);
-  flex-shrink: 0;
 }
 
 @media (max-width: 1023px) {

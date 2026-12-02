@@ -113,6 +113,11 @@
   color: var(--color-accent-primary);
 }
 
+.nameInput {
+  flex: 1;
+  min-width: 0;
+}
+
 .nameInput input {
   font-size: var(--font-size-3xl);
   font-family: var(--font-family-primary);

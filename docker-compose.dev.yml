@@ -40,6 +40,8 @@ services:
       SPRING_DATA_REDIS_PORT: 6380
       SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD}
       APP_JWT_SECRET: ${APP_JWT_SECRET}
+      # Share links must point at the dev frontend, not the production domain.
+      APP_FRONTEND_BASE_URL: ${APP_FRONTEND_BASE_URL:-http://localhost:81}
       SERVER_SERVLET_SESSION_COOKIE_SECURE: "false"
       LOGGING_FILE_NAME: /app/logs/backend.log
       LOGGING_LOGBACK_ROLLINGPOLICY_FILE_NAME_PATTERN: /app/logs/backend.%d{yyyy-MM-dd}.%i.log.gz

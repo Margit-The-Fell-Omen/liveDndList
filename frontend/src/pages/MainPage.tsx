@@ -1,5 +1,5 @@
 import {useCharacter} from '@/context/CharacterContext';
-import {useVtm} from '@/context/VtmContext';
+import {useCharacterHub} from '@/context/CharacterHubContext';
 import {Card} from '@/components/common/Card';
 import {VtmCharacterSheet} from '@/components/vtm/VtmCharacterSheet';
 import {CharacterHeader} from '@/components/character/CharacterHeader';
@@ -17,9 +17,9 @@ import styles from './MainPage.module.css';
 
 export function MainPage() {
   const {currentCharacter, loading} = useCharacter();
-  const vtm = useVtm();
+  const {active} = useCharacterHub();
 
-  if (vtm.currentCharacter) {
+  if (active?.system === 'VTM5') {
     return <VtmCharacterSheet/>;
   }
 

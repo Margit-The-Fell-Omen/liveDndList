@@ -36,6 +36,16 @@ import type {
   VtmMerit,
   VtmPower,
   VtmPredatorType,
+  VtmAddColumnRequest,
+  VtmBackupInfo,
+  VtmCreateTableRequest,
+  VtmEditColumnRequest,
+  VtmQueryInfo,
+  VtmQueryRequest,
+  VtmQueryResult,
+  VtmRowMutationRequest,
+  VtmTableData,
+  VtmTableSummary,
   TraitCategory,
 } from '@/types';
 import {
@@ -194,11 +204,16 @@ async function fetchWithAuth<T>(endpoint: string, options: RequestInit = {}): Pr
   return parseResponse<T>(response);
 }
 
-async function parseResponse<T>(response: Response): Promise<T> {
+async function parseResponse<T>(
+    response: Response,
+    redirectOnUnauthorized = true,
+): Promise<T> {
   if (response.status === 401) {
-    clearAuthSession();
-    window.location.href = '/auth';
-    throw new Error('Session expired. Please log in again.');
+    if (redirectOnUnauthorized) {
+      clearAuthSession();
+      window.location.href = '/auth';
+    }
+    throw new Error('Unauthorized');
   }
 
   if (!response.ok) {
@@ -231,7 +246,22 @@ async function fetchPublic<T>(endpoint: string, options: RequestInit = {}): Prom
       ...options.headers,
     },
   });
-  return parseResponse<T>(response);
+  return parseResponse<T>(response, false);
+}
+
+async function fetchWithAuthBlob(endpoint: string): Promise<Blob> {
+  const token = getAccessToken();
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    headers: {
+      ...(token && {Authorization: `Bearer ${token}`}),
+    },
+  });
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(
+        formatApiErrorMessage(errorData, `Request failed with status ${response.status}`));
+  }
+  return response.blob();
 }
 
 interface PageParams {
@@ -645,4 +675,147 @@ export const vtmApi = {
       fetchWithAuth<void>(`${characterPath(chronicleId, characterId)}/mask`, {
         method: 'DELETE',
       }),
+
+  // ── Share links ──────────────────────────────────────────────
+  getShareLink: async (characterId: number): Promise<ShareLinkResponse> =>
+      fetchWithAuth<ShareLinkResponse>(`/vtm/characters/${characterId}/share-link`, {
+        method: 'POST',
+      }),
+
+  regenerateShareLink: async (characterId: number): Promise<ShareLinkResponse> =>
+      fetchWithAuth<ShareLinkResponse>(
+          `/vtm/characters/${characterId}/share-link/regenerate`,
+          {method: 'POST'},
+      ),
+};
+
+const adminTablePath = (table: string): string =>
+    `/vtm/admin/tables/${encodeURIComponent(table)}`;
+
+export const vtmAdminApi = {
+  listTables: async (): Promise<VtmTableSummary[]> =>
+      fetchWithAuth<VtmTableSummary[]>('/vtm/admin/tables'),
+
+  getTable: async (
+      table: string,
+      page = 0,
+      size = 50
+  ): Promise<VtmTableData> =>
+      fetchWithAuth<VtmTableData>(
+          `${adminTablePath(table)}?page=${page}&size=${size}`),
+
+  createTable: async (data: VtmCreateTableRequest): Promise<VtmTableSummary> =>
+      fetchWithAuth<VtmTableSummary>('/vtm/admin/tables', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+  dropTable: async (table: string): Promise<VtmBackupInfo> =>
+      fetchWithAuth<VtmBackupInfo>(adminTablePath(table), {method: 'DELETE'}),
+
+  addColumn: async (
+      table: string,
+      data: VtmAddColumnRequest
+  ): Promise<void> =>
+      fetchWithAuth<void>(`${adminTablePath(table)}/columns`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+  editColumn: async (
+      table: string,
+      column: string,
+      data: VtmEditColumnRequest
+  ): Promise<void> =>
+      fetchWithAuth<void>(
+          `${adminTablePath(table)}/columns/${encodeURIComponent(column)}`,
+          {method: 'PUT', body: JSON.stringify(data)}),
+
+  dropColumn: async (table: string, column: string): Promise<void> =>
+      fetchWithAuth<void>(
+          `${adminTablePath(table)}/columns/${encodeURIComponent(column)}`,
+          {method: 'DELETE'}),
+
+  insertRow: async (
+      table: string,
+      data: VtmRowMutationRequest
+  ): Promise<void> =>
+      fetchWithAuth<void>(`${adminTablePath(table)}/rows`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+  updateRow: async (
+      table: string,
+      data: VtmRowMutationRequest
+  ): Promise<void> =>
+      fetchWithAuth<void>(`${adminTablePath(table)}/rows`, {
+        method: 'PUT',
+        body: JSON.stringify(data),
+      }),
+
+  deleteRow: async (
+      table: string,
+      data: VtmRowMutationRequest
+  ): Promise<void> =>
+      fetchWithAuth<void>(`${adminTablePath(table)}/rows`, {
+        method: 'DELETE',
+        body: JSON.stringify(data),
+      }),
+
+  backupTable: async (table: string): Promise<VtmBackupInfo> =>
+      fetchWithAuth<VtmBackupInfo>(`${adminTablePath(table)}/backup`, {
+        method: 'POST',
+      }),
+
+  exportTable: async (table: string): Promise<Blob> =>
+      fetchWithAuthBlob(`${adminTablePath(table)}/export`),
+
+  listBackups: async (): Promise<VtmBackupInfo[]> =>
+      fetchWithAuth<VtmBackupInfo[]>('/vtm/admin/backups'),
+
+  backupDatabase: async (): Promise<VtmBackupInfo> =>
+      fetchWithAuth<VtmBackupInfo>('/vtm/admin/backups/database', {method: 'POST'}),
+
+  restoreBackup: async (id: number): Promise<void> =>
+      fetchWithAuth<void>(`/vtm/admin/backups/${id}/restore`, {method: 'POST'}),
+
+  deleteBackup: async (id: number): Promise<void> =>
+      fetchWithAuth<void>(`/vtm/admin/backups/${id}`, {method: 'DELETE'}),
+
+  downloadBackup: async (id: number): Promise<Blob> =>
+      fetchWithAuthBlob(`/vtm/admin/backups/${id}/download`),
+
+  listQueries: async (lab?: string): Promise<VtmQueryInfo[]> =>
+      fetchWithAuth<VtmQueryInfo[]>(
+          `/vtm/admin/queries${lab ? `?lab=${encodeURIComponent(lab)}` : ''}`),
+
+  getQuery: async (id: number): Promise<VtmQueryInfo> =>
+      fetchWithAuth<VtmQueryInfo>(`/vtm/admin/queries/${id}`),
+
+  createQuery: async (data: VtmQueryRequest): Promise<VtmQueryInfo> =>
+      fetchWithAuth<VtmQueryInfo>('/vtm/admin/queries', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+  updateQuery: async (
+      id: number,
+      data: VtmQueryRequest
+  ): Promise<VtmQueryInfo> =>
+      fetchWithAuth<VtmQueryInfo>(`/vtm/admin/queries/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data),
+      }),
+
+  deleteQuery: async (id: number): Promise<void> =>
+      fetchWithAuth<void>(`/vtm/admin/queries/${id}`, {method: 'DELETE'}),
+
+  runQuery: async (id: number): Promise<VtmQueryResult> =>
+      fetchWithAuth<VtmQueryResult>(`/vtm/admin/queries/${id}/run`, {
+        method: 'POST',
+      }),
+
+  exportQuery: async (id: number): Promise<Blob> =>
+      fetchWithAuthBlob(`/vtm/admin/queries/${id}/export`),
 };

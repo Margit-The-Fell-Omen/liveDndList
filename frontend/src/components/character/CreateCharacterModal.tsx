@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {useCharacter} from '@/context/CharacterContext';
 import {Modal} from '@/components/common/Modal';
 import {Button} from '@/components/common/Button';
@@ -20,9 +20,16 @@ import {EMPTY_RACE_SELECTION, isRaceSelectionComplete, type RaceSelection} from 
 interface CreateCharacterModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialSystem?: 'DND14' | 'DND24';
 }
 
 const STEPS = ['System', 'Race', 'Class', 'Background', 'Details'];
+
+const systemKeyFor = (system?: 'DND14' | 'DND24'): '' | '2014' | '2024' => {
+  if (system === 'DND24') return '2024';
+  if (system === 'DND14') return '2014';
+  return '';
+};
 
 const INITIAL_SCORES: AbilityScores = {
   strength: 10,
@@ -54,11 +61,15 @@ function is2024Content(item: {
   return sysKey.includes('2024') || itemKey.includes('2024');
 }
 
-export function CreateCharacterModal({isOpen, onClose}: CreateCharacterModalProps) {
+export function CreateCharacterModal({
+  isOpen,
+  onClose,
+  initialSystem,
+}: CreateCharacterModalProps) {
   const {createCharacter, races, classes, backgrounds, saving} = useCharacter();
 
-  const [step, setStep] = useState(0);
-  const [gameSystemKey, setGameSystemKey] = useState('');
+  const [step, setStep] = useState(initialSystem ? 1 : 0);
+  const [gameSystemKey, setGameSystemKey] = useState<string>(systemKeyFor(initialSystem));
   const [raceSelection, setRaceSelection] = useState<RaceSelection>(EMPTY_RACE_SELECTION);
   const [classKey, setClassKey] = useState('');
   const [backgroundKey, setBackgroundKey] = useState('');
@@ -66,6 +77,20 @@ export function CreateCharacterModal({isOpen, onClose}: CreateCharacterModalProp
   const [alignment, setAlignment] = useState<CharacterAlignment | ''>('');
   const [abilityScores, setAbilityScores] = useState<AbilityScores>(INITIAL_SCORES);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    setStep(initialSystem ? 1 : 0);
+    setGameSystemKey(systemKeyFor(initialSystem));
+    setRaceSelection(EMPTY_RACE_SELECTION);
+    setClassKey('');
+    setBackgroundKey('');
+    setName('');
+    setAlignment('');
+    setAbilityScores(INITIAL_SCORES);
+    setError(null);
+  }, [isOpen, initialSystem]);
 
   // --- Filter Logic ---
 
@@ -103,8 +128,8 @@ export function CreateCharacterModal({isOpen, onClose}: CreateCharacterModalProp
   };
 
   const handleClose = () => {
-    setStep(0);
-    setGameSystemKey('');
+    setStep(initialSystem ? 1 : 0);
+    setGameSystemKey(systemKeyFor(initialSystem));
     setRaceSelection(EMPTY_RACE_SELECTION);
     setClassKey('');
     setBackgroundKey('');
@@ -161,13 +186,16 @@ export function CreateCharacterModal({isOpen, onClose}: CreateCharacterModalProp
   };
 
   const hp = computeHitPoints(filteredClasses, classKey, abilityScores.constitution);
+  const isFirstStep = step === (initialSystem ? 1 : 0);
+  const wizardSteps = initialSystem ? STEPS.slice(1) : STEPS;
+  const wizardStep = initialSystem ? step - 1 : step;
 
   const footer = (
       <div className={styles.footer}>
         {error && <span className={styles.footerError}>{error}</span>}
         <div className={styles.footerActions}>
-          <Button variant="secondary" onClick={step === 0 ? handleClose : handleBack}>
-            {step === 0 ? 'Cancel' : 'Back'}
+          <Button variant="secondary" onClick={isFirstStep ? handleClose : handleBack}>
+            {isFirstStep ? 'Cancel' : 'Back'}
           </Button>
           {step < STEPS.length - 1 ? (
               <Button onClick={handleNext} disabled={!canAdvance()}>
@@ -190,7 +218,7 @@ export function CreateCharacterModal({isOpen, onClose}: CreateCharacterModalProp
           size="large"
           footer={footer}
       >
-        <WizardProgress steps={STEPS} currentStep={step}/>
+        <WizardProgress steps={wizardSteps} currentStep={wizardStep}/>
 
         <div className={styles.stepBody}>
           {step === 0 && (

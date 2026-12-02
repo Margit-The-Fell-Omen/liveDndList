@@ -1,0 +1,130 @@
+.page {
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  background-color: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.brandIcon {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  color: var(--color-accent-primary);
+}
+
+.brandIcon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.topbarActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.sharedLabel {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+  color: var(--color-text-muted);
+}
+
+.errorCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 560px;
+  margin: var(--space-2xl) auto;
+  padding: var(--space-xl);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.errorTitle {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-primary);
+}
+
+.errorText {
+  margin: 0;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.errorHint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.homeLink {
+  margin-top: var(--space-sm);
+  color: var(--color-accent-primary);
+  font-weight: 600;
+}
+
+.footerNote {
+  margin: var(--space-lg) 0 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: var(--space-md);
+  }
+
+  .container {
+    padding: var(--space-md);
+  }
+
+  .sharedLabel {
+    display: none;
+  }
+}

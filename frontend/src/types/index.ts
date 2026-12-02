@@ -387,6 +387,21 @@ export interface CharacterSummary {
   characterType?: CharacterType;
 }
 
+/**
+ * A system-agnostic reference to a character shown in the unified character list.
+ * The system-specific payloads stay in their own contexts; this is only the identity
+ * and display metadata needed for navigation.
+ */
+export interface CharacterRef {
+  key: string;
+  system: CharacterType;
+  id: number;
+  name: string;
+  meta: string;
+  updatedAt?: string;
+  chronicleId?: number;
+  chronicleTitle?: string;
+}
 
 export interface Character {
   id: number;
@@ -539,6 +554,7 @@ export interface CharacterContextType {
   fetchCharacters: () => Promise<void>;
   fetchReferenceData: () => Promise<void>;
   selectCharacter: (id: number) => Promise<void>;
+  clearCurrent: () => void;
   createCharacter: (data: CharacterCreateRequest) => Promise<Character>;
   updateCharacter: (id: number, data: CharacterUpdateRequest) => Promise<Character>;
   deleteCharacter: (id: number) => Promise<void>;
@@ -560,6 +576,15 @@ export interface CharacterContextType {
   deleteCustomFeature: (id: number) => Promise<void>;
   // Resources
   adjustResource: (resourceKey: string, delta: number) => Promise<void>;
+}
+
+export interface CharacterHubContextType {
+  characters: CharacterRef[];
+  active: CharacterRef | null;
+  loading: boolean;
+  select: (character: CharacterRef) => void;
+  clearSelection: () => void;
+  deleteCharacter: (character: CharacterRef) => Promise<void>;
 }
 
 export interface EquipmentData {
@@ -605,7 +630,7 @@ export interface ImportCharacterRequest {
 export interface PublicCharacterResponse {
   characterType: CharacterType;
   dndCharacter?: Character;
-  vtmCharacter?: Record<string, unknown>;
+  vtmCharacter?: VtmCharacter;
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -894,4 +919,97 @@ export interface VtmMortalMaskRequest {
   occupation?: string;
   coverStory?: string;
   description?: string;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// VTM DATABASE ADMIN UTILITY (LAB 7-8)
+// ═══════════════════════════════════════════════════════════════
+
+export interface VtmTableSummary {
+  name: string;
+  rowCount: number;
+}
+
+export interface VtmColumnInfo {
+  name: string;
+  dataType: string;
+  nullable: boolean;
+  defaultValue?: string | null;
+  primaryKey: boolean;
+  ordinalPosition: number;
+}
+
+export interface VtmTableData {
+  name: string;
+  columns: VtmColumnInfo[];
+  primaryKey: string[];
+  rows: Record<string, string | null>[];
+  totalRows: number;
+  page: number;
+  size: number;
+}
+
+export interface VtmColumnDefinition {
+  name: string;
+  type: string;
+  nullable: boolean;
+  primaryKey: boolean;
+}
+
+export interface VtmCreateTableRequest {
+  name: string;
+  columns: VtmColumnDefinition[];
+}
+
+export interface VtmAddColumnRequest {
+  name: string;
+  type: string;
+  nullable: boolean;
+}
+
+export interface VtmEditColumnRequest {
+  newName?: string;
+  newType?: string;
+}
+
+export interface VtmRowMutationRequest {
+  values: Record<string, string | null>;
+  primaryKey?: Record<string, string | null>;
+}
+
+export interface VtmBackupInfo {
+  id: number;
+  name: string;
+  backupType: 'TABLE' | 'ROW' | 'DATABASE';
+  tableName?: string | null;
+  rowCount: number;
+  createdAt: string;
+}
+
+export type VtmQueryLab = 'LAB5' | 'LAB6' | 'CUSTOM';
+
+export interface VtmQueryInfo {
+  id: number;
+  name: string;
+  lab: VtmQueryLab;
+  description?: string | null;
+  sql: string;
+  systemQuery: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface VtmQueryRequest {
+  name: string;
+  lab: VtmQueryLab;
+  description?: string;
+  sql: string;
+}
+
+export interface VtmQueryResult {
+  columns: string[];
+  rows: (string | null)[][];
+  rowCount: number;
+  truncated: boolean;
+  elapsedMs: number;
 }

@@ -8,6 +8,7 @@ import {DisciplinePickerModal} from './DisciplinePickerModal';
 import {MortalMaskModal} from './MortalMaskModal';
 import {TraitPickerModal} from './TraitPickerModal';
 import {TouchstoneModal} from './TouchstoneModal';
+import {ShareCharacterModal} from '@/components/share/ShareCharacterModal';
 import type {
   BloodSeverity,
   BloodSurge,
@@ -240,6 +241,7 @@ export function VtmCharacterSheet() {
 
   const [isDisciplinePickerOpen, setIsDisciplinePickerOpen] = useState(false);
   const [isMaskModalOpen, setIsMaskModalOpen] = useState(false);
+  const [isShareOpen, setIsShareOpen] = useState(false);
   const [traitModal, setTraitModal] = useState<{open: boolean; kind: 'merit' | 'flaw'}>(
       {open: false, kind: 'merit'});
   const [isTouchstoneModalOpen, setIsTouchstoneModalOpen] = useState(false);
@@ -392,6 +394,14 @@ export function VtmCharacterSheet() {
                     title="Game system cannot be changed after creation.">
                 Vampire: The Masquerade 5e
               </span>
+              <Button
+                  variant="secondary"
+                  size="small"
+                  onClick={() => setIsShareOpen(true)}
+                  disabled={saving}
+              >
+                Share
+              </Button>
             </div>
             <div className={styles.chipRow}>
               <button
@@ -963,6 +973,13 @@ export function VtmCharacterSheet() {
             title={infoTouchstone?.name ?? ''}
             description={infoTouchstone?.description}
             sections={[{title: 'Conviction', body: infoTouchstone?.conviction}]}
+        />
+        <ShareCharacterModal
+            isOpen={isShareOpen}
+            onClose={() => setIsShareOpen(false)}
+            system="VTM5"
+            characterId={currentCharacter.id}
+            characterName={currentCharacter.name}
         />
       </div>
   );

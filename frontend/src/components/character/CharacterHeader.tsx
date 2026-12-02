@@ -11,6 +11,7 @@ import {BackgroundPickerModal} from './BackgroundPickerModal';
 import {LevelUpModal} from './LevelUpModal';
 import {LevelDownModal} from './LevelDownModal';
 import {SetLevelModal} from './SetLevelModal';
+import {ShareCharacterModal} from '@/components/share/ShareCharacterModal';
 import {getRaceDisplayName} from '@/utils/races';
 import {excessLevels, formatClassLevels, pendingLevels, totalLevelOf} from '@/utils/classes';
 import {levelForXp} from '@/utils/experience';
@@ -50,6 +51,7 @@ export function CharacterHeader({className}: { className?: string }) {
   const [isLevelDownOpen, setIsLevelDownOpen] = useState(false);
   const [isAddClassOpen, setIsAddClassOpen] = useState(false);
   const [isSetLevelOpen, setIsSetLevelOpen] = useState(false);
+  const [isShareOpen, setIsShareOpen] = useState(false);
 
   const debouncedUpdate = useDebouncedCallback(
       (payload: object) => {
@@ -185,6 +187,14 @@ export function CharacterHeader({className}: { className?: string }) {
                     title="Game System cannot be changed after creation.">
                 {systemLabel}
               </span>
+              <Button
+                  variant="secondary"
+                  size="small"
+                  onClick={() => setIsShareOpen(true)}
+                  disabled={saving}
+              >
+                Share
+              </Button>
             </div>
           </div>
 
@@ -336,6 +346,14 @@ export function CharacterHeader({className}: { className?: string }) {
             disabledKeys={takenClassKeys}
             onConfirm={handleAddNewClass}
             saving={saving}
+        />
+
+        <ShareCharacterModal
+            isOpen={isShareOpen}
+            onClose={() => setIsShareOpen(false)}
+            system={currentCharacter.characterType}
+            characterId={currentCharacter.id}
+            characterName={characterName || currentCharacter.name}
         />
       </>
   );
