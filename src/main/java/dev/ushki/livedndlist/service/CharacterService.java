@@ -13,7 +13,6 @@ import dev.ushki.livedndlist.entity.dndCharacter.DndCharacter;
 import dev.ushki.livedndlist.entity.dndCharacter.Equipment;
 import dev.ushki.livedndlist.entity.dndCharacter.Spell;
 import dev.ushki.livedndlist.exceptions.ResourceNotFoundException;
-import dev.ushki.livedndlist.exceptions.UnauthorizedException;
 import dev.ushki.livedndlist.mapper.CharacterMapper;
 import dev.ushki.livedndlist.mapper.EquipmentMapper;
 import dev.ushki.livedndlist.repository.CharacterRepository;
@@ -29,6 +28,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -187,6 +187,7 @@ public class CharacterService {
 
   @Transactional
   public void delete(Long id, String username) {
+    findCharacterWithOwnershipCheck(id, username);
 
     characterRepository.deleteAllSkillsByCharacterId(id);
     characterRepository.deleteAllClassesByCharacterId(id);
@@ -304,7 +305,7 @@ public class CharacterService {
 
   private void verifyOwnership(DndCharacter character, String username) {
     if (!character.getOwner().getUsername().equals(username)) {
-      throw new UnauthorizedException("You don't have access to this character");
+      throw new AccessDeniedException("You don't have access to this character");
     }
   }
 

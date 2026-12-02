@@ -27,7 +27,7 @@ export interface SelectOption {
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
   error?: string | null;
-  options: (SelectOption | string)[];
+  options: ReadonlyArray<SelectOption | string>;
   placeholder?: string;
   fullWidth?: boolean;
 }

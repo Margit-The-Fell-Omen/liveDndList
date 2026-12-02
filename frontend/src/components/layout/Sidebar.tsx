@@ -1,5 +1,6 @@
 import {useMemo, useState} from 'react';
 import {Link} from 'react-router-dom';
+import {useAuth} from '@/context/AuthContext';
 import {useCharacterHub} from '@/context/CharacterHubContext';
 import {Button} from '@/components/common/Button';
 import {ConfirmModal} from '@/components/common/Modal';
@@ -21,7 +22,9 @@ interface SidebarProps {
 const initialFor = (name: string) => name.trim().charAt(0).toUpperCase() || '?';
 
 export function Sidebar({isExpanded, setIsExpanded, isDesktop}: SidebarProps) {
+  const {user} = useAuth();
   const {characters, active, loading, select, deleteCharacter} = useCharacterHub();
+  const isAdmin = user?.roles?.includes('ROLE_ADMIN') ?? false;
 
   const [deleteModal, setDeleteModal] = useState<DeleteModalState>(
       {open: false, character: null});
@@ -254,11 +257,13 @@ export function Sidebar({isExpanded, setIsExpanded, isDesktop}: SidebarProps) {
               {loading && <p className={styles.emptyMessage}>Loading...</p>}
             </nav>
 
-            <div className={styles.adminLinkRow}>
-              <Link to="/vtm/admin" className={styles.adminLink}>
-                VTM DB Admin
-              </Link>
-            </div>
+            {isAdmin && (
+                <div className={styles.adminLinkRow}>
+                  <Link to="/vtm/admin" className={styles.adminLink}>
+                    VTM DB Admin
+                  </Link>
+                </div>
+            )}
           </div>
         </aside>
 

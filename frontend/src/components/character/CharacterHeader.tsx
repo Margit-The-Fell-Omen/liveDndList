@@ -40,7 +40,6 @@ export function CharacterHeader({className}: { className?: string }) {
   } = useCharacter();
 
   const [characterName, setCharacterName] = useState('');
-  const [backgroundKey, setBackgroundKey] = useState<string>('');
   const [alignment, setAlignment] = useState<string>('');
   const [experience, setExperience] = useState(0);
 
@@ -63,7 +62,6 @@ export function CharacterHeader({className}: { className?: string }) {
   useEffect(() => {
     if (currentCharacter) {
       setCharacterName(currentCharacter.name);
-      setBackgroundKey(currentCharacter.backgroundKey);
       setAlignment(currentCharacter.alignment);
       setExperience(currentCharacter.experiencePoints);
     }
@@ -120,7 +118,6 @@ export function CharacterHeader({className}: { className?: string }) {
 
   const handleBackgroundConfirm = async (bgKey: string) => {
     await updateCharacter(currentCharacter.id, {backgroundKey: bgKey});
-    setBackgroundKey(bgKey);
     setIsBackgroundPickerOpen(false);
   };
 

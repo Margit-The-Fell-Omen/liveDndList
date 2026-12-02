@@ -26,11 +26,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @ExtendWith(MockitoExtension.class)
@@ -88,25 +90,63 @@ class AuthServiceTest {
   }
 
   @Test
-  @DisplayName("Should register user successfully")
+  @DisplayName("Should register user and return an authenticated token pair")
   void shouldRegisterUserSuccessfully() {
-    RegisterRequest request = RegisterRequest.builder()
+    RegisterRequest request = registerRequest();
+    UserDetails userDetails = mock(UserDetails.class);
+
+    when(userRepository.existsByUsername(anyString())).thenReturn(false);
+    when(userRepository.existsByEmail(anyString())).thenReturn(false);
+    when(userRepository.count()).thenReturn(1L);
+    when(passwordEncoder.encode(anyString())).thenReturn("encoded_password");
+    when(userRepository.save(any(User.class))).thenReturn(testUser);
+    when(userMapper.toResponse(any(User.class))).thenReturn(testUserResponse);
+    when(userDetailsService.loadUserByUsername(anyString())).thenReturn(userDetails);
+    when(jwtTokenProvider.generateToken(any())).thenReturn("access-token");
+    when(jwtTokenProvider.generateRefreshToken(any())).thenReturn("refresh-token");
+    when(jwtTokenProvider.getExpirationMs()).thenReturn(3600000L);
+
+    JwtResponse result = authService.register(request);
+
+    assertThat(result.getAccessToken()).isEqualTo("access-token");
+    assertThat(result.getRefreshToken()).isEqualTo("refresh-token");
+    assertThat(result.getUser().getUsername()).isEqualTo("testuser");
+
+    ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
+    verify(userRepository).save(userCaptor.capture());
+    assertThat(userCaptor.getValue().getRole()).isEqualTo(Role.ROLE_USER);
+  }
+
+  @Test
+  @DisplayName("Should make the first registered account an administrator")
+  void firstRegisteredUserBecomesAdmin() {
+    RegisterRequest request = registerRequest();
+    UserDetails userDetails = mock(UserDetails.class);
+
+    when(userRepository.existsByUsername(anyString())).thenReturn(false);
+    when(userRepository.existsByEmail(anyString())).thenReturn(false);
+    when(userRepository.count()).thenReturn(0L);
+    when(passwordEncoder.encode(anyString())).thenReturn("encoded_password");
+    when(userRepository.save(any(User.class))).thenReturn(testUser);
+    when(userMapper.toResponse(any(User.class))).thenReturn(testUserResponse);
+    when(userDetailsService.loadUserByUsername(anyString())).thenReturn(userDetails);
+    when(jwtTokenProvider.generateToken(any())).thenReturn("access-token");
+    when(jwtTokenProvider.generateRefreshToken(any())).thenReturn("refresh-token");
+    when(jwtTokenProvider.getExpirationMs()).thenReturn(3600000L);
+
+    authService.register(request);
+
+    ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
+    verify(userRepository).save(userCaptor.capture());
+    assertThat(userCaptor.getValue().getRole()).isEqualTo(Role.ROLE_ADMIN);
+  }
+
+  private RegisterRequest registerRequest() {
+    return RegisterRequest.builder()
         .username("newuser")
         .email("new@test.com")
         .password("password123")
         .build();
-
-    when(userRepository.existsByUsername(anyString())).thenReturn(false);
-    when(userRepository.existsByEmail(anyString())).thenReturn(false);
-    when(passwordEncoder.encode(anyString())).thenReturn("encoded_password");
-    when(userRepository.save(any(User.class))).thenReturn(testUser);
-    when(userMapper.toResponse(any(User.class))).thenReturn(testUserResponse);
-
-    UserResponse result = authService.register(request);
-
-    assertThat(result).isNotNull();
-    assertThat(result.getUsername()).isEqualTo("testuser");
-    verify(userRepository).save(any(User.class));
   }
 
   @Test

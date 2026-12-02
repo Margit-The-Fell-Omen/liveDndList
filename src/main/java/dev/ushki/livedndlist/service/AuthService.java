@@ -5,7 +5,6 @@ import dev.ushki.livedndlist.dto.request.LoginRequest;
 import dev.ushki.livedndlist.dto.request.RefreshTokenRequest;
 import dev.ushki.livedndlist.dto.request.RegisterRequest;
 import dev.ushki.livedndlist.dto.response.JwtResponse;
-import dev.ushki.livedndlist.dto.response.UserResponse;
 import dev.ushki.livedndlist.entity.User;
 import dev.ushki.livedndlist.enums.Role;
 import dev.ushki.livedndlist.exceptions.DuplicateResourceException;
@@ -21,6 +20,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -88,7 +88,8 @@ public class AuthService {
         .build();
   }
 
-  public UserResponse register(RegisterRequest request) {
+  @Transactional
+  public JwtResponse register(RegisterRequest request) {
     if (userRepository.existsByUsername(request.getUsername())) {
       throw new DuplicateResourceException("Username already exists");
     }
@@ -97,17 +98,31 @@ public class AuthService {
       throw new DuplicateResourceException("Email already exists");
     }
 
+    // The first account bootstraps the administrator role; every later account is a
+    // regular user. Admin-only endpoints are protected by SecurityConfig.
+    Role role = userRepository.count() == 0 ? Role.ROLE_ADMIN : Role.ROLE_USER;
+
     User user = User.builder()
         .username(request.getUsername())
         .email(request.getEmail())
         .password(passwordEncoder.encode(request.getPassword()))
-        .role(Role.ROLE_ADMIN)
+        .role(role)
         .enabled(true)
         .build();
 
     User savedUser = userRepository.save(user);
     cacheManager.invalidateByPrefix("Users");
 
-    return userMapper.toResponse(savedUser);
+    UserDetails userDetails = userDetailsService.loadUserByUsername(savedUser.getUsername());
+    String accessToken = jwtTokenProvider.generateToken(userDetails);
+    String refreshToken = jwtTokenProvider.generateRefreshToken(userDetails);
+
+    return JwtResponse.builder()
+        .accessToken(accessToken)
+        .refreshToken(refreshToken)
+        .tokenType("Bearer")
+        .expiresIn(jwtTokenProvider.getExpirationMs() / 1000)
+        .user(userMapper.toResponse(savedUser))
+        .build();
   }
 }

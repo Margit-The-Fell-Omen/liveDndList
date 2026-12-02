@@ -16,9 +16,9 @@ export function CombatStats({className}: { className?: string }) {
 
   useEffect(() => {
     if (!currentCharacter) return;
-    setSpeedDraft(String(currentCharacter.speed));
+    setSpeedDraft(String(currentCharacter.speeds?.WALK ?? 30));
     setAcBonusDraft(String(currentCharacter.armorClassBonus ?? 0));
-  }, [currentCharacter?.id, currentCharacter?.speed, currentCharacter?.armorClassBonus]);
+  }, [currentCharacter?.id, currentCharacter?.speeds, currentCharacter?.armorClassBonus]);
 
   const debouncedUpdate = useDebouncedCallback(
       (key: EditableCombatKey, value: number) => {

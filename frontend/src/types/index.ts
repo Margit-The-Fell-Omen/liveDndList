@@ -310,7 +310,7 @@ export interface PendingChoiceResponse {
   chooseCount: number;
   optionsSource: ChoiceOptionsSource;
   optionsFilter: unknown; // JsonNode
-  currentSelection: unknown | null;
+  currentSelection: unknown[] | null;
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -508,6 +508,7 @@ export interface CharacterUpdateRequest {
   currentHitPoints?: number;
   temporaryHitPoints?: number;
   armorClassBonus?: number;
+  speed?: number;
   portraitUrl?: string;
   spellcastingAbility?: string;
   backstory?: string;

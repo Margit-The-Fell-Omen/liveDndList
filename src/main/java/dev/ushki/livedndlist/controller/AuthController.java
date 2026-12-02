@@ -5,7 +5,6 @@ import dev.ushki.livedndlist.dto.request.RefreshTokenRequest;
 import dev.ushki.livedndlist.dto.request.RegisterRequest;
 import dev.ushki.livedndlist.dto.response.ApiResponse;
 import dev.ushki.livedndlist.dto.response.JwtResponse;
-import dev.ushki.livedndlist.dto.response.UserResponse;
 import dev.ushki.livedndlist.security.jwt.JwtTokenProvider;
 import dev.ushki.livedndlist.service.AuthService;
 import dev.ushki.livedndlist.service.TokenBlacklistService;
@@ -105,15 +104,16 @@ public class AuthController {
 
   @PostMapping("/register")
   @ResponseStatus(HttpStatus.CREATED)
-  @Operation(summary = "Register new user", description = "Create a new user account")
+  @Operation(summary = "Register new user",
+      description = "Create a new user account and return an authenticated token pair")
   @ApiResponses(value = {
       @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "201",
-          description = "User registered successfully",
-          content = @Content(schema = @Schema(implementation = UserResponse.class))),
+          description = "User registered and authenticated successfully",
+          content = @Content(schema = @Schema(implementation = JwtResponse.class))),
       @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400",
           description = "Invalid input or user already exists", content = @Content)
   })
-  public ApiResponse<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
+  public ApiResponse<JwtResponse> register(@Valid @RequestBody RegisterRequest request) {
     return ApiResponse.success("User registered", authService.register(request));
   }
 }

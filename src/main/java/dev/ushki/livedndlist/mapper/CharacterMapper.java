@@ -497,6 +497,7 @@ public class CharacterMapper {
     updateIfPresent(request.getCurrentHitPoints(), character::setCurrentHitPoints);
     updateIfPresent(request.getTemporaryHitPoints(), character::setTemporaryHitPoints);
     updateIfPresent(request.getArmorClassBonus(), character::setArmorClassBonus);
+    updateIfPresent(request.getSpeed(), character::setSpeed);
     updateIfPresent(request.getPortraitUrl(), character::setPortraitUrl);
     updateIfPresent(request.getBackstory(), character::setBackstory);
     updateIfPresent(request.getPersonalityTraits(), character::setPersonalityTraits);

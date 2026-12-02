@@ -28,7 +28,6 @@ import dev.ushki.livedndlist.enums.EquipmentType;
 import dev.ushki.livedndlist.enums.Role;
 import dev.ushki.livedndlist.enums.SpellSchool;
 import dev.ushki.livedndlist.exceptions.ResourceNotFoundException;
-import dev.ushki.livedndlist.exceptions.UnauthorizedException;
 import dev.ushki.livedndlist.mapper.CharacterMapper;
 import dev.ushki.livedndlist.mapper.EquipmentMapper;
 import dev.ushki.livedndlist.repository.CharacterRepository;
@@ -54,6 +53,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.AccessDeniedException;
 
 @ExtendWith(MockitoExtension.class)
 class CharacterServiceTest {
@@ -241,6 +241,8 @@ class CharacterServiceTest {
     @DisplayName("Should invalidate cache on delete")
     void shouldInvalidateCacheOnDelete() {
       when(characterRepository.findByIdFull(1L)).thenReturn(Optional.of(testCharacter));
+      when(characterRepository.findByIdWithOwnerAndClasses(1L))
+          .thenReturn(Optional.of(testCharacter));
       when(characterMapper.toResponse(eq(testCharacter), any())).thenReturn(testCharacterResponse);
 
       characterService.getById(1L, "testuser");
@@ -589,7 +591,7 @@ class CharacterServiceTest {
       when(characterRepository.findByIdFull(2L)).thenReturn(Optional.of(otherCharacter));
 
       assertThatThrownBy(() -> characterService.getById(2L, "testuser"))
-          .isInstanceOf(UnauthorizedException.class)
+          .isInstanceOf(AccessDeniedException.class)
           .hasMessageContaining("don't have access");
     }
 
@@ -647,7 +649,7 @@ class CharacterServiceTest {
           Optional.of(otherCharacter));
 
       assertThatThrownBy(() -> characterService.getCharacterSummary(2L, "testuser"))
-          .isInstanceOf(UnauthorizedException.class);
+          .isInstanceOf(AccessDeniedException.class);
     }
   }
 
@@ -700,6 +702,9 @@ class CharacterServiceTest {
     @Test
     @DisplayName("Should delete character successfully")
     void shouldDeleteCharacterSuccessfully() {
+      when(characterRepository.findByIdWithOwnerAndClasses(1L))
+          .thenReturn(Optional.of(testCharacter));
+
       characterService.delete(1L, "testuser");
 
       verify(characterRepository).deleteAllSkillsByCharacterId(1L);
@@ -708,6 +713,23 @@ class CharacterServiceTest {
       verify(characterRepository).deleteAllSavingThrowsByCharacterId(1L);
       verify(characterRepository).deleteAllSpellsByCharacterId(1L);
       verify(characterRepository).deleteCharacterById(1L);
+    }
+
+    @Test
+    @DisplayName("Should not allow other user to delete character")
+    void shouldNotAllowOtherUserToDeleteCharacter() {
+      DndCharacter otherCharacter = DndCharacter.builder()
+          .id(1L)
+          .owner(otherUser)
+          .name("Gandalf")
+          .build();
+      when(characterRepository.findByIdWithOwnerAndClasses(1L))
+          .thenReturn(Optional.of(otherCharacter));
+
+      assertThatThrownBy(() -> characterService.delete(1L, "testuser"))
+          .isInstanceOf(AccessDeniedException.class);
+
+      verify(characterRepository, never()).deleteCharacterById(anyLong());
     }
 
     @Test
@@ -720,7 +742,7 @@ class CharacterServiceTest {
       when(characterRepository.findByIdFull(1L)).thenReturn(Optional.of(testCharacter));
 
       assertThatThrownBy(() -> characterService.update(1L, request, "otheruser"))
-          .isInstanceOf(UnauthorizedException.class);
+          .isInstanceOf(AccessDeniedException.class);
 
       verify(characterRepository, never()).save(any());
     }

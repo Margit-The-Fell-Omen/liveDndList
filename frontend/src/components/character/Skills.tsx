@@ -11,7 +11,7 @@ export function Skills({className}: { className?: string }) {
     return <Card title="Skills" className={className}/>;
   }
 
-  const {skills: characterSkills, proficiencyBonus} = currentCharacter;
+  const {skills: characterSkills} = currentCharacter;
 
   const skillMap = new Map(characterSkills.map(s => [s.skillType, s]));
 

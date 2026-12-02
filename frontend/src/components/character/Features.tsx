@@ -49,9 +49,7 @@ function extractSourceKey(feature: CharacterFeatureResponse, keyName: 'classKey'
 
 function buildSourceLabel(
     feature: CharacterFeatureResponse,
-    classes: { name: string; key: string }[],
-    races: { name: string; key: string; subspecies: boolean; subraceOf: string | null }[],
-    backgrounds: { name: string; key: string }[]
+    classes: { name: string; key: string }[]
 ): string {
   const level = extractLevel(feature);
 
@@ -90,9 +88,7 @@ function featureSortKey(feature: CharacterFeatureResponse): string {
 function getGroupLabel(
     source: string,
     sampleFeature: CharacterFeatureResponse,
-    classes: { name: string; key: string }[],
-    races: { name: string; key: string; subspecies: boolean; subraceOf: string | null }[],
-    backgrounds: { name: string; key: string }[]
+    classes: { name: string; key: string }[]
 ): string {
   switch (source) {
     case 'CLASS': {
@@ -316,8 +312,6 @@ export function Features({className}: { className?: string }) {
     currentCharacter,
     saving,
     classes,
-    races,
-    backgrounds,
     submitChoice,
     clearChoice,
     createCustomFeature,
@@ -345,7 +339,7 @@ export function Features({className}: { className?: string }) {
   for (const f of sortedFeatures) {
     const groupKey = f.source;
     if (!currentGroup || currentGroup.source !== groupKey) {
-      const groupLabel = getGroupLabel(f.source, f, classes, races, backgrounds);
+      const groupLabel = getGroupLabel(f.source, f, classes);
       currentGroup = {source: groupKey, label: groupLabel, features: []};
       grouped.push(currentGroup);
     }
@@ -404,7 +398,7 @@ export function Features({className}: { className?: string }) {
                       <FeatureCard
                           key={f.id}
                           feature={f}
-                          sourceLabel={buildSourceLabel(f, classes, races, backgrounds)}
+                          sourceLabel={buildSourceLabel(f, classes)}
                           sourceColor={SOURCE_COLORS[f.source] ?? 'var(--color-text-muted)'}
                       />
                   ))}

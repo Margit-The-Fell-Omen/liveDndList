@@ -147,7 +147,8 @@ export function RegisterForm({onSwitchToLogin}: RegisterFormProps) {
             required
         />
 
-        <Button type="submit" variant="primary" size="large" fullWidth>
+        <Button type="submit" variant="primary" size="large" fullWidth
+                loading={loading} disabled={loading}>
           Register
         </Button>
 

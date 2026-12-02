@@ -1,8 +1,8 @@
 # Live D&D List
 ## Overview
-This is a Spring Boot application for creating and managing D&D character lists, built with REST architecture. This app provides user-friendly interface for creating D&D characters, managing and (in future) sharing them.
+This is a Spring Boot application for creating and managing D&D and Vampire: The Masquerade character sheets, built with REST architecture. The app provides a user-friendly interface for creating characters, managing them and sharing read-only links.
 ## Development state
-Currently in active development. 
+Currently in active development. The first registered account receives the administrator role; all later registrations are regular users. Migration `V24` keeps the oldest account as administrator and demotes any other accounts that were auto-promoted before this rule existed.
 Latest release version - [Live D&D List 0.0.1](http://live-dnd-list.duckdns.org/)
 ## Tech stack
 - JDK 21
