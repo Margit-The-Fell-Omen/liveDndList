@@ -1,0 +1,80 @@
+{
+  "key": "open5e_school-of-divining-and-soothsaying",
+  "name": "School of Divining and Soothsaying",
+  "desc": "*Compare to the core book's School of Divination*\n\nDivination is said to be the oldest of the magical arts as it defends against mortals’ greatest fear: that of the unknown. Necromancy, pyromancy, geomancy, all come from *manteia*, different methods of seeing that which cannot be seen by normal means. So, whether you are reading tea leaves or interpreting charred scapula bones, your magic allows you to perceive things beyond the normal boundaries of space and time. Kings and commoners ignore your warnings only at their own peril and you are an asset in any party undertaking risky endeavors, though your comrades might get sick of hearing your refrain, \"I told you so.\"",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_wizard",
+  "parentClassName": "Wizard",
+  "documentKey": "open5e",
+  "features": [
+    {
+      "key": "open5e_school-of-divining-and-soothsaying_expert-diviner",
+      "name": "Expert Diviner",
+      "desc": "Starting at 2nd level when you choose this school, you only need to spend half as much time and gold as normal in order to copy a spell into your spellbook if the spell is from the divination school.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_school-of-divining-and-soothsaying_extrasensory-perception",
+      "name": "Extrasensory Perception",
+      "desc": "Beginning at 10th level, you can extend your senses beyond their normal capabilities. At any time, you may choose one of the following options and gain the associated benefit until you take a short or a long rest or are incapacitated. You can only use this feature once per short or long rest.\n\n***Ether Sight.*** You can see creatures and objects on the Ethereal Plane up to 60 feet away.\n\n***Script Sight.*** You can comprehend writing in any language as if it were written in your native tongue.\n\n***Shadow Sight.*** You get darkvision with a range up to 60 feet, or increase the range of your darkvision to 60 feet if you already have it.\n\n***Unseen Sight.*** You gain the power to see invisible creatures and objects as if they were visible at a range of 10 feet within your line of sight.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_school-of-divining-and-soothsaying_premonition",
+      "name": "Premonition",
+      "desc": "Also at 2nd level, you begin to see in your dreams brief images of events yet to unfold. After finishing a long rest, you can make two d20 rolls and keep track of the results for later. Any time before the next time you complete a long rest, when you or a creature visible to you is about to make an ability check, attack roll, or saving throw, you can choose to stop the roll from happening and instead use one of the results from your premonition.\n\nYou can only use this feature once per turn, and after you have used a result from your premonition, you cannot use it again. Any result not used before your next long rest are lost as false premonitions and cannot be used either.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_school-of-divining-and-soothsaying_premonition_addition",
+      "name": "Premonition Addition",
+      "desc": "Beginning at 14th level, when you use your Premonition feature, you may roll and record the results of three d20s as your resting hours fill with further visions.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_school-of-divining-and-soothsaying_soothsaying-savant",
+      "name": "Soothsaying Savant",
+      "desc": "Starting at 6th level, you are so skilled at soothsaying that you gain more spellcasting power when you use your divinations. Any time you use a spell slot to cast a divination spell of at least 2nd level, you regain one of your spell slots that you’ve expended for the day. A spell slot regained in this way must be lower than 6th level as well as lower than the spell level you used to activate the feature.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

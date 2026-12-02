@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "srd-2024_draconic-sorcery",
+  "features": [
+    {
+      "key": "sub_srd-2024_draconic-sorcery_srd_2024_sorcerer_draconic_sorcery_draconic_resilience",
+      "name": "Draconic Resilience",
+      "description": "The magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\n\nParts of you are also covered by dragon-like scales. While you aren't wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_draconic-sorcery_srd_2024_sorcerer_draconic_sorcery_draconic_spells",
+      "name": "Draconic Spells",
+      "description": "When you reach a Sorcerer level specified in the Draconic Spells table, you thereafter always have the listed spells prepared.\n\nTable: Draconic Spells\n\n|Sorcerer Level|Spells|\n|---|---|\n|3|Alter Self, Chromatic Orb, Command, Dragon's Breath|\n|5|Fear, Fly|\n|7|Arcane Eye, Charm Monster|\n|9|Legend Lore, Summon Dragon|",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_draconic-sorcery_srd_2024_sorcerer_draconic_sorcery_dragon_companion",
+      "name": "Dragon Companion",
+      "description": "You can cast *Summon Dragon* without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\n\nWhenever you start casting the spell, you can modify it so that it doesn't require Concentration. If you do so, the spell's duration becomes 1 minute for that casting.",
+      "gainedAtLevel": 19,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_draconic-sorcery_srd_2024_sorcerer_draconic_sorcery_dragon_wings",
+      "name": "Dragon Wings",
+      "description": "As a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_draconic-sorcery_srd_2024_sorcerer_draconic_sorcery_elemental_affinity",
+      "name": "Elemental Affinity",
+      "description": "Your draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\n\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    }
+  ]
+}

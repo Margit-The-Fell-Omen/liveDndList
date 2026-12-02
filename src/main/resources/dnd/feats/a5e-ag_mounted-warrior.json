@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_mounted-warrior",
+  "name": "Mounted Warrior",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency with the Lancer Strike maneuver and do not have to spend exertion to activate it.",
+    "When your mount is targeted by an attack, you can instead make yourself the attack’s target.",
+    "When your mount makes a Dexterity saving throw against an effect that deals half damage on a success, it takes no damage on a success and half damage on a failure."
+  ],
+  "documentKey": "a5e-ag"
+}

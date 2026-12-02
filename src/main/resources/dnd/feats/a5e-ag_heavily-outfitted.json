@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_heavily-outfitted",
+  "name": "Heavily Outfitted",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Your Strength score increases by 1, to a maximum of 20.",
+    "You gain proficiency with heavy armor."
+  ],
+  "documentKey": "a5e-ag"
+}

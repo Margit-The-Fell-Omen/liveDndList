@@ -1,0 +1,88 @@
+{
+  "key": "toh_wyrdweaver",
+  "name": "Wyrdweaver",
+  "desc": "Your patron is probability itself, the personified wellspring of chance as embodied by chosen deities, entities, and eldritch beings across the planes. By binding yourself to the Wyrdweaver, you live by the roll of the dice and the flip of the coin, delighting in the randomness of life and the thrill of new experiences. You might find yourself driven to invade a lich's keep to ask it about its favorite song, or you might leap onto a dragon's back to have the right to call yourself a dragonrider. Life with a pact-bond to your patron might not be long, but it will be exciting.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_warlock",
+  "parentClassName": "Warlock",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_wyrdweaver_appropriate-advantage",
+      "name": "Appropriate Advantage",
+      "desc": "At 1st level, you learn to shift the weaves of fate to aid allies and hinder foes. When a creature you can see within 60 feet of you makes an attack roll, ability check, or saving throw with advantage, you can use your reaction to expend one probability die and force that creature to make a Charisma saving throw against your spell save DC, adding the probability die to the DC. On a failed save, the creature loses advantage on that roll, and one friendly creature you can see within 60 feet has advantage on its next d20 roll of the same type the creature used (attack roll, ability check, or saving throw).",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wyrdweaver_expanded-spell-list",
+      "name": "Expanded Spell List",
+      "desc": "The Wyrdweaver lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock list for you.\n\n**Wyrdweaver Expanded Spells (table)**\n| Spell Level   | Spells                             | \n|---------------|------------------------------------| \n| 1st           | *bane*, *faerie fire*              | \n| 2nd           | *blur*, *frenzied bolt*            | \n| 3rd           | *bestow curse*, *hypnotic pattern* | \n| 4th           | *compulsion*, *reset*              | \n| 5th           | *battle mind*, *mislead*           |",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wyrdweaver_favored-soul",
+      "name": "Favored Soul",
+      "desc": "Starting at 14th level, your very presence spins probability. When a creature you can see within 60 feet of you makes an attack roll, ability check, or saving throw with advantage, you can use your reaction to force the creature to make a Charisma saving throw against your spell save DC. On a failed save, the creature loses advantage on the roll and has disadvantage on it, and you have advantage on one d20 roll of your choice within the next minute. Once you use this feature, you can't use it again until you finish a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wyrdweaver_improbable-duplicate",
+      "name": "Improbable Duplicate",
+      "desc": "At 6th level, you can channel dark power from your patron to empower your attacks and spells. Once on each of your turns, when you hit a creature with an attack, you can expend one or more probability dice, up to half your Charisma modifier (minimum of 1), and add the probability dice to the attack's damage roll.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wyrdweaver_inconceivable-channeling",
+      "name": "Inconceivable Channeling",
+      "desc": "At 10th level, you learn to redirect magical energy, converting the power to restore your pool of probability dice. When a friendly creature you can see within 30 feet of you takes acid, cold, fire, lightning, or thunder damage, you can use your reaction to take the damage instead. You halve the damage you take as your probability wellspring absorbs some of the magical energy. For every 10 damage prevented in this way, you regain one expended probability die. You can't regain more than half your maximum probability dice from this feature. Once you use this feature, you can't use it again until you finish a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wyrdweaver_probability-wellspring",
+      "name": "Probability Wellspring",
+      "desc": "Starting at 1st level, you gain the ability to manipulate probability. You have a pool of d6s that you spend to fuel your patron abilities. The number of probability dice in the pool equals 1 + your warlock level.\n  You can use these dice to turn the odds in your or your ally's favor. When you or a friendly creature you can see within 30 feet of you makes an attack roll, ability check, or saving throw, you can use your reaction to expend probability dice from the pool, rolling the dice and adding the total result to that roll. The maximum number of dice you can spend at once equals your Charisma modifier (minimum of one die). Your pool regains all expended dice when you finish a long rest.\n  When you reach certain levels in this class, the size of your probability dice increases: at 5th level (d8), 11th level (d10), and 17th level (d12).",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

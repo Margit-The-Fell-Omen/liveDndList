@@ -1,0 +1,13 @@
+{
+  "key": "srd-2024_ability-score-improvement",
+  "name": "Ability Score Improvement",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+    "You can take this feat more than once."
+  ],
+  "documentKey": "srd-2024"
+}

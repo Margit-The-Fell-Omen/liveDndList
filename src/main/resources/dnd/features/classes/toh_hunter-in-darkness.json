@@ -1,0 +1,60 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_hunter-in-darkness",
+  "features": [
+    {
+      "key": "sub_toh_hunter-in-darkness_toh_hunter_in_darkness_avatar_of_death",
+      "name": "Avatar of Death",
+      "description": "Starting at 14th level, if you reduce a target to 0 hp with a weapon attack, you can use a bonus action to force each ally of the target within 30 feet of you to make a Wisdom saving throw against your warlock spell save DC. On a failure, the creature is frightened of you for 1 minute or until it takes any damage. If a creature is immune to being frightened, it is instead stunned until the end of its next turn. Once you use this feature, you can't use it again until you finish a short or long rest.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunter-in-darkness_toh_hunter_in_darkness_expanded_spell_list",
+      "name": "Expanded Spell List",
+      "description": "The Hunter in Darkness lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Hunters in Darkness Expanded Spells (table)**\n| Spell Level   | Spells                             | \n|---------------|------------------------------------| \n| 1st           | *bloodhound*, *hunter's endurance* | \n| 2nd           | *instant snare*, *mark prey*       | \n| 3rd           | *clairvoyance*, *nondetection*     | \n| 4th           | *harry*, *heart-seeking arrow*     | \n| 5th           | *killing fields*, *legend lore*    |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunter-in-darkness_toh_hunter_in_darkness_savage_hunter",
+      "name": "Savage Hunter",
+      "description": "Starting at 1st level, when you reduce a hostile creature to 0 hp, its nearest ally within 30 feet of you must succeed on a Wisdom saving throw against your warlock spell save DC or be frightened of you until the end of its next turn.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunter-in-darkness_toh_hunter_in_darkness_step_into_shadow",
+      "name": "Step Into Shadow",
+      "description": "Beginning at 6th level, you can disappear into darkness and reappear next to an enemy. As a bonus action while in dim light or darkness, you can disappear in a puff of inky smoke and reappear in an unoccupied space that is also in dim light or darkness within 5 feet of a creature within 30 feet of you. If that creature is frightened and you attack it, you have advantage on the attack roll. Once you use this feature, you can't use it again until you finish a short or long rest.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunter-in-darkness_toh_hunter_in_darkness_strike_from_the_dark",
+      "name": "Strike from the Dark",
+      "description": "Beginning at 10th level, your patron's constant hunger for fear inures you to it. You are immune to being frightened. In addition, when you are in dim light or darkness and you hit a creature with a weapon attack, it must succeed on a Wisdom saving throw against your warlock spell save DC or be frightened of you for 1 minute or until it takes any damage.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunter-in-darkness_toh_hunter_in_darkness_the_hunter_in_darkness_and_your_pact_boons",
+      "name": "The Hunter in Darkness and Your Pact Boons",
+      "description": "When you select your pact boon at 3rd level, it is altered by your patron in the following ways.\n\n***Pact of the Chain.*** Your familiar is a hunting hound made of shadow, and it uses the statistics of a wolf.\n\n***Pact of the Blade.*** Your pact weapon can be a longbow or shortbow in addition to a melee weapon. You must provide arrows for the weapon.\n\n***Pact of the Tome.*** Your tome contains descriptions of tracks made by a multitude of creatures. If you consult your tome for 1 minute while inspecting tracks, you can identify the type of creature that left the tracks (such as a winter wolf), though not the creature's name or specific appearance (such as Frosttooth, the one-eyed leader of a notorious pack of winter wolves that terrorizes the area).",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

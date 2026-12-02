@@ -1,0 +1,69 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_serpent-domain",
+  "features": [
+    {
+      "key": "sub_toh_serpent-domain_toh_serpent_domain_serpent_domain_spells",
+      "name": "Serpent Domain Spells",
+      "description": "Cleric Level | Spells                                              |\r\n|--------------|-----------------------------------------------------|\r\n| 1st          | *charm person*, *find familiar* (snakes only)       |\r\n| 3rd          | *enthrall*, *protection from poison*                |\r\n| 5th          | *conjure animals* (snakes only), *hypnotic pattern* |\r\n| 7th          | *freedom of movement*, *polymorph* (snakes only)    |\r\n| 9th          | *dominate person*, *mislead*                        |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_serpent-domain_toh_serpent_domain_serpents_blood",
+      "name": "Serpent's Blood",
+      "description": "Starting at 6th level, you are immune to the poisoned condition and have resistance to poison damage.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_serpent-domain_toh_serpent_domain_channel_divinity_serpent_stealth",
+      "name": "Channel Divinity: Serpent Stealth",
+      "description": "Beginning at 2nd level, you can use your Channel Divinity to help your allies move undetected. As an action, choose up to five creatures you can see within 30 feet of you. You and each target have advantage on Dexterity (Stealth) checks for 10 minutes.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_serpent-domain_toh_serpent_domain_divine_strike",
+      "name": "Divine Strike",
+      "description": "Beginning at 8th level, you can infuse your weapon strikes with venom. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 poison damage. When you reach 14th level, the extra damage increases to 2d8.",
+      "gainedAtLevel": 8,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_serpent-domain_toh_serpent_domain_envenomed",
+      "name": "Envenomed",
+      "description": "When you choose this domain at 1st level, you learn the *poison spray* cantrip. In addition, you gain proficiency in the Deception skill, with a poisoner's kit, and with martial weapons that have the Finesse property. You can apply poison to a melee weapon or three pieces of ammunition as a bonus action.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_serpent-domain_toh_serpent_domain_ophidian_tongue",
+      "name": "Ophidian Tongue",
+      "description": "Also at 1st level, you can communicate telepathically with serpents, snakes, and reptiles within 100 feet of you. A creature's responses, if any, are limited by its intelligence and typically convey the creature's current or most recent state, such as “hungry” or “in danger.”",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_serpent-domain_toh_serpent_domain_transformative_molt",
+      "name": "Transformative Molt",
+      "description": "Beginning at 17th level, as part of a short or long rest, you can assume a new form, your old skin crumbling to dust. You decide what your new form looks like, including height, weight, facial features, vocal tone, coloration, and distinguishing characteristics, if any. This feature works like the Change Appearance aspect of the *alter self* spell, except it lasts until you finish a short or long rest.\n  In addition, when you are reduced to less than half your hit point maximum, you can end this transformation as a reaction to regain hit points equal to 3 times your cleric level. Once you end the transformation in this way, you can't use this feature to change your appearance again until you finish a long rest.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

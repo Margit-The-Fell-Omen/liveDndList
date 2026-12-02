@@ -1,0 +1,108 @@
+{
+  "key": "toh_darakhul",
+  "name": "Darakhul",
+  "desc": "Your darakhul character has certain characteristics in common with all other darakhul.",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [
+    "toh_derro-heritage",
+    "toh_dragonborn-heritage",
+    "toh_drow-heritage",
+    "toh_dwarf-heritage",
+    "toh_elfshadow-fey-heritage",
+    "toh_gnome-heritage",
+    "toh_halfling-heritage",
+    "toh_humanhalf-elf-heritage",
+    "toh_kobold-heritage",
+    "toh_ravenfolk",
+    "toh_tiefling-heritage",
+    "toh_trollkin-heritage"
+  ],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Constitution score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Speed",
+      "desc": "Your base walking speed is determined by your Heritage Subrace.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Darkvision",
+      "desc": "You can see in dim light within 60 feet as though it were bright light and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Age",
+      "desc": "An upper limit of darakhul age has never been discovered; most darakhul die violently.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Alignment",
+      "desc": "Your alignment does not change when you become a darakhul, but most darakhul have a strong draw toward evil.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Size",
+      "desc": "Your size is determined by your Heritage Subrace.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Languages",
+      "desc": "You can speak, read, and write Common, Darakhul, and a language associated with your Heritage Subrace.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Hunger for Flesh",
+      "desc": "You must consume 1 pound of raw meat each day or suffer the effects of starvation. If you go 24 hours without such a meal, you gain one level of exhaustion. While you have any levels of exhaustion from this trait, you can't regain hit points or remove levels of exhaustion until you spend at least 1 hour consuming 10 pounds of raw meat.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Imperfect Undeath",
+      "desc": "You transitioned into undeath, but your transition was imperfect. Though you are a humanoid, you are susceptible to effects that target undead. You can regain hit points from spells like cure wounds, but you can also be affected by game effects that specifically target undead, such as a cleric's Turn Undead feature. Game effects that raise a creature from the dead work on you as normal, but they return you to life as a darakhul. A true resurrection or wish spell can restore you to life as a fully living member of your original race.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Powerful Jaw",
+      "desc": "Your heavy jaw is powerful enough to crush bones to powder. Your bite is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your bite deals piercing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Sunlight Sensitivity",
+      "desc": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Undead Resilience",
+      "desc": "You are infused with the dark energy of undeath, which frees you from some frailties that plague most creatures. You have resistance to necrotic damage and poison damage, you are immune to disease, and you have advantage on saving throws against being charmed or poisoned. When you finish a short rest, you can reduce your exhaustion level by 1, provided you have ingested at least 1 pound of raw meat in the last 24 hours (see Hunger for Flesh).",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Undead Vitality",
+      "desc": "You don't need to breathe, and you don't sleep the way most creatures do. Instead, you enter a dormant state that resembles death, remaining semiconscious, for 6 hours a day. While dormant, you have disadvantage on Wisdom (Perception) checks. After resting in this way, you gain the same benefit that a human does from 8 hours of sleep.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Heritage Subrace",
+      "desc": "You were something else before you became a darakhul. This heritage determines some of your traits. Choose one Heritage Subrace below and apply the listed traits.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

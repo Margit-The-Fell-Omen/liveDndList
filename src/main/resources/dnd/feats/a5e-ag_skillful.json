@@ -1,0 +1,12 @@
+{
+  "key": "a5e-ag_skillful",
+  "name": "Skillful",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Choose three skills, tools, languages, or any combination of these. You gain proficiency with each of your three choices. If you already have proficiency in a chosen skill, you instead gain a skill specialty with that skill."
+  ],
+  "documentKey": "a5e-ag"
+}

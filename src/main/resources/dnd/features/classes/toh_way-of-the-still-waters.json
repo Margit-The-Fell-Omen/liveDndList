@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_way-of-the-still-waters",
+  "features": [
+    {
+      "key": "sub_toh_way-of-the-still-waters_toh_way_of_the_still_waters_spreading_ripples",
+      "name": "Spreading Ripples",
+      "description": "At 6th level, when a creature within 10 feet of you and friendly to you is hit by an attack or fails a saving throw, you can use your reaction to gain a Turbulence die.\n  When you hit with an attack and use two or more Turbulence dice on the attack's damage, you can choose one creature within 10 feet of your target that you can see. That creature takes damage equal to the roll of one of the Turbulence dice you rolled. If you spend 1 ki point, you can instead choose any number of creatures within 10 feet of your target to take that amount of damage.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-still-waters_toh_way_of_the_still_waters_tempestuous_waters",
+      "name": "Tempestuous Waters",
+      "description": "At 17th level, when you spend any number of ki points, you can also choose to gain an equal number of Turbulence dice, up to your proficiency bonus.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-still-waters_toh_way_of_the_still_waters_duality_of_water",
+      "name": "Duality of Water",
+      "description": "Beginning at 11th level, when you have no Turbulence dice, you have advantage on saving throws against being frightened, and you have resistance to fire damage. When you have at least one Turbulence die, you have advantage on saving throws against being charmed, and you have resistance to cold damage.",
+      "gainedAtLevel": 11,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-still-waters_toh_way_of_the_still_waters_perfect_calm",
+      "name": "Perfect Calm",
+      "description": "Starting when you choose this tradition at 3rd level, when you spend a ki point on Flurry of Blows, Patient Defense, or Step of the Wind, you also have advantage on one saving throw of your choice that you make before the end of your next turn.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-still-waters_toh_way_of_the_still_waters_turbulent_waters",
+      "name": "Turbulent Waters",
+      "description": "Starting at 3rd level, when an attack made by a hostile creature misses you or you succeed on a saving throw, you can use your reaction to gain a Turbulence die, which is the same type as your Martial Arts die. You can have a maximum number of Turbulence dice equal to your proficiency bonus. When you hit with an attack, you can roll any number of Turbulence dice and add the total result to the damage you deal. Turbulence dice that result in a 1 or 2 are expended, otherwise you don't expend Turbulence dice when you add them to the damage you deal. You lose all accumulated Turbulence dice when you haven't made an attack or been the target of an attack by a hostile creature for 1 minute.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

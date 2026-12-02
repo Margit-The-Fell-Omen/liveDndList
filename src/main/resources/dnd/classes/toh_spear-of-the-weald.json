@@ -1,0 +1,88 @@
+{
+  "key": "toh_spear-of-the-weald",
+  "name": "Spear of the Weald",
+  "desc": "The alseid have long defended the limits of their forest homes. These warriors can make a dizzying variety of ranged and melee attacks in quick succession, using ancient magic to flash across the battlefield.\n\n##### Restriction: Alseid\nYou can choose this archetype only if you are an alseid.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_ranger",
+  "parentClassName": "Ranger",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_spear-of-the-weald_canopy",
+      "name": "Canopy",
+      "desc": "Beginning at 7th level, when a creature within 30 feet of you, including yourself, is targeted by a ranged weapon attack, you can use your reaction to summon a magical canopy of glowing leaves and branches over the target. The target has resistance to the damage dealt by the attack, and the canopy bursts into shredded leaves afterwards. You must then finish a short or long rest to use your Canopy again.\n  When you reach 11th level in this class, you can use your Canopy twice between rests, and at 18th level, you can use it three times between rests. When you finish a short or long rest, you regain all expended uses.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 7,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_spear-of-the-weald_overwhelm",
+      "name": "Overwhelm",
+      "desc": "At 15th level, after you make a successful melee weapon attack with your weald spear against a creature, you can use a bonus action to make one ranged weapon attack with it against a different creature. You don't have disadvantage on the ranged attack roll from being within 5 feet of the first creature you hit, however, you can still have disadvantage on the attack roll from being within 5 feet of other creatures.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 15,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_spear-of-the-weald_restriction-alseid",
+      "name": "Restriction: Alseid",
+      "desc": "You can choose this archetype only if you are an alseid.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_spear-of-the-weald_steps-of-the-forest-god",
+      "name": "Steps of the Forest God",
+      "desc": "Starting at 11th level, after you make a successful ranged weapon attack with your weald spear, you can use a bonus action to teleport to an unoccupied space within 10 feet of your target.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 11,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_spear-of-the-weald_touch-of-the-fey-land",
+      "name": "Touch of the Fey Land",
+      "desc": "The touch of the land of the fey is always on your spear, hinting at its otherworldly ties. Beginning at 3rd level, when you summon your weald spear, choose one of the following effects.\n\n***Aflame.*** Your spear is ensorcelled in heatless, white, magical flames whose intensity rise and fall to reflect your mood. When you are at your happiest, your spear sheds bright light in a 5-foot radius and dim light for an additional 5 feet.\n\n***Entwined.*** Your spear appears to be wrapped in writhing green vines which occasionally coalesce into the shape of a slender, grasping hand. The hand always points in the direction of your home forest.\n\n***Everblooming.*** Your spear is covered in small wildflowers that bloom, die, bud, and bloom again within minutes. Pollinating insects are often drawn to your spear as the spear constantly exudes a pleasant, floral fragrance.\n\n***Moonlit.*** Your spear appears as a pale length of wooden moonlight. A trail of star-like motes travels behind the spear's point.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_spear-of-the-weald_weald-spear",
+      "name": "Weald Spear",
+      "desc": "When you choose this archetype at 3rd level, you gain the ability to call forth a magical, wooden spear from the land of fey into your empty hand as a bonus action. The spear disappears if it is more than 5 feet away from you for 1 minute or more. It also disappears if you use this feature again, if you dismiss the weapon (no action required), or if you die. You are proficient with the weapon while you wield it. The spear's range is 20/60 feet, and, when you throw the spear, it reappears in your hand after the attack. The spear's damage die is a d8, and it has the finesse and reach properties.\n  At 7th level, your weald spear attack counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage, and your weald spear's damage die is a d10. At 11th level, your weald spear's damage die is a d12.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

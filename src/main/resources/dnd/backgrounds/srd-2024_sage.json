@@ -1,0 +1,33 @@
+{
+  "key": "srd-2024_sage",
+  "name": "Sage",
+  "desc": "",
+  "documentKey": "srd-2024",
+  "benefits": [
+    {
+      "name": "Ability Scores",
+      "desc": "Constitution, Intelligence, Wisdom",
+      "type": "ability_score"
+    },
+    {
+      "name": "Equipment",
+      "desc": "*Choose A or B:* (A) Quarterstaff, Calligrapher's Supplies, Book (history), Parchment (8 sheets), Robe, 8 GP; or (B) 50 GP",
+      "type": "equipment"
+    },
+    {
+      "name": "Feat",
+      "desc": "Magic Initiate (Wizard)",
+      "type": "feat"
+    },
+    {
+      "name": "Skill Proficiencies",
+      "desc": "Arcana and History",
+      "type": "skill_proficiency"
+    },
+    {
+      "name": "Tool Proficiency",
+      "desc": "Calligrapher's Supplies",
+      "type": "tool_proficiency"
+    }
+  ]
+}

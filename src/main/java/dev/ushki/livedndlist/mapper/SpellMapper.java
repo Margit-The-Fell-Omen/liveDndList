@@ -1,12 +1,9 @@
 package dev.ushki.livedndlist.mapper;
 
-import dev.ushki.livedndlist.dto.open5e.Open5eSpellDto;
 import dev.ushki.livedndlist.dto.dnd.request.SpellRequest;
 import dev.ushki.livedndlist.dto.dnd.response.SpellResponse;
+import dev.ushki.livedndlist.dto.dnd.seed.DndSpellSeed;
 import dev.ushki.livedndlist.entity.dndCharacter.Spell;
-import dev.ushki.livedndlist.enums.SpellSchool;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -67,48 +64,23 @@ public class SpellMapper {
         .build();
   }
 
-  public Spell fromOpen5eDto(Open5eSpellDto dto) {
-    if (dto == null) {
+  public Spell toEntity(DndSpellSeed seed) {
+    if (seed == null) {
       return null;
     }
-
     return Spell.builder()
-        .name(dto.getName())
-        .level(dto.getLevel())
-        .school(mapSchool(dto))
-        .castingTime(dto.getCastingTime())
-        .range(dto.getRangeText())
-        .components(buildComponents(dto))
-        .duration(buildDuration(dto))
-        .concentration(Boolean.TRUE.equals(dto.getConcentration()))
-        .ritual(Boolean.TRUE.equals(dto.getRitual()))
-        .description(dto.getDesc())
-        .higherLevels(dto.getHigherLevel())
+        .name(seed.getName())
+        .level(seed.getLevel())
+        .school(seed.getSchool())
+        .castingTime(seed.getCastingTime())
+        .range(seed.getRange())
+        .components(seed.getComponents())
+        .duration(seed.getDuration())
+        .concentration(seed.isConcentration())
+        .ritual(seed.isRitual())
+        .description(seed.getDescription())
+        .higherLevels(seed.getHigherLevels())
         .build();
-  }
-
-  public SpellRequest toSpellRequest(Open5eSpellDto dto) {
-    if (dto == null) {
-      return null;
-    }
-
-    return SpellRequest.builder()
-        .name(dto.getName())
-        .level(dto.getLevel())
-        .school(mapSchool(dto))
-        .castingTime(dto.getCastingTime())
-        .range(dto.getRangeText())
-        .components(buildComponents(dto))
-        .duration(buildDuration(dto))
-        .concentration(Boolean.TRUE.equals(dto.getConcentration()))
-        .ritual(Boolean.TRUE.equals(dto.getRitual()))
-        .description(dto.getDesc())
-        .higherLevels(dto.getHigherLevel())
-        .build();
-  }
-
-  public void updateEntityFromOpen5eDto(Spell spell, Open5eSpellDto dto) {
-    updateEntity(spell, toSpellRequest(dto));
   }
 
   public void updateEntity(Spell spell, SpellRequest request) {
@@ -128,50 +100,5 @@ public class SpellMapper {
 
   private <T> void updateIfPresent(T value, Consumer<T> setter) {
     Optional.ofNullable(value).ifPresent(setter);
-  }
-
-  private SpellSchool mapSchool(Open5eSpellDto dto) {
-    if (dto.getSchool() == null || dto.getSchool().getKey() == null) {
-      return null;
-    }
-
-    try {
-      return SpellSchool.valueOf(dto.getSchool().getKey().toUpperCase());
-    } catch (IllegalArgumentException e) {
-      return null;
-    }
-  }
-
-  private String buildComponents(Open5eSpellDto dto) {
-    List<String> parts = new ArrayList<>();
-
-    if (Boolean.TRUE.equals(dto.getVerbal())) {
-      parts.add("V");
-    }
-    if (Boolean.TRUE.equals(dto.getSomatic())) {
-      parts.add("S");
-    }
-    if (Boolean.TRUE.equals(dto.getMaterial())) {
-      String materialSpecified = dto.getMaterialSpecified();
-      if (materialSpecified != null && !materialSpecified.isBlank()) {
-        parts.add("M (" + materialSpecified + ")");
-      } else {
-        parts.add("M");
-      }
-    }
-
-    return parts.isEmpty() ? null : String.join(", ", parts);
-  }
-
-  private String buildDuration(Open5eSpellDto dto) {
-    if (dto.getDuration() == null) {
-      return null;
-    }
-
-    if (Boolean.TRUE.equals(dto.getConcentration())) {
-      return "Concentration, up to " + dto.getDuration();
-    }
-
-    return dto.getDuration();
   }
 }

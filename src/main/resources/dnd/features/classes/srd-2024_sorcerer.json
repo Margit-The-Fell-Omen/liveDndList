@@ -1,0 +1,946 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "srd-2024_sorcerer",
+  "features": [
+    {
+      "key": "cls_srd-2024_sorcerer_starting",
+      "name": "Sorcerer Starting Traits",
+      "description": "**Primary Ability:** Charisma\n**Hit Point Die:** d6 per Sorcerer level\n**Saving Throw Proficiencies:** Constitution and Charisma\n**Skill Proficiencies:** Choose 2 from Arcana, Deception, Insight, Intimidation, Persuasion, or Religion\n**Weapon Proficiencies:** Simple weapons\n**Armor Training:** None\n**Starting Equipment:** Choose A or B: (A) Spear, 2 Daggers, Arcane Focus (crystal), Dungeoneer's Pack, and 28 GP; or (B) 50 GP",
+      "gainedAtLevel": 1,
+      "displayOrder": 0,
+      "effects": [
+        {
+          "type": "SET_HIT_DIE",
+          "payload": {
+            "die": "d6"
+          },
+          "displayOrder": 0
+        },
+        {
+          "type": "GRANT_WEAPON_PROFICIENCY",
+          "payload": {
+            "scope": "CATEGORY",
+            "category": "SIMPLE"
+          },
+          "displayOrder": 1
+        },
+        {
+          "type": "GRANT_SAVING_THROW_PROFICIENCY",
+          "payload": {
+            "ability": "CON"
+          },
+          "displayOrder": 2
+        },
+        {
+          "type": "GRANT_SAVING_THROW_PROFICIENCY",
+          "payload": {
+            "ability": "CHA"
+          },
+          "displayOrder": 3
+        },
+        {
+          "type": "GRANT_SKILL_PROFICIENCY",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_skill_1",
+          "displayOrder": 4
+        },
+        {
+          "type": "GRANT_SKILL_PROFICIENCY",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_skill_2",
+          "displayOrder": 5
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_skill_1",
+          "name": "First Skill",
+          "description": "Choose from Arcana, Deception, Insight, Intimidation, Persuasion, or Religion.",
+          "chooseCount": 1,
+          "optionsSource": "SKILL_LIST",
+          "optionsFilter": {
+            "fromList": [
+              "ARCANA",
+              "DECEPTION",
+              "INSIGHT",
+              "INTIMIDATION",
+              "PERSUASION",
+              "RELIGION"
+            ]
+          }
+        },
+        {
+          "choiceKey": "sorcerer_2024_skill_2",
+          "name": "Second Skill",
+          "description": "Choose another.",
+          "chooseCount": 1,
+          "optionsSource": "SKILL_LIST",
+          "optionsFilter": {
+            "fromList": [
+              "ARCANA",
+              "DECEPTION",
+              "INSIGHT",
+              "INTIMIDATION",
+              "PERSUASION",
+              "RELIGION"
+            ],
+            "excludeChosen": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_innate-sorcery",
+      "name": "Innate Sorcery",
+      "description": "As a Bonus Action, you can unleash your innate magic for 1 minute, gaining:\n\n- Spell save DC of your Sorcerer spells increases by 1\n- Advantage on the attack rolls of Sorcerer spells you cast\n\nYou can use this feature twice, and you regain all expended uses when you finish a Long Rest.",
+      "gainedAtLevel": 1,
+      "displayOrder": 1,
+      "effects": [
+        {
+          "type": "GRANT_RESOURCE",
+          "payload": {
+            "resourceKey": "innate_sorcery",
+            "displayName": "Innate Sorcery",
+            "usesFormula": {
+              "base": 2
+            },
+            "refresh": "LONG"
+          }
+        },
+        {
+          "type": "GRANT_BONUS_ACTION",
+          "payload": {
+            "name": "Innate Sorcery",
+            "description": "Activate for 1 minute: +1 spell save DC, Advantage on Sorcerer spell attack rolls.",
+            "resourceKey": "innate_sorcery"
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_spellcasting",
+      "name": "Spellcasting",
+      "description": "Drawing from your innate magic, you can cast spells. Charisma is your spellcasting ability.\n\n**Spell save DC** = 8 + your proficiency bonus + your Charisma modifier\n**Spell attack modifier** = your proficiency bonus + your Charisma modifier\n\n**Cantrips:** 4 (L1), 5 (L4), 6 (L10). Chosen from the Sorcerer spell list.\n**Prepared Spells:** Fixed by class table. Starting at 2 at L1, scaling to 22 at L20.\n\nYou can use an Arcane Focus as a Spellcasting Focus.",
+      "gainedAtLevel": 1,
+      "displayOrder": 2,
+      "effects": [
+        {
+          "type": "GRANT_SPELLCASTING",
+          "payload": {
+            "ability": "CHA",
+            "casterType": "FULL",
+            "spellList": "sorcerer",
+            "ritualCasting": false,
+            "spellbook": false
+          }
+        },
+        {
+          "type": "GRANT_SPELL_SLOTS",
+          "payload": {
+            "byClassLevel": {
+              "1": {
+                "1": 2
+              },
+              "2": {
+                "1": 3
+              },
+              "3": {
+                "1": 4,
+                "2": 2
+              },
+              "4": {
+                "1": 4,
+                "2": 3
+              },
+              "5": {
+                "1": 4,
+                "2": 3,
+                "3": 2
+              },
+              "6": {
+                "1": 4,
+                "2": 3,
+                "3": 3
+              },
+              "7": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 1
+              },
+              "8": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 2
+              },
+              "9": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 1
+              },
+              "10": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 2
+              },
+              "11": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 2,
+                "6": 1
+              },
+              "12": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 2,
+                "6": 1
+              },
+              "13": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 2,
+                "6": 1,
+                "7": 1
+              },
+              "14": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 2,
+                "6": 1,
+                "7": 1
+              },
+              "15": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 2,
+                "6": 1,
+                "7": 1,
+                "8": 1
+              },
+              "16": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 2,
+                "6": 1,
+                "7": 1,
+                "8": 1
+              },
+              "17": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 2,
+                "6": 1,
+                "7": 1,
+                "8": 1,
+                "9": 1
+              },
+              "18": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 3,
+                "6": 1,
+                "7": 1,
+                "8": 1,
+                "9": 1
+              },
+              "19": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 3,
+                "6": 2,
+                "7": 1,
+                "8": 1,
+                "9": 1
+              },
+              "20": {
+                "1": 4,
+                "2": 3,
+                "3": 3,
+                "4": 3,
+                "5": 3,
+                "6": 2,
+                "7": 2,
+                "8": 1,
+                "9": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_font-of-magic",
+      "name": "Font of Magic",
+      "description": "You can tap into the wellspring of magic within yourself. This wellspring is represented by Sorcery Points equal to your Sorcerer level. Regain all on Long Rest.\n\n**Converting Spell Slots to Sorcery Points.** Expend a spell slot to gain SP equal to slot's level (no action).\n\n**Creating Spell Slots.** As a Bonus Action, spend SP to create a spell slot (max level 5): 1st=2 SP, 2nd=3, 3rd=5, 4th=6, 5th=7. Slot vanishes on Long Rest.",
+      "gainedAtLevel": 2,
+      "displayOrder": 3,
+      "effects": [
+        {
+          "type": "GRANT_RESOURCE",
+          "payload": {
+            "resourceKey": "sorcery_points",
+            "displayName": "Sorcery Points",
+            "usesFormula": {
+              "classLevel": true
+            },
+            "refresh": "LONG"
+          }
+        },
+        {
+          "type": "GRANT_BONUS_ACTION",
+          "payload": {
+            "name": "Flexible Casting",
+            "description": "Convert SP into spell slots (up to 5th, cost 2/3/5/6/7) or convert a spell slot into SP equal to slot level.",
+            "resourceKey": "sorcery_points"
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_metamagic",
+      "name": "Metamagic",
+      "description": "You gain two Metamagic options of your choice from the Metamagic Options list: Careful, Distant, Empowered, Extended, Heightened, Quickened, Seeking, Subtle, Transmuted, or Twinned Spell.\n\nYou can use only one Metamagic option per spell cast unless otherwise noted. Whenever you gain a Sorcerer level, you can replace one option.\n\nYou gain two more options at Sorcerer level 10 and two more at level 17.",
+      "gainedAtLevel": 2,
+      "displayOrder": 4,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_metamagic_1",
+          "displayOrder": 0
+        },
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_metamagic_2",
+          "displayOrder": 1
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_metamagic_1",
+          "name": "First Metamagic",
+          "description": "Choose one Metamagic option.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "CAREFUL_SPELL",
+              "DISTANT_SPELL",
+              "EMPOWERED_SPELL",
+              "EXTENDED_SPELL",
+              "HEIGHTENED_SPELL",
+              "QUICKENED_SPELL",
+              "SEEKING_SPELL",
+              "SUBTLE_SPELL",
+              "TRANSMUTED_SPELL",
+              "TWINNED_SPELL"
+            ]
+          }
+        },
+        {
+          "choiceKey": "sorcerer_2024_metamagic_2",
+          "name": "Second Metamagic",
+          "description": "Choose another.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "CAREFUL_SPELL",
+              "DISTANT_SPELL",
+              "EMPOWERED_SPELL",
+              "EXTENDED_SPELL",
+              "HEIGHTENED_SPELL",
+              "QUICKENED_SPELL",
+              "SEEKING_SPELL",
+              "SUBTLE_SPELL",
+              "TRANSMUTED_SPELL",
+              "TWINNED_SPELL"
+            ],
+            "excludeChosen": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_sorcerer-subclass",
+      "name": "Sorcerer Subclass",
+      "description": "You gain a Sorcerer subclass of your choice. The Draconic Sorcery subclass is detailed after this class's description.",
+      "gainedAtLevel": 3,
+      "displayOrder": 5,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_ability-score-improvement-4",
+      "name": "Ability Score Improvement (Level 4)",
+      "description": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify.",
+      "gainedAtLevel": 4,
+      "displayOrder": 6,
+      "effects": [
+        {
+          "type": "GRANT_FEAT",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_asi_feat_l4"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_asi_feat_l4",
+          "name": "ASI or Feat",
+          "description": "Choose a feat.",
+          "chooseCount": 1,
+          "optionsSource": "FEAT_LIST",
+          "optionsFilter": {
+            "type": "GENERAL"
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_sorcerous-restoration",
+      "name": "Sorcerous Restoration",
+      "description": "When you finish a Short Rest, you can regain expended Sorcery Points, but no more than a number equal to half your Sorcerer level (round down). Once you use this feature, you can't do so again until you finish a Long Rest.",
+      "gainedAtLevel": 5,
+      "displayOrder": 7,
+      "effects": [
+        {
+          "type": "GRANT_RESOURCE",
+          "payload": {
+            "resourceKey": "sorcerous_restoration",
+            "displayName": "Sorcerous Restoration",
+            "usesFormula": {
+              "base": 1
+            },
+            "refresh": "LONG"
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_sorcery-incarnate",
+      "name": "Sorcery Incarnate",
+      "description": "If you have no uses of Innate Sorcery left, you can use it if you spend 2 Sorcery Points when you take the Bonus Action to activate it.\n\nIn addition, while your Innate Sorcery feature is active, you can use up to two of your Metamagic options on each spell you cast.",
+      "gainedAtLevel": 7,
+      "displayOrder": 8,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_ability-score-improvement-8",
+      "name": "Ability Score Improvement (Level 8)",
+      "description": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify.",
+      "gainedAtLevel": 8,
+      "displayOrder": 9,
+      "effects": [
+        {
+          "type": "GRANT_FEAT",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_asi_feat_l8"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_asi_feat_l8",
+          "name": "ASI or Feat",
+          "description": "Choose a feat.",
+          "chooseCount": 1,
+          "optionsSource": "FEAT_LIST",
+          "optionsFilter": {
+            "type": "GENERAL"
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_metamagic-10",
+      "name": "Metamagic (Level 10)",
+      "description": "You gain two additional Metamagic options of your choice.",
+      "gainedAtLevel": 10,
+      "displayOrder": 10,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_metamagic_3",
+          "displayOrder": 0
+        },
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_metamagic_4",
+          "displayOrder": 1
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_metamagic_3",
+          "name": "Third Metamagic",
+          "description": "Choose another Metamagic option.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "CAREFUL_SPELL",
+              "DISTANT_SPELL",
+              "EMPOWERED_SPELL",
+              "EXTENDED_SPELL",
+              "HEIGHTENED_SPELL",
+              "QUICKENED_SPELL",
+              "SEEKING_SPELL",
+              "SUBTLE_SPELL",
+              "TRANSMUTED_SPELL",
+              "TWINNED_SPELL"
+            ],
+            "excludeChosen": true
+          }
+        },
+        {
+          "choiceKey": "sorcerer_2024_metamagic_4",
+          "name": "Fourth Metamagic",
+          "description": "Choose another.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "CAREFUL_SPELL",
+              "DISTANT_SPELL",
+              "EMPOWERED_SPELL",
+              "EXTENDED_SPELL",
+              "HEIGHTENED_SPELL",
+              "QUICKENED_SPELL",
+              "SEEKING_SPELL",
+              "SUBTLE_SPELL",
+              "TRANSMUTED_SPELL",
+              "TWINNED_SPELL"
+            ],
+            "excludeChosen": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_ability-score-improvement-12",
+      "name": "Ability Score Improvement (Level 12)",
+      "description": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify.",
+      "gainedAtLevel": 12,
+      "displayOrder": 11,
+      "effects": [
+        {
+          "type": "GRANT_FEAT",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_asi_feat_l12"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_asi_feat_l12",
+          "name": "ASI or Feat",
+          "description": "Choose a feat.",
+          "chooseCount": 1,
+          "optionsSource": "FEAT_LIST",
+          "optionsFilter": {
+            "type": "GENERAL"
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_ability-score-improvement-16",
+      "name": "Ability Score Improvement (Level 16)",
+      "description": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify.",
+      "gainedAtLevel": 16,
+      "displayOrder": 12,
+      "effects": [
+        {
+          "type": "GRANT_FEAT",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_asi_feat_l16"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_asi_feat_l16",
+          "name": "ASI or Feat",
+          "description": "Choose a feat.",
+          "chooseCount": 1,
+          "optionsSource": "FEAT_LIST",
+          "optionsFilter": {
+            "type": "GENERAL"
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_metamagic-17",
+      "name": "Metamagic (Level 17)",
+      "description": "You gain two additional Metamagic options of your choice.",
+      "gainedAtLevel": 17,
+      "displayOrder": 13,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_metamagic_5",
+          "displayOrder": 0
+        },
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_metamagic_6",
+          "displayOrder": 1
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_metamagic_5",
+          "name": "Fifth Metamagic",
+          "description": "Choose another Metamagic option.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "CAREFUL_SPELL",
+              "DISTANT_SPELL",
+              "EMPOWERED_SPELL",
+              "EXTENDED_SPELL",
+              "HEIGHTENED_SPELL",
+              "QUICKENED_SPELL",
+              "SEEKING_SPELL",
+              "SUBTLE_SPELL",
+              "TRANSMUTED_SPELL",
+              "TWINNED_SPELL"
+            ],
+            "excludeChosen": true
+          }
+        },
+        {
+          "choiceKey": "sorcerer_2024_metamagic_6",
+          "name": "Sixth Metamagic",
+          "description": "Choose another.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "CAREFUL_SPELL",
+              "DISTANT_SPELL",
+              "EMPOWERED_SPELL",
+              "EXTENDED_SPELL",
+              "HEIGHTENED_SPELL",
+              "QUICKENED_SPELL",
+              "SEEKING_SPELL",
+              "SUBTLE_SPELL",
+              "TRANSMUTED_SPELL",
+              "TWINNED_SPELL"
+            ],
+            "excludeChosen": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_epic-boon",
+      "name": "Epic Boon",
+      "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify. Boon of Dimensional Travel is recommended.",
+      "gainedAtLevel": 19,
+      "displayOrder": 14,
+      "effects": [
+        {
+          "type": "GRANT_FEAT",
+          "payload": {},
+          "choiceKey": "sorcerer_2024_epic_boon"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "sorcerer_2024_epic_boon",
+          "name": "Epic Boon",
+          "description": "Choose an Epic Boon feat.",
+          "chooseCount": 1,
+          "optionsSource": "FEAT_LIST",
+          "optionsFilter": {
+            "type": "EPIC_BOON"
+          }
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_sorcerer_arcane-apotheosis",
+      "name": "Arcane Apotheosis",
+      "description": "While your Innate Sorcery feature is active, you can use one Metamagic option on each of your turns without spending Sorcery Points on it.",
+      "gainedAtLevel": 20,
+      "displayOrder": 15,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_ability_score_improvement",
+      "name": "Ability Score Improvement",
+      "description": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Sorcerer levels 8, 12, and 16.",
+      "gainedAtLevel": 4,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_arcane_apotheosis",
+      "name": "Arcane Apotheosis",
+      "description": "While your Innate Sorcery feature is active, you can use one Metamagic option on each of your turns without spending Sorcery Points on it.",
+      "gainedAtLevel": 20,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_cantrips",
+      "name": "Cantrips",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_core_traits",
+      "name": "Core Sorcerer Traits",
+      "description": "|||\n|---|---|\n|Primary Ability|Charisma|\n|Hit Point Die|D6 per Sorcerer level|\n|Saving Throw Proficiencies|Constitution and Charisma|\n|Skill Proficiencies|Choose 2: Arcana, Deception, Insight, Intimidation, Persuasion, or Religion|\n|Weapon Proficiencies|Simple weapons|\n|Armor Training|None|\n|Starting Equipment|Choose A or B: (A) Spear, 2 Daggers, Arcane Focus (crystal), Dungeoneer's Pack, and 28 GP; or (B) 50 GP|",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_epic_boon",
+      "name": "Epic Boon",
+      "description": "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Dimensional Travel is recommended.",
+      "gainedAtLevel": 19,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_font_of_magic",
+      "name": "Font of Magic",
+      "description": "You can tap into the wellspring of magic within yourself. This wellspring is represented by Sorcery Points, which allow you to create a variety of magical effects.\n\nYou have 2 Sorcery Points, and you gain more as you reach higher levels, as shown in the Sorcery Points column of the Sorcerer Features table. You can't have more Sorcery Points than the number shown in the table for your level. You regain all expended Sorcery Points when you finish a Long Rest.\n\nYou can use your Sorcery Points to fuel the options below, along with other features, such as Metamagic, that use those points.\n\n**Converting Spell Slots to Sorcery Points.** You can expend a spell slot to gain a number of Sorcery Points equal to the slot's level (no action required).\n\n**Creating Spell Slots.** As a Bonus Action, you can transform unexpended Sorcery Points into one spell slot. The Creating Spell Slots table shows the cost of creating a spell slot of a given level, and it lists the minimum Sorcerer level you must be to create a slot. You can create a spell slot no higher than level 5.\n\nAny spell slot you create with this feature vanishes when you finish a Long Rest.\n\nTable: Creating Spell Slots\n\n|Spell Slot Level|Sorcery Point Cost|Min. Sorcerer Level|\n|---|---|---|\n|1|2|2|\n|2|3|3|\n|3|5|5|\n|4|6|7|\n|5|7|9|",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_innate_sorcery",
+      "name": "Innate Sorcery",
+      "description": "An event in your past left an indelible mark on you, infusing you with simmering magic. As a Bonus Action, you can unleash that magic for 1 minute, during which you gain the following benefits:\n\n- The spell save DC of your Sorcerer spells increases by 1.\n- You have Advantage on the attack rolls of Sorcerer spells you cast.\n\nYou can use this feature twice, and you regain all expended uses of it when you finish a Long Rest.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_metamagic",
+      "name": "Metamagic",
+      "description": "Because your magic flows from within, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from \"Metamagic Options\" later in this class's description. You use the chosen options to temporarily modify spells you cast. To use an option, you must spend the number of Sorcery Points that it costs.\n\nYou can use only one Metamagic option on a spell when you cast it unless otherwise noted in one of those options.\n\nWhenever you gain a Sorcerer level, you can replace one of your Metamagic options with one you don't know. You gain two more options at Sorcerer level 10 and two more at Sorcerer level 17.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_metamagic_options",
+      "name": "Metamagic Options",
+      "description": "The following options are available to your Metamagic feature. The options are presented in alphabetical order.\n\n### Careful Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell's full force. To do so, spend 1 Sorcery Point and choose a number of those creatures up to your Charisma modifier (minimum of one creature). A chosen creature automatically succeeds on its saving throw against the spell, and it takes no damage if it would normally take half damage on a successful save.\n\n### Distant Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell that has a range of at least 5 feet, you can spend 1 Sorcery Point to double the spell's range. Or when you cast a spell that has a range of Touch, you can spend 1 Sorcery Point to make the spell's range 30 feet.\n\n### Empowered Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you roll damage for a spell, you can spend 1 Sorcery Point to reroll a number of the damage dice up to your Charisma modifier (minimum of one), and you must use the new rolls. You can use Empowered Spell even if you've already used a different Metamagic option during the casting of the spell.\n\n### Extended Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell that has a duration of 1 minute or longer, you can spend 1 Sorcery Point to double its duration to a maximum duration of 24 hours. If the affected spell requires Concentration, you have Advantage on any saving throw you make to maintain that Concentration.\n\n### Heightened Spell\n\n*Cost: 2 Sorcery Points*\n\nWhen you cast a spell that forces a creature to make a saving throw, you can spend 2 Sorcery Points to give one target of the spell Disadvantage on saves against the spell.\n\n### Quickened Spell\n\n*Cost: 2 Sorcery Points*\n\nWhen you cast a spell that has a casting time of an action, you can spend 2 Sorcery Points to change the casting time to a Bonus Action for this casting. You can't modify a spell in this way if you've already cast a level 1+ spell on the current turn, nor can you cast a level 1+ spell on this turn after modifying a spell in this way.\n\n### Seeking Spell\n\n*Cost: 1 Sorcery Point*\n\nIf you make an attack roll for a spell and miss, you can spend 1 Sorcery Point to reroll the d20, and you must use the new roll. You can use Seeking Spell even if you've already used a different Metamagic option during the casting of the spell.\n\n Subtle Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell, you can spend 1 Sorcery Point to cast it without any Verbal, Somatic, or Material components, except Material components that are consumed by the spell or that have a cost specified in the spell.\n\n### Transmuted Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell that deals a type of damage from the following list, you can spend 1 Sorcery Point to change that damage type to one of the other listed types: Acid, Cold, Fire, Lightning, Poison, Thunder.\n\n### Twinned Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell, such as *Charm Person*, that can be cast with a higher-level spell slot to target an additional creature, you can spend 1 Sorcery Point to increase the spell's effective level by 1.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_prepared_spells",
+      "name": "Prepared Spells",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_proficiency_bonus",
+      "name": "Proficiency Bonus",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_1st",
+      "name": "1st",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_2nd",
+      "name": "2nd",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_3rd",
+      "name": "3rd",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_4th",
+      "name": "4th",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_5th",
+      "name": "5th",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_6th",
+      "name": "6th",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_7th",
+      "name": "7th",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_8th",
+      "name": "8th",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_slots_9th",
+      "name": "9th",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_sorcerer_spell_list",
+      "name": "Sorcerer Spell List",
+      "description": "This section presents the Sorcerer spell list. The spells are organized by spell level and then alphabetized, and each spell's school of magic is listed. In the Special column, *C* means the spell requires Concentration, *R* means it's a Ritual, and *M* means it requires a specific Material component.\n\nTable: Cantrips (Level 0 Sorcerer Spells)\n\n|Spell|School|Special|\n|---|---|---|\n|Acid Splash|Evocation|—|\n|Chill Touch|Necromancy|—|\n|Dancing Lights|Illusion|C|\n|Elementalism|Transmutation|—|\n|Fire Bolt|Evocation|—|\n|Light|Evocation|—|\n|Mage Hand|Conjuration|—|\n|Mending|Transmutation|—|\n|Message|Transmutation|—|\n|Minor Illusion|Illusion|—|\n|Poison Spray|Necromancy|—|\n|Prestidigitation|Transmutation|—|\n|Ray of Frost|Evocation|—|\n|Shocking Grasp|Evocation|—|\n|Sorcerous Burst|Evocation|—|\n|True Strike|Divination|—|\n\nTable: Level 1 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Burning Hands|Evocation|—|\n|Charm Person|Enchantment|—|\n|Chromatic Orb|Evocation|M|\n|Color Spray|Illusion|—|\n|Comprehend Languages|Divination|R|\n|Detect Magic|Divination|C, R|\n|Disguise Self|Illusion|—|\n|Expeditious Retreat|Transmutation|C|\n|False Life|Necromancy|–|\n|Feather Fall|Transmutation|—|\n|Fog Cloud|Conjuration|C|\n|Grease|Conjuration|—|\n|Ice Knife|Conjuration|—|\n|Jump|Transmutation|—|\n|Mage Armor|Abjuration|—|\n|Magic Missile|Evocation|—|\n|Ray of Sickness|Necromancy|—|\n|Shield|Abjuration|—|\n|Silent Image|Illusion|C|\n|Sleep|Enchantment|C|\n|Thunderwave|Evocation|—|\n\nTable: Level 2 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Alter Self|Transmutation|C|\n|Blindness/Deafness|Transmutation|—|\n|Blur|Illusion|C|\n|Darkness|Evocation|C|\n|Darkvision|Transmutation|—|\n|Detect Thoughts|Divination|C|\n|Dragon's Breath|Transmutation|C|\n|Enhance Ability|Transmutation|C|\n|Enlarge/Reduce|Transmutation|C|\n|Flame Blade|Evocation|C|\n|Flaming Sphere|Evocation|C|\n|Gust of Wind|Evocation|C|\n|Hold Person|Enchantment|C|\n|Invisibility|Illusion|C|\n|Knock|Transmutation|—|\n|Levitate|Transmutation|C|\n|Magic Weapon|Transmutation|—|\n|Mirror Image|Illusion|—|\n|Misty Step|Conjuration|—|\n|Scorching Ray|Evocation|—|\n|See Invisibility|Divination|—|\n|Shatter|Evocation|—|\n|Spider Climb|Transmutation|C|\n|Suggestion|Enchantment|C|\n|Web|Conjuration|C|\n\nTable: Level 3 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Blink|Transmutation|—|\n|Clairvoyance|Divination|C, M|\n|Counterspell|Abjuration|—|\n|Daylight|Evocation|—|\n|Dispel Magic|Abjuration|—|\n|Fear|Illusion|C|\n|Fireball|Evocation|—|\n|Fly|Transmutation|C|\n|Gaseous Form|Transmutation|C|\n|Haste|Transmutation|C|\n|Hypnotic Pattern|Illusion|C|\n|Lightning Bolt|Evocation|—|\n|Major Image|Illusion|C|\n|Protection from Energy|Abjuration|C|\n|Sleet Storm|Conjuration|C|\n|Slow|Transmutation|C|\n|Stinking Cloud|Conjuration|C|\n|Tongues|Divination|—|\n|Vampiric Touch|Necromancy|C|\n|Water Breathing|Transmutation|R|\n|Water Walk|Transmutation|R|\n\nTable: Level 4 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Banishment|Abjuration|C|\n|Blight|Necromancy|—|\n|Charm Monster|Enchantment|—|\n|Confusion|Enchantment|C|\n|Dimension Door|Conjuration|—|\n|Dominate Beast|Enchantment|C|\n|Fire Shield|Evocation|—|\n|Greater Invisibility|Illusion|C|\n|Ice Storm|Evocation|—|\n|Polymorph|Transmutation|C|\n|Stoneskin|Transmutation|C, M|\n|Vitriolic Sphere|Evocation|—|\n|Wall of Fire|Evocation|C|\n\nTable: Level 5 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Animate Objects|Transmutation|C|\n|Arcane Hand|Evocation|C|\n|Cloudkill|Conjuration|C|\n|Cone of Cold|Evocation|—|\n|Creation|Illusion|—|\n|Dominate Person|Enchantment|C|\n|Hold Monster|Enchantment|C|\n|Insect Plague|Conjuration|C|\n|Seeming|Illusion|—|\n|Telekinesis|Transmutation|C|\n|Teleportation Circle|Conjuration|M|\n|Wall of Stone|Evocation|C|\n\nTable: Level 6 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Chain Lightning|Evocation|—|\n|Circle of Death|Necromancy|M|\n|Disintegrate|Transmutation|—|\n|Eyebite|Necromancy|C|\n|Flesh to Stone|Transmutation|C|\n|Freezing Sphere|Evocation|—|\n|Globe of Invulnerability|Abjuration|C|\n|Mass Suggestion|Enchantment|—|\n|Move Earth|Transmutation|C|\n|Sunbeam|Evocation|C|\n|True Seeing|Divination|M|\n|||\n\nTable: Level 7 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Delayed Blast Fireball|Evocation|C|\n|Etherealness|Conjuration|—|\n|Finger of Death|Necromancy|—|\n|Fire Storm|Evocation|—|\n|Plane Shift|Conjuration|M|\n|Prismatic Spray|Evocation|—|\n|Reverse Gravity|Transmutation|C|\n|Teleport|Conjuration|—|\n\nTable: Level 8 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Demiplane|Conjuration|—|\n|Dominate Monster|Enchantment|C|\n|Earthquake|Transmutation|C|\n|Incendiary Cloud|Conjuration|C|\n|Power Word Stun|Enchantment|—|\n|Sunburst|Evocation|—|\n\nTable: Level 9 Sorcerer Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Gate|Conjuration|C, M|\n|Meteor Swarm|Evocation|—|\n|Power Word Kill|Enchantment|—|\n|Time Stop|Transmutation|—|\n|Wish|Conjuration|—|",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_sorcerer_subclass",
+      "name": "Sorcerer Subclass",
+      "description": "You gain a Sorcerer subclass of your choice. The Draconic Sorcery subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Sorcerer levels. For the rest of your career, you gain each of your subclass's features that are of your Sorcerer level or lower.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_sorcerous_restoration",
+      "name": "Sorcerous Restoration",
+      "description": "When you finish a Short Rest, you can regain expended Sorcery Points, but no more than a number equal to half your Sorcerer level (round down). Once you use this feature, you can't do so again until you finish a Long Rest.",
+      "gainedAtLevel": 5,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_sorcery_incarnate",
+      "name": "Sorcery Incarnate",
+      "description": "If you have no uses of Innate Sorcery left, you can use it if you spend 2 Sorcery Points when you take the Bonus Action to activate it.\n\nIn addition, while your Innate Sorcery feature is active, you can use up to two of your Metamagic options on each spell you cast.",
+      "gainedAtLevel": 7,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_sorcery_points",
+      "name": "Sorcery Points",
+      "description": "[Column data]",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_sorcerer_srd_2024_sorcerer_spellcasting",
+      "name": "Spellcasting",
+      "description": "Drawing from your innate magic, you can cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Sorcerer spells, which appear in the Sorcerer spell list later in the class's description.\n\n**Cantrips.** You know four Sorcerer cantrips of your choice. *Light*, *Prestidigitation*, *Shocking Grasp*, and *Sorcerous Burst* are recommended. Whenever you gain a Sorcerer level, you can replace one of your cantrips from this feature with another Sorcerer cantrip of your choice.\n\nWhen you reach Sorcerer levels 4 and 10, you learn another Sorcerer cantrip of your choice, as shown in the Cantrips column of the Sorcerer Features table.\n\n**Spell Slots.** The Sorcerer Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Sorcerer spells. *Burning Hands* and *Detect Magic* are recommended.\n\nThe number of spells on your list increases as you gain Sorcerer levels, as shown in the Prepared Spells column of the Sorcerer Features table. Whenever that number increases, choose additional Sorcerer spells until the number of spells on your list matches the number in the Sorcerer Features table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 3 Sorcerer, your list of prepared spells can include six Sorcerer spells of level 1 or 2 in any combination.\n\nIf another Sorcerer feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Sorcerer spells for you.\n\n**Changing Your Prepared Spells.** Whenever you gain a Sorcerer level, you can replace one spell on your list with another Sorcerer spell for which you have spell slots.\n\n**Spellcasting Ability.** Charisma is your spellcasting ability for your Sorcerer spells.\n\n**Spellcasting Focus.** You can use an Arcane Focus as a Spellcasting Focus for your Sorcerer spells.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    }
+  ]
+}

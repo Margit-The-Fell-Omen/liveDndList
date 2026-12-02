@@ -1,0 +1,69 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_hunt-domain",
+  "features": [
+    {
+      "key": "sub_toh_hunt-domain_toh_hunt_domain_blessing_of_the_hunter",
+      "name": "Blessing of the Hunter",
+      "description": "At 1st level, you gain proficiency in Survival. You can use your action to touch a willing creature other than yourself to give it advantage on Wisdom (Survival) checks. This blessing lasts for 1 hour or until you use this feature again.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunt-domain_toh_hunt_domain_bonus_proficiency",
+      "name": "Bonus Proficiency",
+      "description": "At 1st level, you gain proficiency with martial weapons.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunt-domain_toh_hunt_domain_channel_divinity_heart_strike",
+      "name": "Channel Divinity: Heart Strike",
+      "description": "Starting at 2nd level, you can use your Channel Divinity to inflict grievous wounds. When you hit a creature with a weapon attack, you can use your Channel Divinity to add +5 to the attack's damage. If you score a critical hit with the attack, add +10 to the attack's damage instead.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunt-domain_toh_hunt_domain_deadly_stalker",
+      "name": "Deadly Stalker",
+      "description": "At 17th level, you can use an action to describe or name a creature that is familiar to you or that you can see within 120 feet. For 24 hours or until the target is dead, whichever occurs first, you have advantage on Wisdom (Survival) checks to track your target and Wisdom (Perception) checks to detect your target. In addition, you have advantage on weapon attack rolls against the target. You can't use this feature again until you finish a short or long rest.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunt-domain_toh_hunt_domain_divine_strike",
+      "name": "Divine Strike",
+      "description": "At 8th level, you gain the ability to infuse your weapon strikes with divine energy. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 damage of the same type dealt by the weapon to the target. When you reach 14th level, the extra damage increases to 2d8.",
+      "gainedAtLevel": 8,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunt-domain_toh_hunt_domain_hunt_domain_spells",
+      "name": "Hunt Domain Spells",
+      "description": "Cleric Level | Spells                                 |\r\n|--------------|----------------------------------------|\r\n| 1st          | *bloodbound*, *illuminate spoor*       |\r\n| 3rd          | *instant snare*, *mark prey*           |\r\n| 5th          | *going in circles*, *tracer*           |\r\n| 7th          | *heart-seeking arrow*, *hunting stand* |\r\n| 9th          | *harrying hounds*, *maim*              |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_hunt-domain_toh_hunt_domain_pack_hunter",
+      "name": "Pack Hunter",
+      "description": "Starting at 6th level, when an ally within 30 feet of you makes a weapon attack roll against a creature you attacked within this round, you can use your reaction to grant that ally advantage on the attack roll.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "key": "toh_elfshadow-fey-heritage",
+  "name": "Elf/Shadow Fey Heritage",
+  "desc": "Your darakhul character was an elf or shadow fey (see Midgard Heroes Handbook) before transforming into a darakhul. The deathly power coursing through you reminds you of the lithe beauty and magic of your former body. If you just use your imagination, the blood tastes like wine once did. The smell of rotting flesh has the bouquet of wildflowers. The moss beneath the surface feels like the leaves of the forest.",
+  "subspecies": true,
+  "parentRaceKey": "toh_darakhul",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Dexterity score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Supernatural Senses",
+      "desc": "Your keen elven senses are honed even more by the power of undeath and the hunger within you. You can now smell when blood is in the air. You have proficiency in the Perception skill, and you have advantage on Wisdom (Perception) checks to notice or find a creature within 30 feet of you that doesn't have all of its hit points.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_well-heeled",
+  "name": "Well-Heeled",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You are treated as royalty (or as closely as possible) by most commoners and traders, and as an equal when meeting other authority figures (who make time in their schedule to see you when requested to do so).",
+    "You have passive investments and income that allow you to maintain a high quality of living. You have a rich lifestyle and do not need to pay for it.",
+    "You gain a second Prestige Center. This must be an area where you have spent at least a week of time."
+  ],
+  "documentKey": "a5e-ag"
+}

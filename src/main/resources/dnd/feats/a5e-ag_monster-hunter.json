@@ -1,0 +1,15 @@
+{
+  "key": "a5e-ag_monster-hunter",
+  "name": "Monster Hunter",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain an expertise die on checks made to learn legends and lore about a creature you can see.",
+    "You learn the altered strike cantrip.",
+    "You gain proficiency with the Douse maneuver and do not have to spend exertion to activate it.",
+    "You gain the tracking skill specialty in Survival."
+  ],
+  "documentKey": "a5e-ag"
+}

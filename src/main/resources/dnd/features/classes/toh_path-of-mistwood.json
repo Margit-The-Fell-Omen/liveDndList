@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_path-of-mistwood",
+  "features": [
+    {
+      "key": "sub_toh_path-of-mistwood_toh_path_of_mistwood_from_the_mist",
+      "name": "From the Mist",
+      "description": "Beginning at 6th level, mist and fog don't hinder your vision. In addition, you can cast the misty step spell, and you can make one attack with a thrown weapon as part of the same bonus action immediately before or immediately after you cast the spell. You can cast this spell while raging. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_path-of-mistwood_toh_path_of_mistwood_bonus_proficiency",
+      "name": "Bonus Proficiency",
+      "description": "At 3rd level, you gain proficiency in the Stealth skill. If you are already proficient in Stealth, you gain proficiency in another barbarian class skill of your choice.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_path-of-mistwood_toh_path_of_mistwood_mist_dance",
+      "name": "Mist Dance",
+      "description": "Starting at 10th level, when you use the Attack action while raging, you can make one attack against each creature within 5 feet of you in place of one of your attacks. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_path-of-mistwood_toh_path_of_mistwood_mistwood_defender",
+      "name": "Mistwood Defender",
+      "description": "Starting at 3rd level, you can use the Reckless Attack feature on ranged weapon attacks with thrown weapons, and, while you aren't within melee range of a hostile creature that isn't incapacitated, you can draw and throw a thrown weapon as a bonus action.\n  In addition, when you make a ranged weapon attack with a thrown weapon using Strength while raging, you can add your Rage Damage bonus to the damage you deal with the thrown weapon.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_path-of-mistwood_toh_path_of_mistwood_war_bands_passage",
+      "name": "War Band's Passage",
+      "description": "Starting at 14th level, when you use your From the Mist feature to cast misty step, you can bring up to two willing creatures within 5 feet of you along with you, as long as each creature isn't carrying more than its carrying capacity. Attacks against you and any creatures you bring with you have disadvantage until the start of your next turn.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

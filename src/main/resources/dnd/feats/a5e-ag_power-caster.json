@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_power-caster",
+  "name": "Power Caster",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "The range is doubled for any spell you cast that requires a spell attack roll.",
+    "You ignore half cover and three-quarters cover when making a ranged spell attack.",
+    "Choose one cantrip that requires an attack roll. The cantrip must be from the bard, cleric, druid, herald, sorcerer, warlock, or wizard spell list. You learn this cantrip and your spellcasting ability for it depends on the spell list you chose from: Intelligence for wizard, Wisdom for cleric or druid, Charisma for bard, herald, or sorcerer, or your choice of Intelligence, Wisdom, or Charisma for warlock."
+  ],
+  "documentKey": "a5e-ag"
+}

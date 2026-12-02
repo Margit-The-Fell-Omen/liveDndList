@@ -1,0 +1,29 @@
+{
+  "key": "toh_bhain-kwai",
+  "name": "Bhain Kwai",
+  "desc": "You are a minotaur adapted to life in the bogs and wetlands of the world.",
+  "subspecies": true,
+  "parentRaceKey": "toh_minotaur",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Constitution score increases by 2, and your Strength score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Strong Back",
+      "desc": "Your carrying capacity is your Strength score multiplied by 20, instead of by 15.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Wetland Dweller",
+      "desc": "You are adapted to your home terrain. Difficult terrain composed of mud or from wading through water up to waist deep doesn't cost you extra movement. You have a swimming speed of 25 feet.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

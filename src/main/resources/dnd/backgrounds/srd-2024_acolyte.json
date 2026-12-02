@@ -1,0 +1,33 @@
+{
+  "key": "srd-2024_acolyte",
+  "name": "Acolyte",
+  "desc": "",
+  "documentKey": "srd-2024",
+  "benefits": [
+    {
+      "name": "Ability Scores",
+      "desc": "Intelligence, Wisdom, Charisma",
+      "type": "ability_score"
+    },
+    {
+      "name": "Equipment",
+      "desc": "*Choose A or B:* (A) Calligrapher's Supplies, Book (prayers), Holy Symbol, Parchment (10 sheets), Robe, 8 GP; or (B) 50 GP",
+      "type": "equipment"
+    },
+    {
+      "name": "Feat",
+      "desc": "Magic Initiate (Cleric)",
+      "type": "feat"
+    },
+    {
+      "name": "Skill Proficiencies",
+      "desc": "Insight and Religion",
+      "type": "skill_proficiency"
+    },
+    {
+      "name": "Tool Proficiency",
+      "desc": "Calligrapher's Supplies",
+      "type": "tool_proficiency"
+    }
+  ]
+}

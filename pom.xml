@@ -46,10 +46,8 @@
       **/security/**,
       **/cache/**,
       **/aop/**,
-      **/client/**,
       **/demo/**,
       **/mapper/**,
-      **/service/sync/**,
       **/controller/**
     </sonar.coverage.exclusions>
 

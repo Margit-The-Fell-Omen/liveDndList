@@ -1,0 +1,69 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_old-wood",
+  "features": [
+    {
+      "key": "sub_toh_old-wood_toh_old_wood_avatar_of_the_wood",
+      "name": "Avatar of the Wood",
+      "description": "Starting at 14th level, you can channel the power of the forest to physically transform, taking on many of its aspects. Your legs, arms, and torso elongate, your body becomes covered in thick, dark bark, and branches sprout from your head as your hair recedes. You can transform as a bonus action and the transformation lasts 1 minute. While transformed, you gain the following benefits: \n* Your Armor Class is 16 plus your Dexterity modifier. \n* You gain tremorsense with a radius of 30 feet, and your attacks can reach 5 feet further. \n* Your hands become branch-like claws, and you can use the Attack action to attack with the claws. You are proficient with the claws, and the claws count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage. You add your Charisma modifier to your attack and damage rolls with the claws. The damage is slashing and the damage die is a d6. If you have the Pact of the Blade feature, your claw attack benefits from your invocations as if it was a pact weapon. \n* Your Sap Magic feature changes to Arcasynthesis: When a spell of 5th level or lower is cast within 60 feet of you, you can use your reaction to synthesize the magic. The spell resolves as normal, but you have a 50 percent chance of regaining 1d10 hp per level of the spell cast.\nOnce you use this feature, you can't use it again until you finish a short or long rest.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_old-wood_toh_old_wood_expanded_spell_list",
+      "name": "Expanded Spell List",
+      "description": "Your connection to the forest allows you to choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Old Wood Expanded Spells (table)**\n| Spell Level   | Spells                                      | \n|---------------|---------------------------------------------| \n| 1st           | *animal friendship*, *faerie fire*          | \n| 2nd           | *animal messenger*, *spike growth*          | \n| 3rd           | *conjure animals*, *protection from energy* | \n| 4th           | *conjure woodland beings*, *giant insect*   | \n| 5th           | *greater restoration*, *tree stride*        |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_old-wood_toh_old_wood_forests_defender",
+      "name": "Forest's Defender",
+      "description": "At 1st level, your patron gifts you with the skills necessary to defend it. You gain proficiency with shields, and you learn the *shillelagh* cantrip. *Shillelagh* counts as a warlock cantrip for you, but it doesn't count against your number of cantrips known.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_old-wood_toh_old_wood_natures_endurance",
+      "name": "Nature's Endurance",
+      "description": "At 10th level, your patron has suffused your body with a portion of its ability to withstand harmful magic. You gain resistance to damage from spells of a level you can cast or lower.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_old-wood_toh_old_wood_predatory_grace",
+      "name": "Predatory Grace",
+      "description": "Starting at 6th level, you are able to cast *pass without trace* without expending a spell slot. Once you use this feature, you can't use it again until you finish a short or long rest. In addition, difficult terrain caused by roots, underbrush, and other natural forest terrain costs you no extra movement. You can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_old-wood_toh_old_wood_sap_magic",
+      "name": "Sap Magic",
+      "description": "At 1st level, your patron bestows upon you the ability to absorb magic from nearby spellcasting. When a creature casts a spell of a level you can cast or lower within 30 feet of you, you can use your reaction to synthesize the magic. The spell resolves as normal, but you have a 25% chance of regaining hit points equal to your warlock level + your Charisma modifier (minimum of 1 hit point).",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_old-wood_toh_old_wood_the_old_wood_and_your_pact_boons",
+      "name": "The Old Wood and Your Pact Boons",
+      "description": "When you select your pact boon at 3rd level, it is altered by your patron in the following ways:\n\n***Pact of the Chain.*** When you conjure your familiar or change its form, you can choose the form of an awakened shrub or child of the briar (see *Tome of Beasts*) in addition to the usual familiar choices.\n\n***Pact of the Blade.*** The blade of the Old Wood is a weapon made of wood and thorns and grows out of your palm. When you cast *shillelagh*, your Pact Blade is affected by the spell, regardless of the form your Pact Blade takes.\n\n***Pact of the Tome.*** The Old Wood grows a tome for you. The tome's cover is hardened bark from the forest's native trees, and its pages are leaves whose color changes with the seasons. If you want to add a new spell to your book, you must first plant it in the ground. After 1 hour, the book emerges from the soil with the new spell inscribed on its leaves. If your tome is lost or destroyed, you must return to your patron forest for it to grow you a new one.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

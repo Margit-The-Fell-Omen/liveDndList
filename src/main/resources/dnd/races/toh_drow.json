@@ -1,0 +1,75 @@
+{
+  "key": "toh_drow",
+  "name": "Drow",
+  "desc": "Your drow character has certain characteristics in common with all other drow.",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [
+    "toh_delver",
+    "toh_fever-bit",
+    "toh_purified"
+  ],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Intelligence score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Speed",
+      "desc": "Your base walking speed is 30 feet.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Superior Darkvision",
+      "desc": "Accustomed to life in the darkest depths of the world, you can see in dim light within 120 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Age",
+      "desc": "Drow physically mature at the same rate as humans, but they aren't considered adults until they reach the age of 50. They typically live to be around 500.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Alignment",
+      "desc": "Drow believe in reason and rationality, which leads them to favor lawful activities. However, their current dire situation makes them more prone than their ancestors to chaotic behavior. Their vicious fight for survival makes them capable of doing great evil in the name of self-preservation, although they are not, by nature, prone to evil in other circumstances.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Size",
+      "desc": "Drow are slightly shorter and slimmer than humans. Your size is Medium.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Languages",
+      "desc": "You can speak, read, and write Elvish and your choice of Common or Undercommon.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Fey Ancestry",
+      "desc": "You have advantage on saving throws against being charmed, and magic can't put you to sleep.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Mind of Steel",
+      "desc": "You understand the complexities of minds, as well as the magic that can affect them. You have advantage on Wisdom, Intelligence, and Charisma saving throws against spells.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Sunlight Sensitivity",
+      "desc": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

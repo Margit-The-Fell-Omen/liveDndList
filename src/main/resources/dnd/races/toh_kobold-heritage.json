@@ -1,0 +1,23 @@
+{
+  "key": "toh_kobold-heritage",
+  "name": "Kobold Heritage",
+  "desc": "Your darakhul character was a kobold before transforming into a darakhul. The dark, although it was often your home, generally held terrors that you needed to survive. Now you are the dark, and its pull on your soul is strong. You fight to keep a grip on the intellect and cunning that sustained you in your past life. Sometimes it is easy, but often the driving hunger inside you makes it hard to think as clearly as you once did.",
+  "subspecies": true,
+  "parentRaceKey": "toh_darakhul",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Intelligence score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Devious Bite",
+      "desc": "When you hit a creature with your bite attack and you have advantage on the attack roll, your bite deals an extra 1d4 piercing damage.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "key": "srd-2024_boon-of-spell-recall",
+  "name": "Boon of Spell Recall",
+  "desc": "You gain the following benefits.",
+  "type": null,
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Increase one ability score of your choice by 1, to a maximum of 30.",
+    "Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot's level, the slot isn't expended."
+  ],
+  "documentKey": "srd-2024"
+}

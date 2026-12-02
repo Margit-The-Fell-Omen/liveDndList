@@ -1,0 +1,43 @@
+{
+  "key": "a5e-ag_sailor",
+  "name": "Sailor",
+  "desc": "",
+  "documentKey": "a5e-ag",
+  "benefits": [
+    {
+      "name": "Adventures And Advancement",
+      "desc": "You and your companions will be able to take passage for free on nearly any commercial ship in exchange for occasional ship duties when all hands are called. In addition, after you have a few naval exploits under your belt your fame makes sailors eager to sail under you. You can hire a ship's crew at half the usual price.",
+      "type": "adventures_and_advancement"
+    },
+    {
+      "name": "Ability Score Increases",
+      "desc": "+1 to Constitution and one other ability score.",
+      "type": "ability_score"
+    },
+    {
+      "name": "Connection and Memento",
+      "desc": "Roll 1d10, choose, or make up your own.\r\n\r\n#### Sailor Mementos\r\n|d10|Memento|\n|---|---|\n|1|A dagger with a handle carved from a dragon turtle's tooth.|\r\n|2|A scroll tube filled with nautical charts.|\r\n|3|A harpoon (treat as a javelin with its butt end fastened to a rope).|\r\n|4|A scar with a famous tale behind it.|\r\n|5|A treasure map.|\r\n|6|A codebook which lets you decipher a certain faction's signal flags.|\r\n|7|A necklace bearing a scale, shell, tooth, or other nautical trinket.|\r\n|8|Several bottles of alcohol.|\r\n|9|A tale of an eerie encounter with a strange monster, a ghost ship, or other mystery.|\r\n|10|A half-finished manuscript outlining an untested theory about how to rerig a ship to maximize speed.|\r\n\r\n#### Sailor Mementos\r\n|d10|Memento|\n|---|---|\n|1|A dagger with a handle carved from a dragon turtle's tooth.|\r\n|2|A scroll tube filled with nautical charts.|\r\n|3|A harpoon (treat as a javelin with its butt end fastened to a rope).|\r\n|4|A scar with a famous tale behind it.|\r\n|5|A treasure map.|\r\n|6|A codebook which lets you decipher a certain faction's signal flags.|\r\n|7|A necklace bearing a scale, shell, tooth, or other nautical trinket.|\r\n|8|Several bottles of alcohol.|\r\n|9|A tale of an eerie encounter with a strange monster, a ghost ship, or other mystery.|\r\n|10|A half-finished manuscript outlining an untested theory about how to rerig a ship to maximize speed.|",
+      "type": "connection_and_memento"
+    },
+    {
+      "name": "Equipment",
+      "desc": "Common clothes, navigator's tools, 50 feet of rope.",
+      "type": "equipment"
+    },
+    {
+      "name": "Sea Salt",
+      "desc": "Your nautical jargon and rolling gait mark you unmistakably as a mariner. You can easily enter into shop talk with any sailors that are not hostile to you, learning nautical gossip and ships' comings and goings. You also recognize most large ships by sight and by name, and can make a History orCulturecheck to recall their most recent captain and allegiance.",
+      "type": "feature"
+    },
+    {
+      "name": "Skill Proficiencies",
+      "desc": "Athletics, and either Acrobatics or Perception.",
+      "type": "skill_proficiency"
+    },
+    {
+      "name": "Tool Proficiencies",
+      "desc": "Navigator’s tools, water vehicles.",
+      "type": "tool_proficiency"
+    }
+  ]
+}

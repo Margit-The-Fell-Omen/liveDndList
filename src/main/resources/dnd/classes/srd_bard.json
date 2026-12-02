@@ -1,0 +1,1009 @@
+{
+  "key": "srd_bard",
+  "name": "Bard",
+  "desc": "",
+  "hitDice": "D8",
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [
+    "CHARISMA",
+    "DEXTERITY"
+  ],
+  "parentClassKey": null,
+  "parentClassName": null,
+  "documentKey": "srd-2014",
+  "features": [
+    {
+      "key": "srd_bard_ability-score-improvement",
+      "name": "Ability Score Improvement",
+      "desc": "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 4,
+          "detail": null
+        },
+        {
+          "level": 8,
+          "detail": null
+        },
+        {
+          "level": 12,
+          "detail": null
+        },
+        {
+          "level": 16,
+          "detail": null
+        },
+        {
+          "level": 19,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_bard-college",
+      "name": "Bard College",
+      "desc": "At 3rd level, you delve into the advanced techniques of a bard college of your choice: the College of Lore or the College of Valor, both detailed at the end of the class description. Your choice grants you features at 3rd level and again at 6th and 14th level.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_bardic-inspiration",
+      "name": "Bardic Inspiration",
+      "desc": "You can inspire others through stirring words or music. To do so, you use a bonus action on your turn to choose one creature other than yourself within 60 feet of you who can hear you. That creature gains one Bardic Inspiration die, a d6.\r\n\r\nOnce within the next 10 minutes, the creature can roll the die and add the number rolled to one ability check, attack roll, or saving throw it makes. The creature can wait until after it rolls the d20 before deciding to use the Bardic Inspiration die, but must decide before the GM says whether the roll succeeds or fails. Once the Bardic Inspiration die is rolled, it is lost. A creature can have only one Bardic Inspiration die at a time.\r\n\r\nYou can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest.\r\n\r\nYour Bardic Inspiration die changes when you reach certain levels in this class. The die becomes a d8 at 5th level, a d10 at 10th level, and a d12 at 15th level.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": "d6"
+        },
+        {
+          "level": 5,
+          "detail": "d8"
+        },
+        {
+          "level": 10,
+          "detail": "d10"
+        },
+        {
+          "level": 15,
+          "detail": "d12"
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_cantrips-known",
+      "name": "Cantrips Known",
+      "desc": "[Column data]",
+      "featureType": "CLASS_TABLE_DATA",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "2"
+        },
+        {
+          "level": 2,
+          "columnValue": "2"
+        },
+        {
+          "level": 3,
+          "columnValue": "2"
+        },
+        {
+          "level": 4,
+          "columnValue": "3"
+        },
+        {
+          "level": 5,
+          "columnValue": "3"
+        },
+        {
+          "level": 6,
+          "columnValue": "3"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "4"
+        },
+        {
+          "level": 11,
+          "columnValue": "4"
+        },
+        {
+          "level": 12,
+          "columnValue": "4"
+        },
+        {
+          "level": 13,
+          "columnValue": "4"
+        },
+        {
+          "level": 14,
+          "columnValue": "4"
+        },
+        {
+          "level": 15,
+          "columnValue": "4"
+        },
+        {
+          "level": 16,
+          "columnValue": "4"
+        },
+        {
+          "level": 17,
+          "columnValue": "4"
+        },
+        {
+          "level": 18,
+          "columnValue": "4"
+        },
+        {
+          "level": 19,
+          "columnValue": "4"
+        },
+        {
+          "level": 20,
+          "columnValue": "4"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_countercharm",
+      "name": "Countercharm",
+      "desc": "At 6th level, you gain the ability to use musical notes or words of power to disrupt mind-influencing effects. As an action, you can start a performance that lasts until the end of your next turn. During that time, you and any friendly creatures within 30 feet of you have advantage on saving throws against being frightened or charmed. A creature must be able to hear you to gain this benefit. The performance ends early if you are incapacitated or silenced or if you voluntarily end it (no action required).",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_equipment",
+      "name": "Equipment",
+      "desc": "You start with the following equipment, in addition to the equipment granted by your background:\r\n* (*a*) a rapier, (*b*) a longsword, or (*c*) any simple weapon\r\n* (*a*) a diplomat’s pack or (*b*) an entertainer’s pack\r\n* (*a*) a lute or (*b*) any other musical instrument\r\n* Leather armor and a dagger",
+      "featureType": "STARTING_EQUIPMENT",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_expertise",
+      "name": "Expertise",
+      "desc": "At 3rd level, choose two of your skill proficiencies. Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies.\r\n\r\nAt 10th level, you can choose another two skill proficiencies to gain this benefit.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        },
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_font-of-inspiration",
+      "name": "Font of Inspiration",
+      "desc": "Beginning when you reach 5th level, you regain all of your expended uses of Bardic Inspiration when you finish a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 5,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_jack-of-all-trades",
+      "name": "Jack of All Trades",
+      "desc": "Starting at 2nd level, you can add half your proficiency bonus, rounded down, to any ability check you make that doesn't already include your proficiency bonus.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_magical-secrets",
+      "name": "Magical Secrets",
+      "desc": "By 10th level, you have plundered magical knowledge from a wide spectrum of disciplines. Choose two spells from any class, including this one. A spell you choose must be of a level you can cast, as shown on the Bard table, or a cantrip.\r\n\r\nThe chosen spells count as bard spells for you and are included in the number in the Spells Known column of the Bard table.\r\n\r\nYou learn two additional spells from any class at 14th level and again at 18th level.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        },
+        {
+          "level": 14,
+          "detail": null
+        },
+        {
+          "level": 18,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_proficiencies",
+      "name": "Proficiencies",
+      "desc": "**Armor:** Light armor\r\n**Weapons:** Simple weapons, hand crossbows, longswords, rapiers, shortswords\r\n**Tools:** Three musical instruments of your choice\r\n**Saving Throws:** Dexterity, Charisma\r\n**Skills:** Choose any three",
+      "featureType": "PROFICIENCIES",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_proficiency-bonus",
+      "name": "Proficiency Bonus",
+      "desc": "[Column data]",
+      "featureType": "PROFICIENCY_BONUS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "+2"
+        },
+        {
+          "level": 2,
+          "columnValue": "+2"
+        },
+        {
+          "level": 3,
+          "columnValue": "+2"
+        },
+        {
+          "level": 4,
+          "columnValue": "+2"
+        },
+        {
+          "level": 5,
+          "columnValue": "+3"
+        },
+        {
+          "level": 6,
+          "columnValue": "+3"
+        },
+        {
+          "level": 7,
+          "columnValue": "+3"
+        },
+        {
+          "level": 8,
+          "columnValue": "+3"
+        },
+        {
+          "level": 9,
+          "columnValue": "+4"
+        },
+        {
+          "level": 10,
+          "columnValue": "+4"
+        },
+        {
+          "level": 11,
+          "columnValue": "+4"
+        },
+        {
+          "level": 12,
+          "columnValue": "+4"
+        },
+        {
+          "level": 13,
+          "columnValue": "+5"
+        },
+        {
+          "level": 14,
+          "columnValue": "+5"
+        },
+        {
+          "level": 15,
+          "columnValue": "+5"
+        },
+        {
+          "level": 16,
+          "columnValue": "+5"
+        },
+        {
+          "level": 17,
+          "columnValue": "+6"
+        },
+        {
+          "level": 18,
+          "columnValue": "+6"
+        },
+        {
+          "level": 19,
+          "columnValue": "+6"
+        },
+        {
+          "level": 20,
+          "columnValue": "+6"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-1st",
+      "name": "1st",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "2"
+        },
+        {
+          "level": 2,
+          "columnValue": "3"
+        },
+        {
+          "level": 3,
+          "columnValue": "4"
+        },
+        {
+          "level": 4,
+          "columnValue": "4"
+        },
+        {
+          "level": 5,
+          "columnValue": "4"
+        },
+        {
+          "level": 6,
+          "columnValue": "4"
+        },
+        {
+          "level": 7,
+          "columnValue": "4"
+        },
+        {
+          "level": 8,
+          "columnValue": "4"
+        },
+        {
+          "level": 9,
+          "columnValue": "4"
+        },
+        {
+          "level": 10,
+          "columnValue": "4"
+        },
+        {
+          "level": 11,
+          "columnValue": "4"
+        },
+        {
+          "level": 12,
+          "columnValue": "4"
+        },
+        {
+          "level": 13,
+          "columnValue": "4"
+        },
+        {
+          "level": 14,
+          "columnValue": "4"
+        },
+        {
+          "level": 15,
+          "columnValue": "4"
+        },
+        {
+          "level": 16,
+          "columnValue": "4"
+        },
+        {
+          "level": 17,
+          "columnValue": "4"
+        },
+        {
+          "level": 18,
+          "columnValue": "4"
+        },
+        {
+          "level": 19,
+          "columnValue": "4"
+        },
+        {
+          "level": 20,
+          "columnValue": "4"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-2nd",
+      "name": "2nd",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 4,
+          "columnValue": "2"
+        },
+        {
+          "level": 4,
+          "columnValue": "3"
+        },
+        {
+          "level": 5,
+          "columnValue": "3"
+        },
+        {
+          "level": 6,
+          "columnValue": "3"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-3rd",
+      "name": "3rd",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 5,
+          "columnValue": "2"
+        },
+        {
+          "level": 6,
+          "columnValue": "3"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-4th",
+      "name": "4th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 7,
+          "columnValue": "1"
+        },
+        {
+          "level": 8,
+          "columnValue": "2"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-5th",
+      "name": "5th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 9,
+          "columnValue": "1"
+        },
+        {
+          "level": 10,
+          "columnValue": "2"
+        },
+        {
+          "level": 11,
+          "columnValue": "2"
+        },
+        {
+          "level": 12,
+          "columnValue": "2"
+        },
+        {
+          "level": 13,
+          "columnValue": "2"
+        },
+        {
+          "level": 14,
+          "columnValue": "2"
+        },
+        {
+          "level": 15,
+          "columnValue": "2"
+        },
+        {
+          "level": 16,
+          "columnValue": "2"
+        },
+        {
+          "level": 17,
+          "columnValue": "2"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-6th",
+      "name": "6th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 11,
+          "columnValue": "1"
+        },
+        {
+          "level": 12,
+          "columnValue": "1"
+        },
+        {
+          "level": 13,
+          "columnValue": "1"
+        },
+        {
+          "level": 14,
+          "columnValue": "1"
+        },
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "2"
+        },
+        {
+          "level": 20,
+          "columnValue": "2"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-7th",
+      "name": "7th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 13,
+          "columnValue": "1"
+        },
+        {
+          "level": 14,
+          "columnValue": "1"
+        },
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "2"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-8th",
+      "name": "8th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "1"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_slots-9th",
+      "name": "9th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "1"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_song-of-rest",
+      "name": "Song of Rest",
+      "desc": "Beginning at 2nd level, you can use soothing music or oration to help revitalize your wounded allies during a short rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the short rest by spending one or more Hit Dice, each of those creatures regains an extra 1d6 hit points.\r\n\r\nThe extra hit points increase when you reach certain levels in this class: to 1d8 at 9th level, to 1d10 at 13th level, and to 1d12 at 17th level.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": "d6"
+        },
+        {
+          "level": 9,
+          "detail": "d8"
+        },
+        {
+          "level": 13,
+          "detail": "d10"
+        },
+        {
+          "level": 17,
+          "detail": "d12"
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_spellcasting",
+      "name": "Spellcasting",
+      "desc": "You have learned to untangle and reshape the fabric of reality in harmony with your wishes and music.\r\n\r\nYour spells are part of your vast repertoire, magic that you can tune to different situations.\r\n\r\n###Cantrips\r\n\r\nYou know two cantrips of your choice from the bard spell list. You learn additional bard cantrips of your choice at higher levels, as shown in the Cantrips Known column of the Bard table.\r\n\r\n###Spell Slots\r\n\r\nThe Bard table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.\r\n\r\nFor example, if you know the 1st-level spell cure wounds and have a 1st-level and a 2nd-level spell slot available, you can cast cure wounds using either slot.\r\n\r\n###Spells Known of 1st Level and Higher\r\n\r\nYou know four 1st-level spells of your choice from the bard spell list.\r\n\r\nThe Spells Known column of the Bard table shows when you learn more bard spells of your choice. Each of these spells must be of a level for which you have spell slots, as shown on the table. For instance, when you reach 3rd level in this class, you can learn one new spell of 1st or 2nd level.\r\n\r\nAdditionally, when you gain a level in this class, you can choose one of the bard spells you know and replace it with another spell from the bard spell list, which also must be of a level for which you have spell slots.\r\n\r\n###Spellcasting Ability\r\n\r\nCharisma is your spellcasting ability for your bard spells. Your magic comes from the heart and soul you pour into the performance of your music or oration. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a bard spell you cast and when making an attack roll with one.\r\n\r\n*Spell save DC* = 8 + your proficiency bonus + your Charisma modifier\r\n\r\n*Spell attack modifier* = your proficiency bonus + your Charisma modifier\r\n\r\n###Ritual Casting\r\n\r\nYou can cast any bard spell you know as a ritual if that spell has the ritual tag.\r\n\r\n###Spellcasting Focus\r\n\r\nYou can use a musical instrument (see chapter 5, “Equipment”) as a spellcasting focus for your bard spells.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_bard_spells-known",
+      "name": "Spells Known",
+      "desc": "[Column data]",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "4"
+        },
+        {
+          "level": 2,
+          "columnValue": "5"
+        },
+        {
+          "level": 3,
+          "columnValue": "6"
+        },
+        {
+          "level": 4,
+          "columnValue": "7"
+        },
+        {
+          "level": 5,
+          "columnValue": "8"
+        },
+        {
+          "level": 6,
+          "columnValue": "9"
+        },
+        {
+          "level": 7,
+          "columnValue": "10"
+        },
+        {
+          "level": 8,
+          "columnValue": "11"
+        },
+        {
+          "level": 9,
+          "columnValue": "12"
+        },
+        {
+          "level": 10,
+          "columnValue": "14"
+        },
+        {
+          "level": 11,
+          "columnValue": "15"
+        },
+        {
+          "level": 12,
+          "columnValue": "15"
+        },
+        {
+          "level": 13,
+          "columnValue": "16"
+        },
+        {
+          "level": 14,
+          "columnValue": "18"
+        },
+        {
+          "level": 15,
+          "columnValue": "19"
+        },
+        {
+          "level": 16,
+          "columnValue": "19"
+        },
+        {
+          "level": 17,
+          "columnValue": "20"
+        },
+        {
+          "level": 18,
+          "columnValue": "22"
+        },
+        {
+          "level": 19,
+          "columnValue": "22"
+        },
+        {
+          "level": 20,
+          "columnValue": "22"
+        }
+      ]
+    },
+    {
+      "key": "srd_bard_superior-inspiration",
+      "name": "Superior Inspiration",
+      "desc": "At 20th level, when you roll initiative and have no uses of Bardic Inspiration left, you regain one use.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 20,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

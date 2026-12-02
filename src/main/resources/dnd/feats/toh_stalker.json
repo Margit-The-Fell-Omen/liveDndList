@@ -1,0 +1,13 @@
+{
+  "key": "toh_stalker",
+  "name": "Stalker",
+  "desc": "You are an expert at hunting prey. You are never more at home than when on a hunt, and your quarry rarely escapes you. You gain the following benefits:",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency in the Stealth and Survival skills.",
+    "You have advantage on Wisdom (Survival) checks made to track a creature you have seen in the past 24 hours."
+  ],
+  "documentKey": "toh"
+}

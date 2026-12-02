@@ -1,0 +1,69 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_oath-of-the-plaguetouched",
+  "features": [
+    {
+      "key": "sub_toh_oath-of-the-plaguetouched_toh_oath_of_the_plaguetouched_aura_of_radiant_energy",
+      "name": "Aura of Radiant Energy",
+      "description": "Beginning at 7th level, you and your allies within 10 feet of you have resistance to necrotic damage. In addition, when you or a friendly creature hit an undead creature within 10 feet of you with a melee weapon attack, the attacker can choose if the attack deals radiant damage or its normal type of damage. At 18th level, the range of this aura increases to 30 feet.",
+      "gainedAtLevel": 7,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-plaguetouched_toh_oath_of_the_plaguetouched_bulwark_against_death_and_disease",
+      "name": "Bulwark Against Death and Disease",
+      "description": "Starting at 15th level, you can expend only 1 hit point from your lay on hands pool to cure the target of a disease. In addition, your hit point maximum can't be reduced, and you have advantage on saving throws against effects from undead creatures that reduce your ability scores, such as a shadow's Strength Drain.",
+      "gainedAtLevel": 15,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-plaguetouched_toh_oath_of_the_plaguetouched_channel_divinity",
+      "name": "Channel Divinity",
+      "description": "When you take this oath at 3rd level, you gain the following two Channel Divinity options. See the Sacred Oath class feature for how Channel Divinity works.\n\n ***Protective Aura.*** As a bonus action, you summon forth your power into a shining aura around yourself. For 1 minute, you shed bright light in a 10-foot radius and dim light for an additional 10 feet. In addition, each hostile creature within 5 feet of you has disadvantage on its first attack roll each turn that isn't against you. If the hostile creature is undead, it instead has disadvantage on all attack rolls that aren't against you. You can end this effect on your turn as part of any other action. If you fall unconscious, this effect ends.\n\n ***Turn Undead.*** As an action, you present your holy symbol and call upon your power, using your Channel Divinity. Each undead that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage.\n  A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-plaguetouched_toh_oath_of_the_plaguetouched_oath_spells",
+      "name": "Oath Spells",
+      "description": "You gain oath spells at the paladin levels listed in the Oath of the Plaguetouched Spells table. See the Sacred Oath class feature for how oath spells work.\n\n**Oath of the Plaguetouched Spells (table)**\n| Paladin Level  | Spells                                  | \n|----------------|-----------------------------------------| \n| 3rd            | *bane*, *protection from evil and good* | \n| 5th            | *enhance ability*, *lesser restoration* | \n| 9th            | *life from death*, *remove curse*       | \n| 13th           | *blight*, *freedom of movement*         | \n| 17th           | *greater restoration*, *hold monster*   |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-plaguetouched_toh_oath_of_the_plaguetouched_restriction_non_darakhul",
+      "name": "Restriction: Non-Darakhul",
+      "description": "You can choose this paladin sacred oath only if you are not a darakhul.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-plaguetouched_toh_oath_of_the_plaguetouched_scourge_of_undeath",
+      "name": "Scourge of Undeath",
+      "description": "At 20th level, as a bonus action, you can become a scourge to undead. For 1 minute, you gain the following benefits: \n* The bright light shed by your Protective Aura is sunlight. \n* You have advantage on attack rolls against undead. \n* An undead creature in your Aura of Radiant Energy takes extra radiant damage equal to twice your Charisma modifier (minimum of 2) when you or a friendly creature hit it with a melee weapon attack.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+      "gainedAtLevel": 20,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-plaguetouched_toh_oath_of_the_plaguetouched_tenets_of_the_plaguetouched",
+      "name": "Tenets of the Plaguetouched",
+      "description": "Paladins following the Oath of the Plaguetouched share these tenets.\n\n ***Bravery.*** In the face of terrible creatures, you stand like a wall between them and the innocent people whom those creatures would devour or transform.\n\n ***Stop the Spread of Undeath.*** Fight to ensure the undead don't snuff out the light of life in the world.\n\n ***Relentless.*** Creatures of undeath never tire; you must remain vigilant.\n\n ***Mercy.*** Those who suffer disease must be cared for. If you could survive certain death, so can they. But when it is clear they are about to transform into a monster, you must end their suffering quickly.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

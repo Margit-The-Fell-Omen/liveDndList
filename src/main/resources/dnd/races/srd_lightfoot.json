@@ -1,0 +1,23 @@
+{
+  "key": "srd_lightfoot",
+  "name": "Lightfoot",
+  "desc": "As a lightfoot halfling, you can easily hide from notice, even using other people as cover. You're inclined to be affable and get along well with others. Lightfoots are more prone to wanderlust than other halflings, and often dwell alongside other races or take up a nomadic life.",
+  "subspecies": true,
+  "parentRaceKey": "srd_halfling",
+  "subracesOfThis": [],
+  "documentKey": "srd-2014",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Charisma score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Naturally Stealthy",
+      "desc": "You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "key": "toh_derro",
+  "name": "Derro",
+  "desc": "Your derro character has certain characteristics in common with all other derro.",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [
+    "toh_far-touched",
+    "toh_mutated",
+    "toh_uncorrupted"
+  ],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Dexterity score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Speed",
+      "desc": "Derro are fast for their size. Your base walking speed is 30 feet.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Superior Darkvision",
+      "desc": "Accustomed to life underground, you can see in dim light within 120 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Age",
+      "desc": "Derro reach maturity by the age of 15 and live to be around 75.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Alignment",
+      "desc": "The derro's naturally unhinged minds are nearly always chaotic, and many, but not all, are evil.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Size",
+      "desc": "Derro stand between 3 and 4 feet tall with slender limbs and wide shoulders. Your size is Small.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Languages",
+      "desc": "You can speak, read, and write Dwarvish and your choice of Common or Undercommon.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Eldritch Resilience",
+      "desc": "You have advantage on Constitution saving throws against spells.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Sunlight Sensitivity",
+      "desc": "You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "key": "toh_fever-bit",
+  "name": "Fever-Bit",
+  "desc": "You were once a typical drow, then you fell victim to the ravaging claws and teeth of a darakhul. The deadly darakhul fever almost took your life, but, when you were on the verge of succumbing, you rallied and survived. You were changed, however, in ways that even the greatest healers of your people can't fathom. But now that you are immune to darakhul fever, your commanders have a job for you.",
+  "subspecies": true,
+  "parentRaceKey": "toh_drow",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Constitution score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Deathly Resilience",
+      "desc": "Your long exposure to the life-sapping energies of darakhul fever has made you more resilient. You have resistance to necrotic damage, and advantage on death saving throws.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Iron Constitution",
+      "desc": "You are immune to disease.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Near-Death Experience",
+      "desc": "Your brush with death has made you more stalwart in the face of danger. You have advantage on saving throws against being frightened.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

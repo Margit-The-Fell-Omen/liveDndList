@@ -1,0 +1,41 @@
+{
+  "key": "srd-2024_orc",
+  "name": "Orc",
+  "desc": "",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [],
+  "documentKey": "srd-2024",
+  "traits": [
+    {
+      "name": "Size",
+      "desc": "Medium (about 6–7 feet tall)",
+      "type": "SIZE",
+      "order": 1
+    },
+    {
+      "name": "Speed",
+      "desc": "30 feet",
+      "type": "SPEED",
+      "order": 2
+    },
+    {
+      "name": "Adrenaline Rush",
+      "desc": "You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.\n\nYou can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.",
+      "type": null,
+      "order": 3
+    },
+    {
+      "name": "Darkvision",
+      "desc": "You have Darkvision with a range of 120 feet.",
+      "type": null,
+      "order": 4
+    },
+    {
+      "name": "Relentless Endurance",
+      "desc": "When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can't do so again until you finish a Long Rest.",
+      "type": null,
+      "order": 5
+    }
+  ]
+}

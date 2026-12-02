@@ -1,0 +1,80 @@
+{
+  "key": "toh_way-of-the-dragon",
+  "name": "Way of the Dragon",
+  "desc": "You have studied at a monastery devoted to dragonkind. Warriors trained in these places adapt their fighting styles to match the dragons they hold in such esteem. They are respected and feared by students of other traditions. Once they are trained, followers of this Way travel far and wide, rarely settling in one place for long.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_monk",
+  "parentClassName": "Monk",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_way-of-the-dragon_conquering-wyrm",
+      "name": "Conquering Wyrm",
+      "desc": "Beginning at 11th level, when you take the Attack action after using Step of the Wind in the same turn, you can spend an extra 2 ki points to replace your first attack with one unarmed strike against each creature within 5 feet of the space in which you end your movement. On a hit, your unarmed strike deals an extra 4d6 of the type associated with your Draconic Affiliation. You can't use this feature and your Draconic Onslaught feature in the same round.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 11,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-dragon_draconic-affiliation",
+      "name": "Draconic Affiliation",
+      "desc": "Starting when you choose this tradition at 3rd level, you feel an affinity for one type of dragon, which you choose from the Draconic Affiliation table. You model your fighting style to match that type of dragon, and some of the features you gain from following this Way depend upon the affiliation you chose.\n\n| Dragon              | Associated Skill  | Damage Type | \n|---------------------|-------------------|-------------| \n| Black or Copper     | Stealth           | Acid        | \n| Blue or Bronze      | Insight           | Lightning   | \n| Brass, Gold, or Red | Intimidation      | Fire        | \n| Green               | Deception         | Poison      | \n| Silver or White     | History           | Cold        |\n\nWhen you make your selection, you gain proficiency in the dragon's associated skill, and you gain resistance to the listed damage type. If you already have this skill proficiency, you double your proficiency bonus with that skill.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-dragon_draconic-onslaught",
+      "name": "Draconic Onslaught",
+      "desc": "At 3rd level, when you use Step of the Wind then hit with an attack, the attack deals an extra 2d6 damage of the type associated with your Draconic Affiliation.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-dragon_scales-of-the-wyrm",
+      "name": "Scales of the Wyrm",
+      "desc": "At 17th level, you can harden yourself against harm like the eldest of dragons. On your turn, you can spend 4 ki points to increase your Armor Class by 2, gain temporary hit points equal to your monk level, and gain immunity to the frightened condition for 10 minutes. For the duration, when you take damage of the type associated with your Draconic Affiliation, you can use your reaction to reduce the damage you take from that source to 0.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 17,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-dragon_take-flight",
+      "name": "Take Flight",
+      "desc": "Starting at 6th level, when you take the Dash action, you can spend 1 ki point to gain a flying speed equal to your walking speed until the end of your turn. While you are flying, a creature that hits you with an opportunity attack takes 2d6 damage of the type associated with your Draconic Affiliation.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "open5e_the-great-elder-thing",
+  "features": [
+    {
+      "key": "sub_open5e_the-great-elder-thing_open5e_the_great_elder_thing_cosmic_enthrallment",
+      "name": "Cosmic Enthrallment",
+      "description": "Starting at 14th level, you gain the ability to flood a creature’s mind with the cosmic presence of your terrible patron. As an action, you can touch a humanoid that is incapacitated, causing it to be charmed by you. You can speak to this thrall telepathically as long as both of you remain on the same plane of existence. The charm has no end duration, but can be negated by a remove curse spell or another power that removes the charmed condition. You relinquish the charm the next time you use this feature.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_the-great-elder-thing_open5e_the_great_elder_thing_expanded_spell_list",
+      "name": "Expanded Spell List",
+      "description": "The Great Elder Thing lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Great Elder Thing Expanded Spells (table)**\n\n| Spell Level | Spells                               |\r\n|-------------|----------------------------------|\r\n| 1st         | dissonant whispers, hideous laughter |\r\n| 2nd         | detect thoughts, phantasmal force    |\r\n| 3rd         | clairvoyance, sending                |\r\n| 4th         | dominate beast, black tentacles      |\r\n| 5th         | dominate person, telekinesis         |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_the-great-elder-thing_open5e_the_great_elder_thing_inhuman_reflex",
+      "name": "Inhuman Reflex",
+      "description": "Starting at 6th level, you can briefly react with an impossible speed. As a reaction, triggered by an enemy attack roll targeting you, you force the creature to make the roll with disadvantage. If the enemy attack ends up missing, then you gain advantage on the next attack roll you make against that creature until the end of your next turn. You can only use this feature once per short or long rest.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_the-great-elder-thing_open5e_the_great_elder_thing_mental_barrier",
+      "name": "Mental Barrier",
+      "description": "At 10th level, your thoughts become shielded against others. Your mind cannot be read by magic, telepathy, or other methods without your consent. You also become resistant to the psychic damage type, and if you do suffer psychic damage, you deal the same amount of psychic damage to the creature which dealt it to you.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_the-great-elder-thing_open5e_the_great_elder_thing_outward_cerebration",
+      "name": "Outward Cerebration",
+      "description": "Beginning at 1st level, you can push your thoughts into other minds, speaking telepathically to a creature within 30 feet as long as you can see that creature. The creature must know some language to hear your projections, but it does not need to speak the same language as you.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    }
+  ]
+}

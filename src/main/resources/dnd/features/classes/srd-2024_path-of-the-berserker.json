@@ -1,0 +1,42 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "srd-2024_path-of-the-berserker",
+  "features": [
+    {
+      "key": "sub_srd-2024_path-of-the-berserker_srd_2024_path_of_the_berserker_frenzy",
+      "name": "Frenzy",
+      "description": "If you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_path-of-the-berserker_srd_2024_path_of_the_berserker_intimidating_presence",
+      "name": "Intimidating Presence",
+      "description": "As a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature's turns, the creature repeats the save, ending the effect on itself on a success.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_path-of-the-berserker_srd_2024_path_of_the_berserker_mindless_rage",
+      "name": "Mindless Rage",
+      "description": "You have Immunity to the Charmed and Frightened conditions while your Rage is active. If you're Charmed or Frightened when you enter your Rage, the condition ends on you.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_path-of-the-berserker_srd_2024_path_of_the_berserker_retaliation",
+      "name": "Retaliation",
+      "description": "When you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    }
+  ]
+}

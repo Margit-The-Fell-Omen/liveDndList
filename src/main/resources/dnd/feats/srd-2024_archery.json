@@ -1,0 +1,12 @@
+{
+  "key": "srd-2024_archery",
+  "name": "Archery",
+  "desc": "",
+  "type": null,
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain a +2 bonus to attack rolls you make with Ranged weapons."
+  ],
+  "documentKey": "srd-2024"
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "key": "a5e-ag",
+    "name": "Adventurer's Guide",
+    "type": "SOURCE",
+    "displayName": "Adventurer's Guide",
+    "permalink": "https://a5esrd.com/a5esrd",
+    "publisher": {
+      "key": "en-publishing",
+      "name": "EN Publishing"
+    },
+    "gameSystem": {
+      "key": "a5e",
+      "name": "Advanced 5th Edition"
+    }
+  },
+  {
+    "key": "a5e-ddg",
+    "name": "Dungeon Delver’s Guide",
+    "type": "SOURCE",
+    "displayName": "Dungeon Delver’s Guide",
+    "permalink": "https://a5esrd.com/a5esrd",
+    "publisher": {
+      "key": "en-publishing",
+      "name": "EN Publishing"
+    },
+    "gameSystem": {
+      "key": "a5e",
+      "name": "Advanced 5th Edition"
+    }
+  },
+  {
+    "key": "a5e-gpg",
+    "name": "Gate Pass Gazette",
+    "type": "SOURCE",
+    "displayName": "Gate Pass Gazette",
+    "permalink": "https://a5esrd.com/a5esrd",
+    "publisher": {
+      "key": "en-publishing",
+      "name": "EN Publishing"
+    },
+    "gameSystem": {
+      "key": "a5e",
+      "name": "Advanced 5th Edition"
+    }
+  },
+  {
+    "key": "bfrd",
+    "name": "Black Flag SRD",
+    "type": "SOURCE",
+    "displayName": "Black Flag SRD",
+    "permalink": "https://koboldpress.com/black-flag-reference-document/",
+    "publisher": {
+      "key": "kobold-press",
+      "name": "Kobold Press"
+    },
+    "gameSystem": {
+      "key": "5e-2014",
+      "name": "5th Edition 2014"
+    }
+  },
+  {
+    "key": "open5e",
+    "name": "Open5e Originals",
+    "type": "SOURCE",
+    "displayName": "Open5e Originals",
+    "permalink": "https://open5e.com/",
+    "publisher": {
+      "key": "open5e",
+      "name": "Open5e"
+    },
+    "gameSystem": {
+      "key": "5e-2014",
+      "name": "5th Edition 2014"
+    }
+  },
+  {
+    "key": "srd-2014",
+    "name": "System Reference Document 5.1",
+    "type": "SOURCE",
+    "displayName": "5e 2014 Rules",
+    "permalink": "https://dnd.wizards.com/resources/systems-reference-document",
+    "publisher": {
+      "key": "wizards-of-the-coast",
+      "name": "Wizards of the Coast"
+    },
+    "gameSystem": {
+      "key": "5e-2014",
+      "name": "5th Edition 2014"
+    }
+  },
+  {
+    "key": "srd-2024",
+    "name": "System Reference Document 5.2",
+    "type": "SOURCE",
+    "displayName": "5e 2024 Rules",
+    "permalink": "https://dnd.wizards.com/resources/systems-reference-document",
+    "publisher": {
+      "key": "wizards-of-the-coast",
+      "name": "Wizards of the Coast"
+    },
+    "gameSystem": {
+      "key": "5e-2024",
+      "name": "5th Edition 2024"
+    }
+  },
+  {
+    "key": "tdcs",
+    "name": "Tal'dorei Campaign Setting",
+    "type": "SOURCE",
+    "displayName": "Tal'dorei Campaign Setting",
+    "permalink": "https://en.wikipedia.org/wiki/Critical_Role%3A_Tal'Dorei_Campaign_Setting",
+    "publisher": {
+      "key": "green-ronin",
+      "name": "Green Ronin Publishing"
+    },
+    "gameSystem": {
+      "key": "5e-2014",
+      "name": "5th Edition 2014"
+    }
+  },
+  {
+    "key": "toh",
+    "name": "Tome of Heroes",
+    "type": "SOURCE",
+    "displayName": "Tome of Heroes",
+    "permalink": "https://koboldpress.com/kpstore/product/tome-of-heroes-for-5th-edition/",
+    "publisher": {
+      "key": "kobold-press",
+      "name": "Kobold Press"
+    },
+    "gameSystem": {
+      "key": "5e-2014",
+      "name": "5th Edition 2014"
+    }
+  }
+]

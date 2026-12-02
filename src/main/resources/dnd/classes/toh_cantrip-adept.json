@@ -1,0 +1,80 @@
+{
+  "key": "toh_cantrip-adept",
+  "name": "Cantrip Adept",
+  "desc": "It's easy to dismiss the humble cantrip as nothing more than an unsophisticated spell practiced by hedge wizards that proper mages need not focus on. But clever and cautious wizards sometimes specialize in such spells because while other mages fret when they're depleted of arcane resources, Cantrip Adepts hardly even notice … and at their command, the cantrips are not so humble.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_wizard",
+  "parentClassName": "Wizard",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_cantrip-adept_adroit-caster",
+      "name": "Adroit Caster",
+      "desc": "Starting at 10th level, if you cast a cantrip that doesn't deal damage or a cantrip that has an effect in addition to damage, such as the speed reduction of the *ray of frost* spell, that cantrip or effect has twice the normal duration.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_cantrip-adept_arcane-alacrity",
+      "name": "Arcane Alacrity",
+      "desc": "Also at 2nd level, whenever you cast a wizard cantrip that has a casting time of an action, you can change the casting time to a bonus action for that casting. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses of it when you finish a long rest.\n  When you reach 10th level in this class, you regain all expended uses of this feature when you finish a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_cantrip-adept_cantrip-polymath",
+      "name": "Cantrip Polymath",
+      "desc": "At 2nd level, you gain two cantrips of your choice from any spell list. For you, these cantrips count as wizard cantrips and don't count against the number of cantrips you know. In addition, any cantrip you learn or can cast from any other source, such as from a racial trait or feat, counts as a wizard cantrip for you.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_cantrip-adept_empowered-cantrips",
+      "name": "Empowered Cantrips",
+      "desc": "Starting at 14th level, once per turn, when you cast a wizard cantrip that deals damage, you can deal maximum damage with that spell. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses of it when you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_cantrip-adept_potent-spellcasting",
+      "name": "Potent Spellcasting",
+      "desc": "Starting at 6th level, you can add your Intelligence modifier to one damage roll of any wizard cantrip you can cast.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

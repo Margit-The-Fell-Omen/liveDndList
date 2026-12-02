@@ -1,0 +1,29 @@
+{
+  "key": "toh_human-chassis",
+  "name": "Human Chassis",
+  "desc": "As humans invented the first gearforged, it should be no surprise that the human chassis remains the one that is most frequently encountered. However, it would be a mistake to assume that simply because the original chassis is more commonplace that there is anything common about them. While dwarves, gnomes, and kobolds have made clever additions and changes to the base model, the human chassis remains extremely versatile and is battle-proven.",
+  "subspecies": true,
+  "parentRaceKey": "toh_gearforged",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "One ability score of your choice increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Adaptable Acumen",
+      "desc": "You gain proficiency in two skills or tools of your choice. Choose one of those skills or tools or another skill or tool proficiency you have. Your proficiency bonus is doubled for any ability check you make that uses the chosen skill or tool.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Inspired Ingenuity",
+      "desc": "When you roll a 9 or lower on the d20 for an ability check, you can use a reaction to change the roll to a 10. You can't use this trait again until you finish a short or long rest.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

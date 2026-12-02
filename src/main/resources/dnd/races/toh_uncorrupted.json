@@ -1,0 +1,29 @@
+{
+  "key": "toh_uncorrupted",
+  "name": "Uncorrupted",
+  "desc": "Someone in your past failed to do their job of driving you to the brink of insanity. It might have been a doting parent that decided to buck tradition. It might have been a touched seer who had visions of your future without the connections to the mad gods your people serve. It might have been a whole outcast community of derro rebels who refused to serve the madness of your ancestors. Whatever happened in your past, you are quite sane—or at least quite sane for a derro.",
+  "subspecies": true,
+  "parentRaceKey": "toh_derro",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Wisdom score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Psychic Barrier",
+      "desc": "Your time among your less sane brethren has inured you to their madness. You have resistance to psychic damage, and you have advantage on ability checks and saving throws made against effects that inflict insanity, such as spells like contact other plane and symbol, and effects that cause short-term, long-term, or indefinite madness.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Studied Insight",
+      "desc": "You are skilled at discerning other creature's motives and intentions. You have proficiency in the Insight skill, and, if you study a creature for at least 1 minute, you have advantage on any initiative checks in combat against that creature for the next hour.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

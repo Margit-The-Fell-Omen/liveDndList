@@ -1,0 +1,43 @@
+{
+  "key": "a5e-ag_farmer",
+  "name": "Farmer",
+  "desc": "",
+  "documentKey": "a5e-ag",
+  "benefits": [
+    {
+      "name": "Ability Score Increases",
+      "desc": "+1 to Wisdom and one other ability score.",
+      "type": "ability_score"
+    },
+    {
+      "name": "Adventures And Advancement",
+      "desc": "You left the farm for a reason but you still have an eye for land. If you acquire farming property, estates, or domains, you can earn twice as much as you otherwise would from their harvests, or be supported by your lands at a lifestyle one level higher than you otherwise would be.",
+      "type": "adventures_and_advancement"
+    },
+    {
+      "name": "Bit and Bridle",
+      "desc": "You know how to stow and transport food. You and one animal under your care can each carry additional Supply equal to your proficiency bonus.",
+      "type": "feature"
+    },
+    {
+      "name": "Connection and Memento",
+      "desc": "Roll 1d10, choose, or make up your own.\r\n\r\n#### Farmer Connections\r\n\r\n|d10|Connection|\r\n|---|---|\r\n|1|The landowner who foreclosed on your family land.|\r\n|2|The thugs who burned your village.|\r\n|3|The parents who wait for your return.|\r\n|4|The strange witch to whom your family owes a debt.|\r\n|5|The retired adventurer who trained you.|\r\n|6|The druid who—according to the villagers—laid a drought curse on your land.|\r\n|7|The village bully who threatened to kill you if you ever returned.|\r\n|8|The evil wizard who will stop at nothing to take your family heirloom.|\r\n|9|Your elder sibling who left searching for adventure before you did.|\r\n|10|The dragon whose foul reek has spoiled your countryside.|\r\n\r\n#### Farmer Mementos\r\n\r\n|d10|Memento|\r\n|---|---|\r\n|1|A strange item you dug up in a field: a key, a lump of unmeltable metal, a glass dagger.|\r\n|2|The bag of beans your mother warned you not to plant.|\r\n|3|The shovel, pickaxe, pitchfork, or other tool you used for labor. For you it's a one-handed simple melee weapon that deals 1d6 piercing, slashing, or bludgeoning damage.|\r\n|4|A debt you must pay.|\r\n|5|A **mastiff**.|\r\n|6|Your trusty fishing pole.|\r\n|7|A corncob pipe.|\r\n|8|A dried flower from your family garden.|\r\n|9|Half of a locket given to you by a missing sweetheart.|\r\n|10|A family weapon said to have magic powers, though it exhibits none at the moment.|",
+      "type": "connection_and_memento"
+    },
+    {
+      "name": "Equipment",
+      "desc": "Common clothes, shovel, mule with saddlebags, 5 Supply (rations).",
+      "type": "equipment"
+    },
+    {
+      "name": "Skill Proficiencies",
+      "desc": "Nature, and either Animal Handling or Survival.",
+      "type": "skill_proficiency"
+    },
+    {
+      "name": "Tool Proficiencies",
+      "desc": "Land vehicles.",
+      "type": "tool_proficiency"
+    }
+  ]
+}

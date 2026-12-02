@@ -1,0 +1,23 @@
+{
+  "key": "srd_hill-dwarf",
+  "name": "Hill Dwarf",
+  "desc": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
+  "subspecies": true,
+  "parentRaceKey": "srd_dwarf",
+  "subracesOfThis": [],
+  "documentKey": "srd-2014",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Wisdom score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Dwarven Toughness",
+      "desc": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

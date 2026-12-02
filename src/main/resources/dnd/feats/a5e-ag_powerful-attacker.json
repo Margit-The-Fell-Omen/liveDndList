@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_powerful-attacker",
+  "name": "Powerful Attacker",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency with the Cleaving Swing maneuver and do not have to spend exertion to activate it. In addition, you can use Cleaving Swing with a versatile weapon wielded with two hands.",
+    "Before you make a melee attack with a two-handed weapon or versatile weapon wielded with two hands, if you are proficient with the weapon and do not have disadvantage you can declare a powerful attack. A powerful attack has disadvantage, but on a hit deals 10 extra damage."
+  ],
+  "documentKey": "a5e-ag"
+}

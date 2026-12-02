@@ -1,0 +1,23 @@
+{
+  "key": "toh_dwarf-heritage",
+  "name": "Dwarf Heritage",
+  "desc": "Your darakhul character was a dwarf before transforming into a darakhul. The hum of the earth, the tranquility of the stone and the dust, drained from you as the darakhul fever overwhelmed your once-resilient body. The stone is still there, but its touch has gone from a welcome embrace to a cold grip of death. But it's all the same to you now.",
+  "subspecies": true,
+  "parentRaceKey": "toh_darakhul",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Wisdon score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Dwarven Stoutness",
+      "desc": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

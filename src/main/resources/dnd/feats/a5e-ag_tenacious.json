@@ -1,0 +1,12 @@
+{
+  "key": "a5e-ag_tenacious",
+  "name": "Tenacious",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Choose one ability score. The chosen ability score increases by 1, to a maximum of 20, and you gain proficiency in saving throws using it."
+  ],
+  "documentKey": "a5e-ag"
+}

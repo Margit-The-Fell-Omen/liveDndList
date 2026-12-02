@@ -1,0 +1,106 @@
+{
+  "key": "toh_legionary",
+  "name": "Legionary",
+  "desc": "A legionary follows the techniques of close-quarters combat developed by soldiers fighting shoulder to shoulder with their allies. This style of fighting spread far and wide, finding an honored place among the armies and mercenary companies of other races. True legionaries scoff at the image of the storybook hero standing alone against impossible odds, knowing together they can face any danger and emerge victorious.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_fighter",
+  "parentClassName": "Fighter",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_legionary_bonus-proficiency",
+      "name": "Bonus Proficiency",
+      "desc": "When you choose this archetype at 3rd level, you gain proficiency in the Insight, Nature, or Survival skill (your choice).",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_legionary_cooperative-strike",
+      "name": "Cooperative Strike",
+      "desc": "Starting at 18th level, when you use the Attack action and attack with a weapon while at least one friendly creature is within 5 feet of you, you can use a bonus action to make one additional attack with that weapon.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 18,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_legionary_coordinated-fighting",
+      "name": "Coordinated Fighting",
+      "desc": "Starting at 3rd level, you learn techniques and strategies for close-quarter combat. On your first attack each round, you gain a +1 bonus to the attack and damage rolls if at least one friendly creature is within 5 feet of you.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_legionary_massed-fighting",
+      "name": "Massed Fighting",
+      "desc": "Starting at 7th level, you learn better techniques and strategies for fighting closely alongside your allies. On your first attack each round, you gain a +1 bonus to the attack and damage rolls for each friendly creature within 5 feet of you, up to a maximum bonus equal to your proficiency bonus.\n  In addition, when you use your Action Surge feature, each friendly creature within 15 feet of you (except you) gains a +2 bonus to AC and to Dexterity saving throws for 1 minute.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 7,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_legionary_move-as-one",
+      "name": "Move As One",
+      "desc": "At 3rd level, at any point while moving on your turn, you can command a number of willing, friendly creatures within 5 feet of you up to your proficiency bonus to move with you. Each creature that chooses to move with you can use a reaction to move up to its speed alongside you, remaining within 5 feet of you while moving. This movement doesn't provoke opportunity attacks. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses of it when you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_legionary_tactical-positioning",
+      "name": "Tactical Positioning",
+      "desc": "At 15th level, moving through a hostile creature's space is not difficult terrain for you, and you can move through a hostile creature's space even if it is only one size larger or smaller than you. As normal, you can't end your move in a hostile creature's space.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 15,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_legionary_vigilance",
+      "name": "Vigilance",
+      "desc": "At 10th level, when a friendly creature you can see is reduced to 0 hit points, you can use your reaction to move up to your speed toward it. This movement doesn't provoke opportunity attacks.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

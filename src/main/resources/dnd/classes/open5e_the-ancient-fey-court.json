@@ -1,0 +1,80 @@
+{
+  "key": "open5e_the-ancient-fey-court",
+  "name": "The Ancient Fey Court",
+  "desc": "*Compare to core book’s Pact of the Archfey*\n\nThe denizens of faerie are ruled by a court of ancient and mercurial beings, fey ladies and lords sometimes deign to offer their patronage to a mere warlock. They offer power at the price of obedience to their whims, which may vary between the whimsical and the malicious, but are almost always opaque to mere mortals. Some fey rulers, like Queen Titania and her consort Oberon, are generally benevolent with a penchant for mischief. Others like Queen Mab or the ancient hag Baba Yaga are rather more baleful, but even their dictates can be surprising.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_warlock",
+  "parentClassName": "Warlock",
+  "documentKey": "open5e",
+  "features": [
+    {
+      "key": "open5e_the-ancient-fey-court_counter-enchantment",
+      "name": "Counter Enchantment",
+      "desc": "Starting at 10th level, you can not only resist certain enchantments but also turn them back against your foes. You gain immunity to the charmed condition. Any time a creature casts a spell or uses an ability that would charm you, you can use a reaction to attempt a counter charm. The creature that targeted you must make a Wisdom saving throw versus your warlock spell save DC. On a failure, the creature becomes charmed by you for 1 minute, but the effect ends if they take any damage.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_the-ancient-fey-court_courtiers-aspect",
+      "name": "Courtier’s Aspect",
+      "desc": "Beginning at 1st level, you are able to take on a fey aspect that can both enchant and terrify. You may use an action to force all creatures within a 10-foot cube that originates from you to make a Wisdom saving throw using your warlock spell save DC. Until the end of your next turn, you can choose for all the creatures that fail their saving throw to become either charmed by you or frightened of you.\n\nAfter using this feature, you cannot use it again until after finishing a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_the-ancient-fey-court_expanded-spell-list",
+      "name": "Expanded Spell List",
+      "desc": "The Ancient Fey Court lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.\n\n**Ancient Fey Court Expanded Spells (table)**\n\n| Spell Level | Spells                               |\r\n|-------------|----------------------------------|\r\n| 1st         | faerie fire, sleep                   |\r\n| 2nd         | calm emotions, phantasmal force      |\r\n| 3rd         | blink, plant growth                  |\r\n| 4th         | dominate beast, greater invisibility |\r\n| 5th         | dominate person, seeming             |",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_the-ancient-fey-court_shroud-of-mists",
+      "name": "Shroud of Mists",
+      "desc": "At 6th level, you can seemingly disappear after an enemy hits you. You can use your reaction after you suffer damage to teleport to an unoccupied space that you can see within 60 feet. When you appear in the new space, you are invisible and remain so until you attack, cast a spell, or until the beginning of your next turn.\n\nAfter using this feature, you cannot use it again until after finishing a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_the-ancient-fey-court_waking-dream",
+      "name": "Waking Dream",
+      "desc": "Beginning at 14th level, you can expertly weave fey magic to trap a creature in a waking dream. You can use an action to target any creature up to 60 feet from you that you can see, and that creature makes a Wisdom saving throw versus your warlock spell save DC. If the target fails the saving throw, you choose whether to make it charmed by you or frightened you while you maintain concentration for up to 1 minute or until the creature takes damage. During this time, the target cannot see or hear any creatures other than you, and it perceives its surroundings as an illusory realm that you control.\n\nAfter using this feature, you cannot use it again until after finishing a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

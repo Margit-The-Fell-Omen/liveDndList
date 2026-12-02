@@ -1,0 +1,69 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "open5e_storm-domain",
+  "features": [
+    {
+      "key": "sub_open5e_storm-domain_open5e_storm_domain_bonus_proficiency",
+      "name": "Bonus Proficiency",
+      "description": "When you choose this domain at 1st level, you gain proficiency with heavy armor as well as with martial weapons.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_storm-domain_open5e_storm_domain_channel_divinity_full_fury",
+      "name": "Channel Divinity: Full Fury",
+      "description": "Starting at 2nd level, you can use your Channel Divinity to increase the fury of your storm based attacks. Whenever you would deal lightning or thunder damage from an attack, rather than roll damage, you can use the Channel Divinity feature to deal the maximum possible damage.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_storm-domain_open5e_storm_domain_divine_strike",
+      "name": "Divine Strike",
+      "description": "At 8th level, you gain the ability to infuse your weapon strikes with divine energy. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 thunder damage to the target. When you reach 14th level, the extra damage increases to 2d8.",
+      "gainedAtLevel": 8,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_storm-domain_open5e_storm_domain_skys_blessing",
+      "name": "Sky’s Blessing",
+      "description": "Starting at 17th level, you gain a flying speed whenever you are outdoors. Your flying speed is equal to your present walking speed.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_storm-domain_open5e_storm_domain_storm_blast",
+      "name": "Storm Blast",
+      "description": "Beginning at 6th level, you can choose to push a Large or smaller creature up to 10 feet away from you any time you deal lightning damage to it.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_storm-domain_open5e_storm_domain_storm_domain_spells_table",
+      "name": "Storm Domain Spells (table)",
+      "description": "Cleric Level | Spells                               |\r\n|———————|————————————————|\r\n| 1st          | fog cloud, thunderwave          |\r\n| 3rd          | gust of wind, shatter           |\r\n| 5th          | call lightning, sleet storm     |\r\n| 7th          | control water, ice storm        |\r\n| 9th          | destructive wave, insect plague |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_storm-domain_open5e_storm_domain_tempests_rebuke",
+      "name": "Tempest’s Rebuke",
+      "description": "Also starting at 1st level, you can strike back at your adversaries with thunder and lightning. If a creature hits you with an attack, you can use your reaction to target it with this ability. The creature must be within 5 feet of you, and you must be able to see it. The creature must make a Dexterity saving throw, taking 2d8 damage on a failure. On a success, the creature takes only half damage. You may choose to deal either lightning or thunder damage with this ability.\n\nYou may use this feature a number of times equal to your Wisdom modifier (at least once). When you finish a long rest, you regain your expended uses.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    }
+  ]
+}

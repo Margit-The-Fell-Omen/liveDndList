@@ -2,6 +2,7 @@ package dev.ushki.livedndlist.service.features;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.ushki.livedndlist.entity.dndCharacter.document.Document;
 import dev.ushki.livedndlist.entity.dndCharacter.feature.Feature;
 import dev.ushki.livedndlist.entity.dndCharacter.feature.FeatureChoice;
 import dev.ushki.livedndlist.entity.dndCharacter.feature.FeatureEffect;
@@ -9,6 +10,7 @@ import dev.ushki.livedndlist.enums.AnnotationSource;
 import dev.ushki.livedndlist.enums.ChoiceOptionsSource;
 import dev.ushki.livedndlist.enums.FeatureEffectType;
 import dev.ushki.livedndlist.enums.FeatureSourceType;
+import dev.ushki.livedndlist.repository.DocumentRepository;
 import dev.ushki.livedndlist.repository.FeatureRepository;
 import java.io.IOException;
 import java.io.InputStream;
@@ -26,6 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class FeatureFileProcessor {
 
   private final FeatureRepository featureRepository;
+  private final DocumentRepository documentRepository;
   private final EffectPayloadValidator effectPayloadValidator;
   private final ObjectMapper objectMapper;
 
@@ -100,6 +103,7 @@ public class FeatureFileProcessor {
             ? node.get("gainedAtLevel").asInt() : null)
         .prerequisite(node.path("prerequisite").asText(null))
         .displayOrder(node.path("displayOrder").asInt(0))
+        .document(resolveDocument(node))
         .effectsAnnotatedBy(AnnotationSource.FILE_LOADER)
         .effectsAnnotatedAt(OffsetDateTime.now())
         .build();
@@ -125,6 +129,9 @@ public class FeatureFileProcessor {
       feature.setPrerequisite(node.get("prerequisite").asText(null));
     }
     feature.setDisplayOrder(node.path("displayOrder").asInt(feature.getDisplayOrder()));
+    if (node.has("documentKey")) {
+      feature.setDocument(resolveDocument(node));
+    }
     feature.setEffectsAnnotatedBy(AnnotationSource.FILE_LOADER);
     feature.setEffectsAnnotatedAt(OffsetDateTime.now());
 
@@ -135,6 +142,18 @@ public class FeatureFileProcessor {
 
     addEffectsFromNode(feature, node);
     addChoicesFromNode(feature, node);
+  }
+
+  private Document resolveDocument(JsonNode node) {
+    String documentKey = node.path("documentKey").asText(null);
+    if (documentKey == null || documentKey.isBlank()) {
+      return null;
+    }
+    return documentRepository.findByKey(documentKey).orElseGet(() -> {
+      log.warn("Feature {} references unknown document key '{}'", node.path("key").asText(),
+          documentKey);
+      return null;
+    });
   }
 
   private void addEffectsFromNode(Feature feature, JsonNode featureNode) {

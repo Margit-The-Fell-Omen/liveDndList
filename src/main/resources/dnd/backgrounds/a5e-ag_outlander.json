@@ -1,0 +1,38 @@
+{
+  "key": "a5e-ag_outlander",
+  "name": "Outlander",
+  "desc": "",
+  "documentKey": "a5e-ag",
+  "benefits": [
+    {
+      "name": "Ability Score Increases",
+      "desc": "+1 to Constitution and one other ability score.",
+      "type": "ability_score"
+    },
+    {
+      "name": "Adventures And Advancement",
+      "desc": "During your travels, wilderness dwellers may come to you for help battling monsters and other dangers. If you succeed in several such adventures, you may earn the freely given aid of up to 8 **warriors**.",
+      "type": "adventures_and_advancement"
+    },
+    {
+      "name": "Connection and Memento",
+      "desc": "Roll 1d10, choose, or make up your own.\r\n\r\n#### Outlander Connections\r\n|d10|Connection|\n|---|---|\n|1|A tribal chief who owes a favor.|\r\n|2|The chief of a band of marauders who has a grudge against you.|\r\n|3|A hag to whom you owe a favor.|\r\n|4|An alchemist or wizard who frequently gives you requests for rare herbs or trophies.|\r\n|5|A unicorn you’ve glimpsed but never been able to approach.|\r\n|6|Another outlander: your former best friend who is now a bitter rival.|\r\n|7|A wise oracle who knows most of what happens in the wilderness and will reveal it for a price.|\r\n|8|A zany prospector who knows the wild lands almost as well as you.|\r\n|9|A circus or arena owner who will pay for live animals not yet in their menagerie.|\r\n|10|A highly civilized poet or painter who has paid you to guide them to wild and inspiring locales.|\r\n\r\n#### Outlander Mementos\r\n|d10|Momento|\n|---|---|\n|1|A trophy from the hunt of a mighty beast, such as an phase monster-horn helmet.|\r\n|2|A trophy from a battle against a fierce monster, such as a still-wriggling troll finger.|\r\n|3|A stone from a holy druidic shrine.|\r\n|4|Tools appropriate to your home terrain, such as pitons or snowshoes.|\r\n|5|Hand-crafted leather armor, hide armor, or clothing.|\r\n|6|The handaxe you made yourself.|\r\n|7|A gift from a dryad or faun.|\r\n|8|Trading goods worth 30 gold, such as furs or rare herbs.|\r\n|9|A tiny whistle given to you by a sprite.|\r\n|10|An incomplete map.|",
+      "type": "connection_and_memento"
+    },
+    {
+      "name": "Equipment",
+      "desc": "Traveler's clothes, waterskin, healer's kit, 7 days rations.",
+      "type": "equipment"
+    },
+    {
+      "name": "Skill Proficiencies",
+      "desc": "Survival, and either Athletics or Intimidation.",
+      "type": "skill_proficiency"
+    },
+    {
+      "name": "Trader",
+      "desc": "If you're in or near the wilderness and have a trading relationship with a tribe, settlement, or other nearby group, you can maintain a moderate lifestyle for yourself and your companions by trading the products of your hunting and gathering.",
+      "type": "feature"
+    }
+  ]
+}

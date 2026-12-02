@@ -1,0 +1,848 @@
+{
+  "key": "srd_druid",
+  "name": "Druid",
+  "desc": "",
+  "hitDice": "D8",
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [
+    "INTELLIGENCE",
+    "WISDOM"
+  ],
+  "parentClassKey": null,
+  "parentClassName": null,
+  "documentKey": "srd-2014",
+  "features": [
+    {
+      "key": "srd_druid_ability-score-improvement",
+      "name": "Ability Score Improvement",
+      "desc": "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 4,
+          "detail": null
+        },
+        {
+          "level": 8,
+          "detail": null
+        },
+        {
+          "level": 12,
+          "detail": null
+        },
+        {
+          "level": 16,
+          "detail": null
+        },
+        {
+          "level": 19,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_archdruid",
+      "name": "Archdruid",
+      "desc": "At 20th level, you can use your Wild Shape an unlimited number of times.\r\n\r\nAdditionally, you can ignore the verbal and somatic components of your druid spells, as well as any material components that lack a cost and aren't consumed by a spell. You gain this benefit in both your normal shape and your beast shape from Wild Shape.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 20,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_beast-spells",
+      "name": "Beast Spells",
+      "desc": "Beginning at 18th level, you can cast many of your druid spells in any shape you assume using Wild Shape. You can perform the somatic and verbal components of a druid spell while in a beast shape, but you aren't able to provide material components.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 18,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_cantrips-known",
+      "name": "Cantrips Known",
+      "desc": "[Column data]",
+      "featureType": "CLASS_TABLE_DATA",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "2"
+        },
+        {
+          "level": 2,
+          "columnValue": "2"
+        },
+        {
+          "level": 3,
+          "columnValue": "2"
+        },
+        {
+          "level": 4,
+          "columnValue": "3"
+        },
+        {
+          "level": 5,
+          "columnValue": "3"
+        },
+        {
+          "level": 6,
+          "columnValue": "3"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "4"
+        },
+        {
+          "level": 11,
+          "columnValue": "4"
+        },
+        {
+          "level": 12,
+          "columnValue": "4"
+        },
+        {
+          "level": 13,
+          "columnValue": "4"
+        },
+        {
+          "level": 14,
+          "columnValue": "4"
+        },
+        {
+          "level": 15,
+          "columnValue": "4"
+        },
+        {
+          "level": 16,
+          "columnValue": "4"
+        },
+        {
+          "level": 17,
+          "columnValue": "4"
+        },
+        {
+          "level": 18,
+          "columnValue": "4"
+        },
+        {
+          "level": 19,
+          "columnValue": "4"
+        },
+        {
+          "level": 20,
+          "columnValue": "4"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_druid-circle",
+      "name": "Druid Circle",
+      "desc": "At 2nd level, you choose to identify with a circle of druids such as the Circle of the Land. Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_druidic",
+      "name": "Druidic",
+      "desc": "You know Druidic, the secret language of druids. You can speak the language and use it to leave hidden messages. You and others who know this language automatically spot such a message. Others spot the message's presence with a successful DC 15 Wisdom (Perception) check but can't decipher it without magic.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_equipment",
+      "name": "Equipment",
+      "desc": "You start with the following equipment, in addition to the equipment granted by your background:\r\n* (*a*) a wooden shield or (*b*) any simple weapon\r\n* (*a*) a scimitar or (*b*) any simple melee weapon\r\n* Leather armor, an explorer’s pack, and a druidic focus",
+      "featureType": "STARTING_EQUIPMENT",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_proficiencies",
+      "name": "Proficiencies",
+      "desc": "**Armor:** Light armor, medium armor, shields (druids will not wear armor or use shields made of metal)\r\n**Weapons:** Clubs, daggers, darts, javelins, maces, quarterstaffs, scimitars, sickles, slings, spears \r\n**Tools:** Herbalism kit\r\n**Saving Throws:** Intelligence, Wisdom\r\n**Skills:** Choose two from Arcana, Animal Handling, Insight, Medicine, Nature, Perception, Religion, and Survival",
+      "featureType": "PROFICIENCIES",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_proficiency-bonus",
+      "name": "Proficiency Bonus",
+      "desc": "[Column data]",
+      "featureType": "PROFICIENCY_BONUS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "+2"
+        },
+        {
+          "level": 2,
+          "columnValue": "+2"
+        },
+        {
+          "level": 3,
+          "columnValue": "+2"
+        },
+        {
+          "level": 4,
+          "columnValue": "+2"
+        },
+        {
+          "level": 5,
+          "columnValue": "+3"
+        },
+        {
+          "level": 6,
+          "columnValue": "+3"
+        },
+        {
+          "level": 7,
+          "columnValue": "+3"
+        },
+        {
+          "level": 8,
+          "columnValue": "+3"
+        },
+        {
+          "level": 9,
+          "columnValue": "+4"
+        },
+        {
+          "level": 10,
+          "columnValue": "+4"
+        },
+        {
+          "level": 11,
+          "columnValue": "+4"
+        },
+        {
+          "level": 12,
+          "columnValue": "+4"
+        },
+        {
+          "level": 13,
+          "columnValue": "+5"
+        },
+        {
+          "level": 14,
+          "columnValue": "+5"
+        },
+        {
+          "level": 15,
+          "columnValue": "+5"
+        },
+        {
+          "level": 16,
+          "columnValue": "+5"
+        },
+        {
+          "level": 17,
+          "columnValue": "+6"
+        },
+        {
+          "level": 18,
+          "columnValue": "+6"
+        },
+        {
+          "level": 19,
+          "columnValue": "+6"
+        },
+        {
+          "level": 20,
+          "columnValue": "+6"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-1st",
+      "name": "1st",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "2"
+        },
+        {
+          "level": 2,
+          "columnValue": "3"
+        },
+        {
+          "level": 3,
+          "columnValue": "4"
+        },
+        {
+          "level": 4,
+          "columnValue": "4"
+        },
+        {
+          "level": 5,
+          "columnValue": "4"
+        },
+        {
+          "level": 6,
+          "columnValue": "4"
+        },
+        {
+          "level": 7,
+          "columnValue": "4"
+        },
+        {
+          "level": 8,
+          "columnValue": "4"
+        },
+        {
+          "level": 9,
+          "columnValue": "4"
+        },
+        {
+          "level": 10,
+          "columnValue": "4"
+        },
+        {
+          "level": 11,
+          "columnValue": "4"
+        },
+        {
+          "level": 12,
+          "columnValue": "4"
+        },
+        {
+          "level": 13,
+          "columnValue": "4"
+        },
+        {
+          "level": 14,
+          "columnValue": "4"
+        },
+        {
+          "level": 15,
+          "columnValue": "4"
+        },
+        {
+          "level": 16,
+          "columnValue": "4"
+        },
+        {
+          "level": 17,
+          "columnValue": "4"
+        },
+        {
+          "level": 18,
+          "columnValue": "4"
+        },
+        {
+          "level": 19,
+          "columnValue": "4"
+        },
+        {
+          "level": 20,
+          "columnValue": "4"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-2nd",
+      "name": "2nd",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 4,
+          "columnValue": "2"
+        },
+        {
+          "level": 4,
+          "columnValue": "3"
+        },
+        {
+          "level": 5,
+          "columnValue": "3"
+        },
+        {
+          "level": 6,
+          "columnValue": "3"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-3rd",
+      "name": "3rd",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 5,
+          "columnValue": "2"
+        },
+        {
+          "level": 6,
+          "columnValue": "3"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-4th",
+      "name": "4th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 7,
+          "columnValue": "1"
+        },
+        {
+          "level": 8,
+          "columnValue": "2"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-5th",
+      "name": "5th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 9,
+          "columnValue": "1"
+        },
+        {
+          "level": 10,
+          "columnValue": "2"
+        },
+        {
+          "level": 11,
+          "columnValue": "2"
+        },
+        {
+          "level": 12,
+          "columnValue": "2"
+        },
+        {
+          "level": 13,
+          "columnValue": "2"
+        },
+        {
+          "level": 14,
+          "columnValue": "2"
+        },
+        {
+          "level": 15,
+          "columnValue": "2"
+        },
+        {
+          "level": 16,
+          "columnValue": "2"
+        },
+        {
+          "level": 17,
+          "columnValue": "2"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-6th",
+      "name": "6th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 11,
+          "columnValue": "1"
+        },
+        {
+          "level": 12,
+          "columnValue": "1"
+        },
+        {
+          "level": 13,
+          "columnValue": "1"
+        },
+        {
+          "level": 14,
+          "columnValue": "1"
+        },
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "2"
+        },
+        {
+          "level": 20,
+          "columnValue": "2"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-7th",
+      "name": "7th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 13,
+          "columnValue": "1"
+        },
+        {
+          "level": 14,
+          "columnValue": "1"
+        },
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "2"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-8th",
+      "name": "8th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "1"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_slots-9th",
+      "name": "9th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "1"
+        }
+      ]
+    },
+    {
+      "key": "srd_druid_spellcasting",
+      "name": "Spellcasting",
+      "desc": "Drawing on the divine essence of nature itself, you can cast spells to shape that essence to your will.\r\n\r\n###Cantrips\r\n\r\nAt 1st level, you know two cantrips of your choice from the druid spell list. You learn additional druid cantrips of your choice at higher levels, as shown in the Cantrips Known column of the Druid table.\r\n\r\n###Preparing and Casting Spells\r\n\r\nThe Druid table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these druid spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.\r\n\r\nYou prepare the list of druid spells that are available for you to cast, choosing from the druid spell list. When you do so, choose a number of druid spells equal to your Wisdom modifier + your druid level (minimum of one spell). The spells must be of a level for which you have spell slots.\r\n\r\nFor example, if you are a 3rd-level druid, you have four 1st-level and two 2nd-level spell slots. With a Wisdom of 16, your list of prepared spells can include six spells of 1st or 2nd level, in any combination. If you prepare the 1st-level spell cure wounds, you can cast it using a 1st-level or 2nd-level slot. Casting the spell doesn't remove it from your list of prepared spells.\r\n\r\nYou can also change your list of prepared spells when you finish a long rest. Preparing a new list of druid spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.\r\n\r\n###Spellcasting Ability\r\n\r\nWisdom is your spellcasting ability for your druid spells, since your magic draws upon your devotion and attunement to nature. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a druid spell you cast and when making an attack roll with one.\r\n\r\n**Spell save DC** = 8 + your proficiency bonus + your Wisdom modifier\r\n\r\n**Spell attack modifier** = your proficiency bonus + your Wisdom modifier\r\n\r\n###Ritual Casting\r\n\r\nYou can cast a druid spell as a ritual if that spell has the ritual tag and you have the spell prepared.\r\n\r\n###Spellcasting Focus\r\n\r\nYou can use a druidic focus (see chapter 5, “Equipment”) as a spellcasting focus for your druid spells.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_timeless-body",
+      "name": "Timeless Body",
+      "desc": "Starting at 18th level, the primal magic that you wield causes you to age more slowly. For every 10 years that pass, your body ages only 1 year.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_druid_wild-shape",
+      "name": "Wild Shape",
+      "desc": "Starting at 2nd level, you can use your action to magically assume the shape of a beast that you have seen before. You can use this feature twice. You regain expended uses when you finish a short or long rest.\r\n\r\nYour druid level determines the beasts you can transform into, as shown in the Beast Shapes table. At 2nd level, for example, you can transform into any beast that has a challenge rating of 1/4 or lower that doesn't have a flying or swimming speed.\r\n\r\n| Level | Max. CR | Limitations | Example |\r\n| --- | --- | --- | --- |\r\n| 2nd | 1/4 | No flying or swimming speed | Wolf |\r\n| 4th | 1/2 | No flying speed | Crocodile |\r\n| 8th | 1 | - | Giant Eagle |\r\n\r\nYou can stay in a beast shape for a number of hours equal to half your druid level (rounded down). You then revert to your normal form unless you expend another use of this feature. You can revert to your normal form earlier by using a bonus action on your turn. You automatically revert if you fall unconscious, drop to 0 hit points, or die.\r\n\r\nWhile you are transformed, the following rules apply:\r\nYour game statistics are replaced by the statistics of the beast, but you retain your alignment, personality, and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus in its stat block is higher than yours, use the creature's bonus instead of yours. If the creature has any legendary or lair actions, you can't use them.\r\n\r\nWhen you transform, you assume the beast's hit points and Hit Dice. When you revert to your normal form, you return to the number of hit points you had before you transformed. However, if you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. For example, if you take 10 damage in animal form and have only 1 hit point left, you revert and take 9 damage. As long as the excess damage doesn't reduce your normal form to 0 hit points, you aren't knocked unconscious.\r\n\r\nYou can't cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn't break your concentration on a spell you've already cast, however, or prevent you from taking actions that are part of a spell, such as call lightning, that you've already cast.\r\n\r\nYou retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can't use any of your special senses, such as darkvision, unless your new form also has that sense.\r\n\r\nYou choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change size or shape to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        },
+        {
+          "level": 4,
+          "detail": null
+        },
+        {
+          "level": 8,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

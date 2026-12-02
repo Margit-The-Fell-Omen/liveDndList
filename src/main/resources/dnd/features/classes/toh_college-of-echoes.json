@@ -1,0 +1,42 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_college-of-echoes",
+  "features": [
+    {
+      "key": "sub_toh_college-of-echoes_toh_college_of_echoes_alter_sound",
+      "name": "Alter Sound",
+      "description": "At 3rd level, you can manipulate the sounds of your speech to mimic any sounds you've heard, including voices. A creature that hears the sounds can tell they are imitations with a successful Wisdom (Insight) check contested by your Charisma (Deception) check.\n  In addition, you can manipulate some of the sounds around you. You can use your reaction to cause one of the following effects. \n\n***Enhance.*** You can increase the volume of a sound originating within 30 feet of you, doubling the range it can be heard and granting creatures in range of the sound advantage on Wisdom (Perception) checks to detect the sound. In addition, when a hostile creature within 30 feet of you takes thunder damage, you can expend one use of Bardic Inspiration and increase the thunder damage by an amount equal to the number you roll on the Bardic Inspiration die.\n\n***Dampen.*** You can decrease the volume of a sound originating within 30 feet of you, halving the range it can be heard and granting creatures in range of the sound disadvantage on Wisdom (Perception) checks to detect the sound. In addition, when a friendly creature within 30 feet of you takes thunder damage, you can expend one use of Bardic Inspiration and decrease the thunder damage by an amount equal to the number you roll on the Bardic Inspiration die.\n\n**Distort.** You can change 1 word or up to 2 notes within 30 feet of you to another word or other notes. You can expend one use of Bardic Inspiration to change a number of words within 30 feet of you equal to 1 + the number you roll on the Bardic Inspiration die, or you can change a number of notes of a melody within 30 feet of you equal to 2 + double the number you roll on the Bardic Inspiration die. A creature that can hear the sound can notice it was altered by succeeding on a Wisdom (Perception) check contested by your Charisma (Deception) check. At your GM's discretion, this effect can alter sounds that aren't words or melodies, such as altering the cries of a young animal to sound like the roars of an adult.\n\n***Disrupt.*** When a spellcaster casts a spell with verbal components within 30 feet of you, you can expend one use of your Bardic Inspiration to disrupt the sounds of the verbal components. The spellcaster must succeed on a concentration check (DC 8 + the number you roll on the Bardic Inspiration die) or the spell fails and has no effect. You can disrupt a spell only if it is of a spell level you can cast.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_college-of-echoes_toh_college_of_echoes_echolocation",
+      "name": "Echolocation",
+      "description": "When you join the College of Echoes at 3rd level, you learn how to see with your ears as well as your eyes. As long as you can hear, you have blindsight out to a range of 10 feet, and you have disadvantage on saving throws against effects that would deafen you. At 14th level, your blindsight is now out to a range of 15 feet, and you no longer have disadvantage on saving throws against effects that would deafen you.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_college-of-echoes_toh_college_of_echoes_resounding_strikes",
+      "name": "Resounding Strikes",
+      "description": "Starting at 6th level, when you hit a creature with a melee weapon attack, you can expend one spell slot to deal thunder damage to the target, in addition to the weapon's damage. The extra damage is 1d6 for a 1st-level spell slot, plus 1d6 for each spell level higher than 1st, to a maximum of 6d6. The damage increases by 1d6 if the target is made of inorganic material such as stone, crystal, or metal.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_college-of-echoes_toh_college_of_echoes_reverberating_strikes",
+      "name": "Reverberating Strikes",
+      "description": "At 14th level, your Bardic Inspiration infuses your allies' weapon attacks with sonic power. A creature that has a Bardic Inspiration die from you can roll that die and add the number rolled to a weapon damage roll it just made, and all of the damage from that attack becomes thunder damage. The target of the attack must succeed on a Strength saving throw against your spell save DC or be knocked prone.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

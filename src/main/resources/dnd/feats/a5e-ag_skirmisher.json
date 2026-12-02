@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_skirmisher",
+  "name": "Skirmisher",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Your Speed increases by 10 feet.",
+    "You can Dash through difficult terrain without requiring additional movement.",
+    "Whenever you attack a creature, for the rest of your turn you don’t provoke opportunity attacks from that creature."
+  ],
+  "documentKey": "a5e-ag"
+}

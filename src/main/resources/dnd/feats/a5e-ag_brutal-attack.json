@@ -1,0 +1,12 @@
+{
+  "key": "a5e-ag_brutal-attack",
+  "name": "Brutal Attack",
+  "desc": "After making a melee attack, you may reroll any weapon damage and choose the better result. This feat can be used no more than once per turn.",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "After making a melee attack, you may reroll any weapon damage and choose the better result. This feat can be used no more than once per turn."
+  ],
+  "documentKey": "a5e-ag"
+}

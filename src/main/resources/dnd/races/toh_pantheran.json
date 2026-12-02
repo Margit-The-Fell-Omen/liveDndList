@@ -1,0 +1,29 @@
+{
+  "key": "toh_pantheran",
+  "name": "Pantheran",
+  "desc": "Pantheran catfolk are a wise, observant, and patient people who pride themselves on being resourceful and self-sufficient. Less social than many others of their kind, these catfolk typically dwell in small, close-knit family groups in the forests, jungles, and grasslands of the world, away from larger population centers or cities. Their family clans teach the importance of living off of and protecting the natural world, and pantherans act swiftly and mercilessly when their forest homes are threatened by outside forces. Conversely, pantherans can be the most fierce and loyal of neighbors to villages who respect nature and who take from the land and forest no more than they need. As a pantheran, you value nature and kinship, and your allies know they can count on your wisdom and, when necessary, your claws.",
+  "subspecies": true,
+  "parentRaceKey": "toh_catfolk",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Wisdom score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Hunter's Charge",
+      "desc": "Once per turn, if you move at least 10 feet toward a target and hit it with a melee weapon attack in the same turn, you can use a bonus action to attack that creature with your Cat's Claws. You can use this trait a number of times per day equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "One With the Wilds",
+      "desc": "You have proficiency in one of the following skills of your choice: Insight, Medicine, Nature, or Survival.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_chaplain",
+  "features": [
+    {
+      "key": "sub_toh_chaplain_toh_chaplain_hospitaler",
+      "name": "Hospitaler",
+      "description": "At 18th level, you recover a number of spent Hit Dice equal to a quarter of your total Hit Dice when you finish a short rest. In addition, you recover all your spent Hit Dice when you finish a long rest.",
+      "gainedAtLevel": 18,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_chaplain_toh_chaplain_rally_point",
+      "name": "Rally Point",
+      "description": "Beginning at 15th level, when a friendly creature you can see takes damage, you can use your reaction to move that creature up to its speed toward you. The creature can choose the path traveled, but it must end the movement closer to you than it started. This movement doesn't provoke opportunity attacks. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+      "gainedAtLevel": 15,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_chaplain_toh_chaplain_field_medic",
+      "name": "Field Medic",
+      "description": "Beginning at 3rd level, you can use an action to spend one of your Hit Dice and regain hit points. The hit points regained with this feature can be applied to yourself or to another creature you touch. Alternatively, you can heal another creature you touch when you spend Hit Dice to regain hit points during a short rest, instead of applying the regained hit points to yourself. If you are under an effect that increases the amount of healing you receive when spending Hit Dice, such as a spell or feat, that effect applies to the amount of hit points the target regains. Keep in mind, some effects that increase the healing of Hit Dice happen only when those Hit Dice are spent during a short rest, like a bard's Song of Rest.\n  In addition, the number of Hit Dice you regain after a long rest is equal to half your total number of Hit Dice plus one. For example, if you have four Hit Dice, you regain three spent Hit Dice, instead of two, when you finish a long rest.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_chaplain_toh_chaplain_rally_the_troops",
+      "name": "Rally the Troops",
+      "description": "Starting at 7th level, you can use an action to urge your companions to overcome emotional and spiritual obstacles. Each friendly creature of your choice that can see or hear you (which can include yourself) ignores the effects of being charmed and frightened for 1 minute.\n  If a creature affected by this feature is already suffering from one of the conditions it can ignore, that condition is suppressed for the duration and resumes when this feature ends. Once you use this feature, you can't use it again until you finish a short or long rest.\n  Each target can ignore additional conditions when you reach certain levels in this class: one level of exhaustion and incapacitated at 10th level, up to two levels of exhaustion and stunned at 15th level, and up to three levels of exhaustion and paralyzed at 17th level.",
+      "gainedAtLevel": 7,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_chaplain_toh_chaplain_student_of_faith",
+      "name": "Student of Faith",
+      "description": "When you choose this archetype at 3rd level, you gain proficiency in the Insight, Medicine, or Religion skill (your choice).",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_chaplain_toh_chaplain_tend_the_injured",
+      "name": "Tend the Injured",
+      "description": "At 10th level, if you spend Hit Dice to recover hit points during a short rest, any hit points regained that exceed your hit point maximum, or that of the creature being tended to, can be applied to another creature within 5 feet of you. In addition, you regain one spent Hit Die when you finish a short rest.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ Plan for live-dnd-list:
 - why do races still use ResponseEntity ???: 
 - rewrite my Cache Manager -> Redis
 - add export to pdf via async method
-- get the rest of info fetched from open5e  // half-way done
+- D&D catalog is now bundled locally; update data under src/main/resources/dnd/
 - add sharing feature?
 - add likes to lists feature?
 - add homebrew functionality/validation

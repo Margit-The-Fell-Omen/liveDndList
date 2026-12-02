@@ -10,6 +10,9 @@ Latest release version - [Live D&D List 0.0.1](http://live-dnd-list.duckdns.org/
 - Spring Boot 4.0.2
 - PostgreSQL:18-alpine
 - Redis (latest)
+
+The D&D catalog is bundled as JSON resources and seeded locally on startup; the
+application does not call an external catalog API. See `docs/dnd-catalog-data.md`.
 ## Building and running
 To run this app locally you should install Docker and Docker Compose.
 If you want to run this app locally use this commands:<br>

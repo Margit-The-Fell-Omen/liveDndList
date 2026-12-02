@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_spellbreaker",
+  "name": "Spellbreaker",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency with the Purge Magic maneuver and do not have to spend exertion to activate it.",
+    "When a creature concentrating on a spell is damaged by you, it has disadvantage on its concentration check to maintain the spell it is concentrating on.",
+    "You have advantage on saving throws made against spells cast within 30 feet of you."
+  ],
+  "documentKey": "a5e-ag"
+}

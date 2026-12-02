@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_battle-caster",
+  "name": "Battle Caster",
+  "desc": "You're comfortable casting, even in the chaos of battle.",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain a 1d6 expertise die on concentration checks to maintain spells you have cast.",
+    "While wielding weapons and shields, you may cast spells with a seen component.",
+    "Instead of making an opportunity attack with a weapon, you may use your reaction to cast a spell with a casting time of 1 action. The spell must be one that only targets that creature."
+  ],
+  "documentKey": "a5e-ag"
+}

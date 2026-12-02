@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_lightly-outfitted",
+  "name": "Lightly Outfitted",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Your Strength or Dexterity score increases by 1, to a maximum of 20.",
+    "You gain proficiency with light armor."
+  ],
+  "documentKey": "a5e-ag"
+}

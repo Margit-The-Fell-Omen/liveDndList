@@ -1,0 +1,12 @@
+{
+  "key": "a5e-ag_rallying-speaker",
+  "name": "Rallying Speaker",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "When you spend 10 minutes speaking inspirationally, you can choose up to 6 friendly creatures (including yourself) within 30 feet that can hear and understand you. Each creature gains temporary hit points equal to your level + your Charisma modifier. A creature can’t gain temporary hit points from this feat again until it has finished a rest."
+  ],
+  "documentKey": "a5e-ag"
+}

@@ -1,0 +1,23 @@
+{
+  "key": "toh_halfling-heritage",
+  "name": "Halfling Heritage",
+  "desc": "Your darakhul character was a halfling before transforming into a darakhul. Everything you loved as a halfling—food, drink, exploration, adventure— still drives you in your undead form; it is simply a more ghoulish form of those pleasures now: raw flesh instead of stew, warm blood instead of cold mead. You still want to explore the dark corners of the world, but now you seek something different.",
+  "subspecies": true,
+  "parentRaceKey": "toh_darakhul",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Dexterity score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Ill Fortune",
+      "desc": "Your uncanny halfling luck has taken a dark turn since your conversion to an undead creature. When a creature rolls a 20 on the d20 for an attack roll against you, the creature must reroll the attack and use the new roll. If the second attack roll misses you, the attacking creature takes necrotic damage equal to twice your Constitution modifier (minimum of 2).",
+      "type": null,
+      "order": null
+    }
+  ]
+}

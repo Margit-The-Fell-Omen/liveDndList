@@ -1,0 +1,23 @@
+{
+  "key": "toh_trollkin-heritage",
+  "name": "Trollkin Heritage",
+  "desc": "Your darakhul character was a trollkin (see Midgard Heroes Handbook) before transforming into a darakhul. Others saw you as a monster because of your ancestry. You became inured to the fearful looks and hurried exits of those around you. If only they could see you now. Does your new state make you seek revenge on them, or are you able to maintain your self-control despite the new urges you feel?",
+  "subspecies": true,
+  "parentRaceKey": "toh_darakhul",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Strength score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Regenerative Bite",
+      "desc": "The regenerative powers of your trollkin heritage are less potent than they were in life and need a little help. As an action, you can make a bite attack against a creature that isn't undead or a construct. On a hit, you regain hit points (minimum of 1) equal to half the amount of damage dealt. Once you use this trait, you can't use it again until you finish a long rest.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

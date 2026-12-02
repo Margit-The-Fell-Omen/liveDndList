@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_swift-combatant",
+  "name": "Swift Combatant",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Your Speed increases by 5 feet.",
+    "You gain proficiency with the Charge, Rapid Drink, and Swift Stance maneuvers, and do not have to spend exertion to activate them."
+  ],
+  "documentKey": "a5e-ag"
+}

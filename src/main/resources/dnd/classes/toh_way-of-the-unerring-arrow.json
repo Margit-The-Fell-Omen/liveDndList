@@ -1,0 +1,80 @@
+{
+  "key": "toh_way-of-the-unerring-arrow",
+  "name": "Way of the Unerring Arrow",
+  "desc": "The inner peace of contemplation, the artistry of focused breathing, and the calm awareness which leads to pinpoint accuracy all contribute to the Way of the Unerring Arrow. Some are dedicated soldiers, others walk the path of a wandering warrior-mendicant, but all of them hone their art of self-control, spirituality, and the martial arts, combining unarmed combat with archery. Select this tradition if you want to play a character who is as comfortable trading kicks and blows as they are with snatching an arrow from the air and firing it back in a single motion.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_monk",
+  "parentClassName": "Monk",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_way-of-the-unerring-arrow_archery-training",
+      "name": "Archery Training",
+      "desc": "When you choose this tradition at 3rd level, your particular martial arts training guides you to master the use of bows. The shortbow and longbow are monk weapons for you. Being within 5 feet of a hostile creature doesn't impose disadvantage on your ranged attack rolls with shortbows or longbows.\n  When you make an unarmed strike as a bonus action as part of your Martial Arts feature or as part of a Flurry of Blows, you can choose for the unarmed strike to deal piercing damage as you jab the target with an arrow.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-unerring-arrow_flurry-of-deflection",
+      "name": "Flurry of Deflection",
+      "desc": "At 3rd level, you get additional reactions equal to your proficiency bonus, but these reactions can be used only for your Deflect Missiles monk class feature. If you reduce the damage of the ranged weapon attack to 0 and the missile can be fired with a shortbow or longbow, you can spend 1 ki point to make a ranged attack with your shortbow or longbow, using the missile you caught as ammunition.\n  At 9th level, when you use Deflect Missiles, the damage you take from the attack is reduced by 2d10 + your Dexterity modifier + your monk level.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-unerring-arrow_improbable-shot",
+      "name": "Improbable Shot",
+      "desc": "At 17th level, when you use your Needle Eye of Insight feature to ignore cover, you can spend 3 ki points to ignore all forms of cover instead. The arrow even passes through solid barriers, provided you have seen the target within the past minute and it is within your weapon's normal range.\n  Alternatively, you can spend 5 ki points to strike a target you have seen within the past minute that is now on a different plane or in an extradimensional space, such as through the *plane shift* or *rope trick* spells or a phase spider's Ethereal Jaunt trait. If you do so, you can't use this feature in this way again until you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 17,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-unerring-arrow_needle-eye-of-insight",
+      "name": "Needle Eye of Insight",
+      "desc": "At 6th level, your attacks with shortbows and longbows count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage. In addition, when you make a ranged attack with a shortbow or longbow, you can spend 1 ki point to cause your ranged attacks to ignore half cover and three-quarters cover until the start of your next turn.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-unerring-arrow_steel-rain-blossom",
+      "name": "Steel Rain Blossom",
+      "desc": "At 11th level, you can fire arrows in a deadly rain. While wielding a shortbow or longbow, you can use an action to fire an arcing arrow at a point you can see within your weapon's normal range. As the arrow descends onto the point, it magically replicates into dozens of arrows. Each creature within 15 feet of that point must succeed on a Dexterity saving throw or take piercing damage equal to two rolls of your Martial Arts die. A creature behind total cover automatically succeeds on this saving throw. You can increase the steel rain's damage by spending ki points. Each point you spend, to a maximum of 3, increases the damage by one Martial Arts die.\n  In addition, when you would make an unarmed strike as a bonus action as part of your Martial Arts feature or as part of a Flurry of Blows, you can choose to make a ranged attack with a shortbow or longbow instead.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 11,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

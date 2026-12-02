@@ -1,0 +1,15 @@
+{
+  "key": "a5e-ag_athletic",
+  "name": "Athletic",
+  "desc": "Your enhanced physical training grants you the following benefits:",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Your Strength or Dexterity score increases by 1, to a maximum of 20.",
+    "When you are prone, standing up uses only 5 feet of your movement (instead of half).",
+    "Your speed is not halved from climbing.",
+    "You can make a running long jump or a running high jump after moving 5 feet on foot (instead of 10 feet)."
+  ],
+  "documentKey": "a5e-ag"
+}

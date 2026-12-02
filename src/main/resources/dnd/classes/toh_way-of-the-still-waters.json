@@ -1,0 +1,80 @@
+{
+  "key": "toh_way-of-the-still-waters",
+  "name": "Way of the Still Waters",
+  "desc": "Monks who follow the Way of the Still Waters are like placid mountain lakes; they are still and calm until some outside force disrupts them and forces a reaction. Many adherents live a pacifistic lifestyle and never seek conflict. When strife finds them, though, they deal with it in a swift and decisive use of power and grace.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_monk",
+  "parentClassName": "Monk",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_way-of-the-still-waters_duality-of-water",
+      "name": "Duality of Water",
+      "desc": "Beginning at 11th level, when you have no Turbulence dice, you have advantage on saving throws against being frightened, and you have resistance to fire damage. When you have at least one Turbulence die, you have advantage on saving throws against being charmed, and you have resistance to cold damage.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 11,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-still-waters_perfect-calm",
+      "name": "Perfect Calm",
+      "desc": "Starting when you choose this tradition at 3rd level, when you spend a ki point on Flurry of Blows, Patient Defense, or Step of the Wind, you also have advantage on one saving throw of your choice that you make before the end of your next turn.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-still-waters_spreading-ripples",
+      "name": "Spreading Ripples",
+      "desc": "At 6th level, when a creature within 10 feet of you and friendly to you is hit by an attack or fails a saving throw, you can use your reaction to gain a Turbulence die.\n  When you hit with an attack and use two or more Turbulence dice on the attack's damage, you can choose one creature within 10 feet of your target that you can see. That creature takes damage equal to the roll of one of the Turbulence dice you rolled. If you spend 1 ki point, you can instead choose any number of creatures within 10 feet of your target to take that amount of damage.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-still-waters_tempestuous-waters",
+      "name": "Tempestuous Waters",
+      "desc": "At 17th level, when you spend any number of ki points, you can also choose to gain an equal number of Turbulence dice, up to your proficiency bonus.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 17,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-still-waters_turbulent-waters",
+      "name": "Turbulent Waters",
+      "desc": "Starting at 3rd level, when an attack made by a hostile creature misses you or you succeed on a saving throw, you can use your reaction to gain a Turbulence die, which is the same type as your Martial Arts die. You can have a maximum number of Turbulence dice equal to your proficiency bonus. When you hit with an attack, you can roll any number of Turbulence dice and add the total result to the damage you deal. Turbulence dice that result in a 1 or 2 are expended, otherwise you don't expend Turbulence dice when you add them to the damage you deal. You lose all accumulated Turbulence dice when you haven't made an attack or been the target of an attack by a hostile creature for 1 minute.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

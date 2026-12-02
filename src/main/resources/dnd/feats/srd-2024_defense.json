@@ -1,0 +1,12 @@
+{
+  "key": "srd-2024_defense",
+  "name": "Defense",
+  "desc": "",
+  "type": null,
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "While you're wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class."
+  ],
+  "documentKey": "srd-2024"
+}

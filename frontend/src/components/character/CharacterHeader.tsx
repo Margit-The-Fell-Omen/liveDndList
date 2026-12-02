@@ -15,13 +15,13 @@ import {ShareCharacterModal} from '@/components/share/ShareCharacterModal';
 import {getRaceDisplayName} from '@/utils/races';
 import {excessLevels, formatClassLevels, pendingLevels, totalLevelOf} from '@/utils/classes';
 import {levelForXp} from '@/utils/experience';
-import type {DndClassLevel, Open5eReference} from '@/types';
+import type {CatalogReference, DndClassLevel} from '@/types';
 import styles from './CharacterHeader.module.css';
 
 // --- Helper to determine Game System ---
 function is2024Content(itemKey: string, collection: {
   key: string;
-  document?: { gamesystem?: Open5eReference }
+  document?: { gamesystem?: CatalogReference }
 }[]): boolean {
   const item = collection.find(i => i.key === itemKey);
   if (!item) return itemKey.toLowerCase().includes('2024');

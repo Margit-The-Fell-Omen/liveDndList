@@ -1,0 +1,23 @@
+{
+  "key": "open5e_stoor-halfling",
+  "name": "Stoor Halfling",
+  "desc": "Stoor halflings earn their moniker from an archaic word for \"strong\" or \"large,\" and indeed the average stoor towers some six inches taller than their lightfoot cousins. They are also particularly hardy by halfling standards, famous for being able to hold down the strongest dwarven ales, for which they have also earned a reputation of relative boorishness. Still, most stoor halflings are good natured and simple folk, and any lightfoot would be happy to have a handful of stoor cousins to back them up in a barroom brawl.",
+  "subspecies": true,
+  "parentRaceKey": "srd_halfling",
+  "subracesOfThis": [],
+  "documentKey": "open5e",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "**_Ability Score Increase._** Your Constitution score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Stoor Hardiness",
+      "desc": "You gain resistance to poison damage, and you make saving throws against poison with advantage.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

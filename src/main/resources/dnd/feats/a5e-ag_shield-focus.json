@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_shield-focus",
+  "name": "Shield Focus",
+  "desc": "You gain the following benefits while wielding a shield:",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "When you take the Attack action on your turn, as a bonus action you can make a Shove maneuver against a creature within 5 feet of you.",
+    "When you make a Dexterity saving throw against a spell or harmful effect that only targets you, if you aren’t incapacitated you gain a bonus equal to your shield’s Armor Class bonus.",
+    "When you succeed on a Dexterity saving throw against an effect that deals half damage on a success, you can use your reaction to take no damage by protecting yourself with your shield."
+  ],
+  "documentKey": "a5e-ag"
+}

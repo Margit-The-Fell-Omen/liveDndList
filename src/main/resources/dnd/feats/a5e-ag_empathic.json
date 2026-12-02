@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_empathic",
+  "name": "Empathic",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Your Wisdom or Charisma score increases by 1.",
+    "You gain an expertise die on Insight checks made against other creatures.",
+    "When using a social skill and making a Charisma check another creature, you score a critical success on a roll of 19–20."
+  ],
+  "documentKey": "a5e-ag"
+}

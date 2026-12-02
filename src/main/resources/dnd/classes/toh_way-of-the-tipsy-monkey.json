@@ -1,0 +1,80 @@
+{
+  "key": "toh_way-of-the-tipsy-monkey",
+  "name": "Way of the Tipsy Monkey",
+  "desc": "Monks who practice the Way of the Tipsy Monkey lurch and waddle across the battlefield, seeming to be too intoxicated to comport themselves. Their school of fighting is typified by its low-standing stance, periods of swaying in place punctuated with bursts of wild, staggering movement, and the disorienting manner in which they seem to never be in the place they appear to be standing.\n\nDespite the name of their style, monks of this Way often abstain from drinking alcohol, though they are not prohibited from doing so. Many do, however, display traits of their patron monkey in their love of jests and their easy laughter, even in the most fraught situations.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_monk",
+  "parentClassName": "Monk",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_way-of-the-tipsy-monkey_adaptive-fighting",
+      "name": "Adaptive Fighting",
+      "desc": "Monks of the Way of the Tipsy Monkey keep their foes off-balance by using unexpected things as weapons. Starting when you choose this tradition at 3rd level, you are proficient with improvised weapons, and you can treat them as monk weapons. When you use a magic item as an improvised weapon, you gain a bonus to attack and damage rolls with that improvised weapon based on the magic item's rarity: +1 for uncommon, +2 for rare, or +3 for very rare. At the GM's discretion, some magic items, such as rings or other magical jewelry, might not be viable as improvised weapons.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-tipsy-monkey_fortune-favors-the-fool",
+      "name": "Fortune Favors the Fool",
+      "desc": "Starting at 11th level, when you miss with an attack on your turn, the next attack you make that hits a target before the end of your turn deals an extra 1d6 damage of the weapon's type. If you make that attack using an improvised weapon, it deals an extra 1d10 damage of the weapon's type instead.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 11,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-tipsy-monkey_jester-style",
+      "name": "Jester Style",
+      "desc": "Beginning at 6th level, when an attacker that you can see hits you with a weapon attack, you can use your reaction to halve the damage that you take.\n  When you are prone, you don't have disadvantage on attack rolls, and enemies within 5 feet of you don't have advantage on attack rolls against you. You can stand up without spending movement anytime you spend ki on your turn.\n  You have advantage on any ability check or saving throw you make to escape from a grapple. If you fail to escape a grapple, you can spend 1 ki point to succeed instead.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-tipsy-monkey_stumbling-stance",
+      "name": "Stumbling Stance",
+      "desc": "At 17th level, your staggering movements make you dangerous at a distance and make it difficult for foes to safely move away from you. If your speed is not 0, your reach is extended by 5 feet, and you have advantage on opportunity attacks.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 17,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-the-tipsy-monkey_sway-and-strike",
+      "name": "Sway and Strike",
+      "desc": "At 3rd level, your unpredictable movements let you take advantage of more openings. Once per round when an enemy provokes an opportunity attack from you, you can spend 1 ki point to make an opportunity attack without spending your reaction. If this attack hits, you can force the target to roll a Strength saving throw. On a failure, it falls prone.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

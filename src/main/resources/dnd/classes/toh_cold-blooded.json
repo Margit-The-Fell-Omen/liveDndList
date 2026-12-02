@@ -1,0 +1,80 @@
+{
+  "key": "toh_cold-blooded",
+  "name": "Cold-Blooded",
+  "desc": "The serpentfolk slithered across the surface of the world in the primordial times before the warmblooded races became dominant. They worked their will upon the land and ocean and created works to show their mastery of the magical arts. Their artistry did not end with the landscape. They also experimented on any warm-blooded creatures they captured until they had warped and molded the creatures into new and deadly forms.\n\nOne or more of your ancestors was experimented on or an associate of the world's earliest serpentfolk. Your ancestor's natural affinity for magic was nurtured, expanded, and warped by the experimentation of their ophidian masters in order to transform them into something closer to the serpentine ideal. Those alterations made so long ago have waxed in you, allowing you to influence intelligent creatures more easily. Now you must decide if you will follow the serpent's path of dominance and subjugation or if you will fight against their influence and use your power for a greater purpose.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_sorcerer",
+  "parentClassName": "Sorcerer",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_cold-blooded_insinuating-serpent",
+      "name": "Insinuating Serpent",
+      "desc": "Starting at 6th level, even when a creature resists your unsettling allure, your presence gets under their skin. When you cast an enchantment or illusion spell using a spell slot of 1st level or higher, and your target succeeds on its saving throw against your spell, your target becomes charmed by you until the start of your next turn. If the spell you cast affects multiple targets, only one of those targets can be affected by this feature.\n  You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_cold-blooded_mirrored-lamina",
+      "name": "Mirrored Lamina",
+      "desc": "Starting at 18th level, when you fail a saving throw against being charmed, frightened, paralyzed, restrained, or stunned by a spell or other magical effect, you can use your reaction to force the creature that cast the spell or created the magical effect to succeed on a saving throw against your spell save DC or suffer the same condition for the same duration.\n  If both you and the creature that targeted you are affected by a condition as a result of this feature and that condition allows for subsequent saving throws to end the effect, the condition ends for both of you if either one of you succeeds on a subsequent saving throw.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 18,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_cold-blooded_ophidian-metabolism",
+      "name": "Ophidian Metabolism",
+      "desc": "At 1st level, your affinity with serpents grants you a measure of their hardiness. You can go without food for a number of days equal to 3 + your Constitution modifier (minimum 1) + your proficiency bonus before you suffer the effects of starvation. You also have advantage on saving throws against poison and disease.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_cold-blooded_patterned-scales",
+      "name": "Patterned Scales",
+      "desc": "Also at 1st level, when you use magic to trick or deceive, the residual energy of your spell subtly alters how others perceive you. When you cast an illusion spell using a spell slot of 1st level or higher, you have advantage on Charisma (Deception) and Charisma (Persuasion) checks for the duration of the spell and for 10 minutes after the spell's duration ends.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_cold-blooded_spirit-venom",
+      "name": "Spirit Venom",
+      "desc": "At 14th level, you sap the will and resolve of creatures that are under your sway. If you start your turn with at least one creature within 30 feet of you that is currently charmed, frightened, paralyzed, restrained, or stunned by a spell you cast or a magical effect you created, such as from a magic item, you can use your reaction to force each such creature to take 6d4 psychic damage.\n  You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest. If you have expended all your uses of this feature, you can spend 5 sorcery points at the start of your turn to use it again.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

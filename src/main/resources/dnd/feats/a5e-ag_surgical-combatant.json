@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_surgical-combatant",
+  "name": "Surgical Combatant",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency with the Dangerous Strikes maneuver and do not have to spend exertion to activate it.",
+    "You gain proficiency in Medicine. If you are already proficient, you instead gain an expertise die.",
+    "You gain an expertise die on Medicine checks made to diagnose the cause of or treat wounds."
+  ],
+  "documentKey": "a5e-ag"
+}

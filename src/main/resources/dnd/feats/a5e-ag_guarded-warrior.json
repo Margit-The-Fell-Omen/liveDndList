@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_guarded-warrior",
+  "name": "Guarded Warrior",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "A creature that takes the Disengage action still provokes opportunity attacks from you.",
+    "You gain proficiency with the Warning Strike maneuver and do not have to spend exertion to activate it.",
+    "You can use your reaction to make a melee weapon attack against a creature within 5 feet that makes an attack against a target other than you if the target does not also have this feat."
+  ],
+  "documentKey": "a5e-ag"
+}

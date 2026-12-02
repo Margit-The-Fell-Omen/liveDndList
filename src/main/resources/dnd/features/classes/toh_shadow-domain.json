@@ -1,0 +1,69 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_shadow-domain",
+  "features": [
+    {
+      "key": "sub_toh_shadow-domain_toh_shadow_domain_army_of_shadow",
+      "name": "Army of Shadow",
+      "description": "At 17th level, you can manipulate multiple shadows simultaneously. When you use Shadow Grasp, you can affect a number of creatures equal to your proficiency bonus.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_shadow-domain_toh_shadow_domain_channel_divinity_shadow_grasp",
+      "name": "Channel Divinity: Shadow Grasp",
+      "description": "Starting at 2nd level, you can use your Channel Divinity to turn a creature's shadow against them. As an action, choose one creature that you can see within 30 feet of you. That creature must make a Strength saving throw. If the creature fails the saving throw, it is restrained by its shadow until the end of your next turn. If the creature succeeds, it is grappled by its shadow until the end of your next turn. You can use this feature even if the target is in an area where it casts no shadow.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_shadow-domain_toh_shadow_domain_cover_of_night",
+      "name": "Cover of Night",
+      "description": "When you choose this domain at 1st level, you gain proficiency in the Stealth skill and darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 30 feet. In addition, when you are in dim light or darkness, you can use a bonus action to Hide.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_shadow-domain_toh_shadow_domain_fade_to_black",
+      "name": "Fade to Black",
+      "description": "At 6th level, you can conceal yourself in shadow. As a bonus action when you are in dim light or darkness, you can magically become invisible for 1 minute. This effect ends early if you attack or cast a spell. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_shadow-domain_toh_shadow_domain_lengthen_shadow",
+      "name": "Lengthen Shadow",
+      "description": "Starting at 1st level, you can manipulate your own shadow to extend your reach. When you cast a cleric spell with a range of touch, your shadow can deliver the spell as if you had cast the spell. Your target must be within 15 feet of you, and you must be able to see the target. You can use this feature even if you are in an area where you cast no shadow.\n  When you reach 10th level in this class, your shadow can affect any target you can see within 30 feet of you.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_shadow-domain_toh_shadow_domain_potent_spellcasting",
+      "name": "Potent Spellcasting",
+      "description": "Starting at 8th level, you add your Wisdom modifier to the damage you deal with any cleric cantrip.",
+      "gainedAtLevel": 8,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_shadow-domain_toh_shadow_domain_shadow_domain_spells",
+      "name": "Shadow Domain Spells",
+      "description": "Cleric Level | Spells                                    |\r\n|--------------|-------------------------------------------|\r\n| 1st          | *bane*, *false life*                      |\r\n| 3rd          | *blindness/deafness*, *darkness*          |\r\n| 5th          | *blink*, *fear*                           |\r\n| 7th          | *black tentacles*, *greater invisibility* |\r\n| 9th          | *cone of cold*, *dream*                   |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

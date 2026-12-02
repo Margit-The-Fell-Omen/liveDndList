@@ -1,0 +1,75 @@
+{
+  "key": "toh_mushroomfolk",
+  "name": "Mushroomfolk",
+  "desc": "Your mushroomfolk character has characteristics in common with all other mushroomfolk.",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [
+    "toh_acid-cap",
+    "toh_favored",
+    "toh_morel"
+  ],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Wisdom score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Speed",
+      "desc": "Your base walking speed is 30 feet.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Darkvision",
+      "desc": "Accustomed to life underground, you can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Age",
+      "desc": "Mushroomfolk reach maturity by the age of 5 and rarely live longer than 50 years.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Alignment",
+      "desc": "The limited interaction mushroomfolk have with other creatures leaves them with a fairly neutral view of the world in terms of good and evil, while their societal structure makes them more prone to law than chaos.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Size",
+      "desc": "A mushroomfolk's size is determined by its subrace.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Languages",
+      "desc": "You can speak, read, and write Mushroomfolk and your choice of Common or Undercommon.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Fungoid Form",
+      "desc": "You are a humanoid, though the fungal nature of your body and your unique diet of decayed vegetable and animal matter marks you with some plant-like characteristics. You have advantage on saving throws against poison, and you have resistance to poison damage. In addition, you are immune to disease.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Hardy Survivor",
+      "desc": "Your upbringing in mushroomfolk society has taught you how to defend yourself and find food. You have proficiency in the Survival skill.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Subrace",
+      "desc": "Three subraces of mushroomfolk are known to wander the world: acid cap, favored, and morel. Choose one of these subraces.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

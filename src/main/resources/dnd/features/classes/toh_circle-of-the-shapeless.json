@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_circle-of-the-shapeless",
+  "features": [
+    {
+      "key": "sub_toh_circle-of-the-shapeless_toh_circle_of_the_shapeless_circle_spells",
+      "name": "Circle Spells",
+      "description": "When you join this circle at 2nd level, your connection with oozes grants you access to certain spells. At 2nd level, you learn the *acid splash* cantrip. At 3rd, 5th, 7th, and 9th level you gain access to the spells listed for that level in the Circle of the Shapeless Spells table. Once you gain access to one of these spells, you always have it prepared, and it doesn't count against the number of spells you can prepare each day. If you gain access to a spell that doesn't appear on the druid spell list, the spell is nonetheless a druid spell for you.\n\n**Circle of the Shapeless Spells**\n| Druid Level  | Spells                           | \n|--------------|----------------------------------| \n| 3rd          | *enlarge/reduce*, *spider climb* | \n| 5th          | *iron gut*, *meld into stone*    | \n| 7th          | *blight*, *freedom of movement*  | \n| 9th          | *contagion*, *seeming*           |",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_circle-of-the-shapeless_toh_circle_of_the_shapeless_engulfing_embrace",
+      "name": "Engulfing Embrace",
+      "description": "At 14th level, while in your ooze form, you can use an action to move into the space of a creature within 5 feet of you that is your size or smaller and try to engulf it. The target creature must make a Dexterity saving throw against your spell save DC.\n  On a successful save, the creature can choose to be pushed 5 feet away from you or to an unoccupied space within 5 feet of you. A creature that chooses not to be pushed suffers the consequences of a failed saving throw.\n  On a failed save, you enter the creature's space, and the creature takes 2d6 acid damage and is engulfed. The engulfed creature is restrained and has total cover against attacks and other effects outside of your body. The engulfed creature takes 4d6 acid damage at the start of each of your subsequent turns. When you move, the engulfed creature moves with you.\n  An engulfed creature can attempt to escape by taking an action to make a Strength (Athletics) check against your spell save DC. On a success, the creature escapes and enters a space of its choice within 5 feet of you.\n  Once you use this feature, you can't use it again until you finish a long rest, unless you expend a spell slot of 5th level or higher to try to engulf another creature.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_circle-of-the-shapeless_toh_circle_of_the_shapeless_improved_ooze_form",
+      "name": "Improved Ooze Form",
+      "description": "At 10th level, your ooze form becomes more powerful. It now lasts 1 hour, and the acid damage dealt by your Acid Weapons and Oozing Form increases to 2d6.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_circle-of-the-shapeless_toh_circle_of_the_shapeless_ooze_form",
+      "name": "Ooze Form",
+      "description": "Starting at 2nd level, you learn to adopt an ooze form. You can use a bonus action to expend one use of your Wild Shape feature to take on an ooze-like form rather than transforming into a beast.\n  While in your ooze form, you retain your game statistics, but your body becomes less substantial and appears wet and slimy. Your skin may change in color and appearance, resembling other forms of ooze like black pudding, ochre jelly, gray ooze, or even translucent, like a gelatinous cube.\n  You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the equipment to move with you if you flow through particularly narrow spaces.\n  Your ooze form lasts for 10 minutes or until you dismiss it (no action required), are incapacitated, die, or use this feature again.\nWhile in ooze form, you gain the following benefits: \n* **Acid Weapons.** Your melee weapon attacks deal an extra 1d6 acid damage on a hit. \n* **Amorphous.** You can move through a space as narrow as 1 inch wide without squeezing. \n* **Climber.** You have a climbing speed of 20 feet. \n* **Oozing Form.** When a creature touches you or hits you with a melee attack while within 5 feet of you, you can use your reaction to deal 1d6 acid damage to that creature.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_circle-of-the-shapeless_toh_circle_of_the_shapeless_slimy_pseudopod",
+      "name": "Slimy Pseudopod",
+      "description": "At 6th level, you can use a bonus action to cause an oozing pseudopod to erupt from your body for 1 minute or until you dismiss it as a bonus action. On the turn you activate this feature, and as a bonus action on each of your subsequent turns, you can make a melee spell attack with the pseudopod against a creature within 5 feet of you. On a hit, the target takes 1d6 acid damage.\n  You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest. When you reach 10th level in this class, the acid damage dealt by your pseudopod increases to 2d6.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

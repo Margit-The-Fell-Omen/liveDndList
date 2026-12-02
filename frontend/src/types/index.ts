@@ -53,8 +53,8 @@ export interface DocumentInfo {
   key: string;
   type?: string;
   display_name?: string;
-  publisher?: Open5eReference;
-  gamesystem?: Open5eReference;
+  publisher?: CatalogReference;
+  gamesystem?: CatalogReference;
   permalink?: string;
 }
 
@@ -90,17 +90,17 @@ export interface DndFeat {
   document?: DocumentInfo;
 }
 
-export interface Open5eReference {
+export interface CatalogReference {
   name: string;
   key: string;
 }
 
-export interface Open5eGainedAt {
+export interface ClassFeatureGainedAt {
   level: number;
   detail: string;
 }
 
-export interface Open5eDataForClassTable {
+export interface ClassTableData {
   level: number;
   columnValue: string;
 }
@@ -115,8 +115,8 @@ export interface ClassFeature {
   key: string;
   desc: string;
   featureType: FeatureType;
-  gainedAt: Open5eGainedAt[];
-  dataForClassTable: Open5eDataForClassTable[];
+  gainedAt: ClassFeatureGainedAt[];
+  dataForClassTable: ClassTableData[];
 }
 
 export interface CharacterClass {
@@ -129,8 +129,8 @@ export interface CharacterClass {
   hitPointsOn1stLevel?: string;
   hitPointsOnHigherLevels?: string;
   savingThrows: string[];
-  subclassOf: Open5eReference | null;
-  subclasses: Open5eReference[];
+  subclassOf: CatalogReference | null;
+  subclasses: CatalogReference[];
   features: ClassFeature[];
   document?: DocumentInfo;
 }

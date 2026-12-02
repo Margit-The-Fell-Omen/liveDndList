@@ -1,0 +1,811 @@
+{
+  "key": "srd-2024_paladin",
+  "name": "Paladin",
+  "desc": "",
+  "hitDice": "D10",
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [
+    "CHARISMA",
+    "WISDOM"
+  ],
+  "parentClassKey": null,
+  "parentClassName": null,
+  "documentKey": "srd-2024",
+  "features": [
+    {
+      "key": "srd-2024_paladin_ability-score-improvement",
+      "name": "Ability Score Improvement",
+      "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Paladin levels 8, 12, and 16.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 4,
+          "detail": null
+        },
+        {
+          "level": 8,
+          "detail": null
+        },
+        {
+          "level": 12,
+          "detail": null
+        },
+        {
+          "level": 16,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_abjure-foes",
+      "name": "Abjure Foes",
+      "desc": "As a Magic action, you can expend one use of this class's Channel Divinity to overwhelm foes with awe. As you present your Holy Symbol or weapon, you can target a number of creatures equal to your Charisma modifier (minimum of one creature) that you can see within 60 feet of yourself. Each target must succeed on a Wisdom saving throw or have the Frightened condition for 1 minute or until it takes any damage. While Frightened in this way, a target can do only one of the following on its turns: move, take an action, or take a Bonus Action.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 9,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_aura-expansion",
+      "name": "Aura Expansion",
+      "desc": "Your Aura of Protection is now a 30-foot Emanation.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 18,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_aura-of-courage",
+      "name": "Aura of Courage",
+      "desc": "You and your allies have Immunity to the Frightened condition while in your Aura of Protection. If a Frightened ally enters the aura, that condition has no effect on that ally while there.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_aura-of-protection",
+      "name": "Aura of Protection",
+      "desc": "You radiate a protective, unseeable aura in a 10-foot Emanation that originates from you. The aura is inactive while you have the Incapacitated condition.\n\nYou and your allies in the aura gain a bonus to saving throws equal to your Charisma modifier (minimum bonus of +1).\n\nIf another Paladin is present, a creature can benefit from only one Aura of Protection at a time; the creature chooses which aura while in them.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_channel-divinity",
+      "name": "Channel Divinity",
+      "desc": "You can channel divine energy directly from the Outer Planes, using it to fuel magical effects. You start with one such effect: Divine Sense, which is described below. Other Paladin features give additional Channel Divinity effect options. Each time you use this class's Channel Divinity, you choose which effect from this class to create.\n\nYou can use this class's Channel Divinity twice. You regain one of its expended uses when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. You gain an additional use when you reach Paladin level 11.\n\nIf a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class's Spellcasting feature.\n\n**Divine Sense.** As a Bonus Action, you can open your awareness to detect Celestials, Fiends, and Undead. For the next 10 minutes or until you have the Incapacitated condition, you know the location of any creature of those types within 60 feet of yourself, and you know its creature type. Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the *Hallow* spell.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_channel-divinity-uses",
+      "name": "Channel Divinity",
+      "desc": "[Column data]",
+      "featureType": "CLASS_TABLE_DATA",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 3,
+          "columnValue": "2"
+        },
+        {
+          "level": 4,
+          "columnValue": "2"
+        },
+        {
+          "level": 5,
+          "columnValue": "2"
+        },
+        {
+          "level": 6,
+          "columnValue": "2"
+        },
+        {
+          "level": 7,
+          "columnValue": "2"
+        },
+        {
+          "level": 8,
+          "columnValue": "2"
+        },
+        {
+          "level": 9,
+          "columnValue": "2"
+        },
+        {
+          "level": 10,
+          "columnValue": "2"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_paladin_core-traits",
+      "name": "Core Paladin Traits",
+      "desc": "|||\n|---|---|\n|Primary Ability|Strength and Charisma|\n|Hit Point Die|D10 per Paladin level|\n|Saving Throw Proficiencies|Wisdom and Charisma|\n|Skill Proficiencies|Choose 2: Athletics, Insight, Intimidation, Medicine, Persuasion, or Religion|\n|Weapon Proficiencies|Simple and Martial weapons|\n|Armor Training|Light, Medium, and Heavy armor and Shields|\n|Starting Equipment|Choose A or B: (A) Chain Mail, Shield, Longsword, 6 Javelins, Holy Symbol, Priest's Pack, and 9 GP; or (B) 150 GP|",
+      "featureType": "CORE_TRAITS_TABLE",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_epic-boon",
+      "name": "Epic Boon",
+      "desc": "You gain an Epic Boon feat (see \"Feats\") or another feat of your choice for which you qualify. Boon of Truesight is recommended.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 19,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_extra-attack",
+      "name": "Extra Attack",
+      "desc": "You can attack twice instead of once whenever you take the Attack action on your turn.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 5,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_faithful-steed",
+      "name": "Faithful Steed",
+      "desc": "You can call on the aid of an otherworldly steed. You always have the *Find Steed* spell prepared.\n\nYou can also cast the spell once without expending a spell slot, and you regain the ability to do so when you finish a Long Rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 5,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_fighting-style",
+      "name": "Fighting Style",
+      "desc": "You gain a Fighting Style feat of your choice (see \"Feats\" for feats). Instead of choosing one of those feats, you can choose the option below.\n\n**Blessed Warrior.** You learn two Cleric cantrips of your choice (see the Cleric class's section for a list of Cleric spells). *Guidance* and *Sacred Flame* are recommended. The chosen cantrips count as Paladin spells for you, and Charisma is your spellcasting ability for them. Whenever you gain a Paladin level, you can replace one of these cantrips with another Cleric cantrip.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_lay-on-hands",
+      "name": "Lay On Hands",
+      "desc": "Your blessed touch can heal wounds. You have a pool of healing power that replenishes when you finish a Long Rest. With that pool, you can restore a total number of Hit Points equal to five times your Paladin level.\n\nAs a Bonus Action, you can touch a creature (which could be yourself) and draw power from the pool of healing to restore a number of Hit Points to that creature, up to the maximum amount remaining in the pool.\n\nYou can also expend 5 Hit Points from the pool of healing power to remove the Poisoned condition from the creature; those points don't also restore Hit Points to the creature.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_paladin-subclass",
+      "name": "Paladin Subclass",
+      "desc": "You gain a Paladin subclass of your choice. The Oath of Devotion subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Paladin levels. For the rest of your career, you gain each of your subclass's features that are of your Paladin level or lower.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_paladins-smite",
+      "name": "Paladin's Smite",
+      "desc": "You always have the *Divine Smite* spell prepared. In addition, you can cast it without expending a spell slot, but you must finish a Long Rest before you can cast it in this way again.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_prepared-spells",
+      "name": "Prepared Spells",
+      "desc": "[Column data]",
+      "featureType": "CLASS_TABLE_DATA",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "2"
+        },
+        {
+          "level": 2,
+          "columnValue": "3"
+        },
+        {
+          "level": 3,
+          "columnValue": "4"
+        },
+        {
+          "level": 4,
+          "columnValue": "5"
+        },
+        {
+          "level": 5,
+          "columnValue": "6"
+        },
+        {
+          "level": 6,
+          "columnValue": "6"
+        },
+        {
+          "level": 7,
+          "columnValue": "7"
+        },
+        {
+          "level": 8,
+          "columnValue": "7"
+        },
+        {
+          "level": 9,
+          "columnValue": "9"
+        },
+        {
+          "level": 10,
+          "columnValue": "9"
+        },
+        {
+          "level": 11,
+          "columnValue": "10"
+        },
+        {
+          "level": 12,
+          "columnValue": "10"
+        },
+        {
+          "level": 13,
+          "columnValue": "11"
+        },
+        {
+          "level": 14,
+          "columnValue": "11"
+        },
+        {
+          "level": 15,
+          "columnValue": "12"
+        },
+        {
+          "level": 16,
+          "columnValue": "12"
+        },
+        {
+          "level": 17,
+          "columnValue": "14"
+        },
+        {
+          "level": 18,
+          "columnValue": "14"
+        },
+        {
+          "level": 19,
+          "columnValue": "15"
+        },
+        {
+          "level": 20,
+          "columnValue": "15"
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_paladin_proficiency-bonus",
+      "name": "Proficiency Bonus",
+      "desc": "[Column data]",
+      "featureType": "PROFICIENCY_BONUS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "+2"
+        },
+        {
+          "level": 2,
+          "columnValue": "+2"
+        },
+        {
+          "level": 3,
+          "columnValue": "+2"
+        },
+        {
+          "level": 4,
+          "columnValue": "+2"
+        },
+        {
+          "level": 5,
+          "columnValue": "+3"
+        },
+        {
+          "level": 6,
+          "columnValue": "+3"
+        },
+        {
+          "level": 7,
+          "columnValue": "+3"
+        },
+        {
+          "level": 8,
+          "columnValue": "+3"
+        },
+        {
+          "level": 9,
+          "columnValue": "+4"
+        },
+        {
+          "level": 10,
+          "columnValue": "+4"
+        },
+        {
+          "level": 11,
+          "columnValue": "+4"
+        },
+        {
+          "level": 12,
+          "columnValue": "+4"
+        },
+        {
+          "level": 13,
+          "columnValue": "+5"
+        },
+        {
+          "level": 14,
+          "columnValue": "+5"
+        },
+        {
+          "level": 15,
+          "columnValue": "+5"
+        },
+        {
+          "level": 16,
+          "columnValue": "+5"
+        },
+        {
+          "level": 17,
+          "columnValue": "+6"
+        },
+        {
+          "level": 18,
+          "columnValue": "+6"
+        },
+        {
+          "level": 19,
+          "columnValue": "+6"
+        },
+        {
+          "level": 20,
+          "columnValue": "+6"
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_paladin_radiant-strikes",
+      "name": "Radiant Strikes",
+      "desc": "Your strikes now carry supernatural power. When you hit a target with an attack roll using a Melee weapon or an Unarmed Strike, the target takes an extra 1d8 Radiant damage.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 11,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_restoring-touch",
+      "name": "Restoring Touch",
+      "desc": "When you use Lay On Hands on a creature, you can also remove one or more of the following conditions from the creature: Blinded, Charmed, Deafened, Frightened, Paralyzed, or Stunned. You must expend 5 Hit Points from the healing pool of Lay On Hands for each of these conditions you remove; those points don't also restore Hit Points to the creature.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_slots-1st",
+      "name": "1st",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "2"
+        },
+        {
+          "level": 2,
+          "columnValue": "2"
+        },
+        {
+          "level": 3,
+          "columnValue": "3"
+        },
+        {
+          "level": 4,
+          "columnValue": "3"
+        },
+        {
+          "level": 5,
+          "columnValue": "4"
+        },
+        {
+          "level": 6,
+          "columnValue": "4"
+        },
+        {
+          "level": 7,
+          "columnValue": "4"
+        },
+        {
+          "level": 8,
+          "columnValue": "4"
+        },
+        {
+          "level": 9,
+          "columnValue": "4"
+        },
+        {
+          "level": 10,
+          "columnValue": "4"
+        },
+        {
+          "level": 11,
+          "columnValue": "4"
+        },
+        {
+          "level": 12,
+          "columnValue": "4"
+        },
+        {
+          "level": 13,
+          "columnValue": "4"
+        },
+        {
+          "level": 14,
+          "columnValue": "4"
+        },
+        {
+          "level": 15,
+          "columnValue": "4"
+        },
+        {
+          "level": 16,
+          "columnValue": "4"
+        },
+        {
+          "level": 17,
+          "columnValue": "4"
+        },
+        {
+          "level": 18,
+          "columnValue": "4"
+        },
+        {
+          "level": 19,
+          "columnValue": "4"
+        },
+        {
+          "level": 20,
+          "columnValue": "4"
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_paladin_slots-2nd",
+      "name": "2nd",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 5,
+          "columnValue": "2"
+        },
+        {
+          "level": 6,
+          "columnValue": "2"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_paladin_slots-3rd",
+      "name": "3rd",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 9,
+          "columnValue": "2"
+        },
+        {
+          "level": 10,
+          "columnValue": "2"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_paladin_slots-4th",
+      "name": "4th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 13,
+          "columnValue": "1"
+        },
+        {
+          "level": 14,
+          "columnValue": "1"
+        },
+        {
+          "level": 15,
+          "columnValue": "2"
+        },
+        {
+          "level": 16,
+          "columnValue": "2"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_paladin_slots-5th",
+      "name": "5th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "2"
+        },
+        {
+          "level": 20,
+          "columnValue": "2"
+        }
+      ]
+    },
+    {
+      "key": "srd-2024_paladin_spell-list",
+      "name": "Paladin Spell List",
+      "desc": "This section presents the Paladin spell list. The spells are organized by spell level and then alphabetized, and each spell's school of magic is listed. In the Special column, *C* means the spell requires Concentration, *R* means it's a Ritual, and *M* means it requires a specific Material component.\n\nTable: Level 1 Paladin Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Bless|Enchantment|C, M|\n|Command|Enchantment|—|\n|Cure Wounds|Abjuration|—|\n|Detect Evil and Good|Divination|C|\n|Detect Magic|Divination|C, R|\n|Detect Poison and Disease|Divination|C, R|\n|Divine Favor|Transmutation|—|\n|Divine Smite|Evocation|—|\n|Heroism|Enchantment|C|\n|Protection from Evil and Good|Abjuration|C, M|\n|Purify Food and Drink|Transmutation|R|\n|Searing Smite|Evocation|—|\n|Shield of Faith|Abjuration|C|\n\nTable: Level 2 Paladin Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Aid|Abjuration|—|\n|Find Steed|Conjuration|—|\n|Gentle Repose|Necromancy|R, M|\n|Lesser Restoration|Abjuration|—|\n|Locate Object|Divination|C|\n|Magic Weapon|Transmutation|—|\n|Prayer of Healing|Abjuration|—|\n|Protection from Poison|Abjuration|—|\n|Shining Smite|Transmutation|C|\n|Warding Bond|Abjuration|M|\n|Zone of Truth|Enchantment|—|\n\nTable: Level 3 Paladin Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Create Food and Water|Conjuration|—|\n|Daylight|Evocation|—|\n|Dispel Magic|Abjuration|—|\n|Magic Circle|Abjuration|M|\n|Remove Curse|Abjuration|—|\n|Revivify|Necromancy|M|\n\nTable: Level 4 Paladin Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Aura of Life|Abjuration|C|\n|Banishment|Abjuration|C|\n|Death Ward|Abjuration|—|\n|Locate Creature|Divination|C|\n\nTable: Level 5 Paladin Spells\n\n|Spell|School|Special|\n|---|---|---|\n|Dispel Evil and Good|Abjuration|C|\n|Geas|Enchantment|—|\n|Greater Restoration|Abjuration|M|\n|Raise Dead|Necromancy|M|",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_spellcasting",
+      "name": "Spellcasting",
+      "desc": "You have learned to cast spells through prayer and meditation. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Paladin spells, which appear in the Paladin spell list later in the class's description.\n\n**Spell Slots.** The Paladin Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+**. You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Paladin spells. *Heroism* and *Searing Smite* are recommended.\n\nThe number of spells on your list increases as you gain Paladin levels, as shown in the Prepared Spells column of the Paladin Features table. Whenever that number increases, choose additional Paladin spells until the number of spells on your list matches the number in the Paladin Features table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 5 Paladin, your list of prepared spells can include six Paladin spells of level 1 or 2 in any combination.\n\nIf another Paladin feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Paladin spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can replace one spell on your list with another Paladin spell for which you have spell slots.\n\n**Spellcasting Ability.** Charisma is your spellcasting ability for your Paladin spells.\n\n**Spellcasting Focus.** You can use a Holy Symbol as a Spellcasting Focus for your Paladin spells.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd-2024_paladin_weapon-mastery",
+      "name": "Weapon Mastery",
+      "desc": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longswords and Javelins.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Halberds and Flails.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

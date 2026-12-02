@@ -1,0 +1,134 @@
+{
+  "sourceType": "SUBRACE",
+  "sourceKey": "srd_high_elf",
+  "features": [
+    {
+      "key": "subrace_srd_high_elf_ability_scores",
+      "name": "Ability Score Increase (Intelligence)",
+      "description": "Your Intelligence score increases by 1.",
+      "gainedAtLevel": null,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "effects": [
+        {
+          "type": "MODIFY_ABILITY_SCORE",
+          "payload": {
+            "amount": 1,
+            "ability": "INT"
+          },
+          "choiceKey": null,
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "key": "subrace_srd_high_elf_weapon_training",
+      "name": "Elf Weapon Training",
+      "description": "You have proficiency with the longsword, shortsword, shortbow, and longbow.",
+      "gainedAtLevel": null,
+      "prerequisite": null,
+      "displayOrder": 1,
+      "effects": [
+        {
+          "type": "GRANT_WEAPON_PROFICIENCY",
+          "payload": {
+            "scope": "SPECIFIC",
+            "weaponKey": "longsword"
+          },
+          "choiceKey": null,
+          "displayOrder": 0
+        },
+        {
+          "type": "GRANT_WEAPON_PROFICIENCY",
+          "payload": {
+            "scope": "SPECIFIC",
+            "weaponKey": "shortsword"
+          },
+          "choiceKey": null,
+          "displayOrder": 1
+        },
+        {
+          "type": "GRANT_WEAPON_PROFICIENCY",
+          "payload": {
+            "scope": "SPECIFIC",
+            "weaponKey": "shortbow"
+          },
+          "choiceKey": null,
+          "displayOrder": 2
+        },
+        {
+          "type": "GRANT_WEAPON_PROFICIENCY",
+          "payload": {
+            "scope": "SPECIFIC",
+            "weaponKey": "longbow"
+          },
+          "choiceKey": null,
+          "displayOrder": 3
+        }
+      ]
+    },
+    {
+      "key": "subrace_srd_high_elf_cantrip",
+      "name": "Cantrip",
+      "description": "You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it.",
+      "gainedAtLevel": null,
+      "prerequisite": null,
+      "displayOrder": 2,
+      "effects": [
+        {
+          "type": "GRANT_CANTRIP",
+          "payload": {
+            "atWill": true,
+            "spellKey": "",
+            "castingAbilityOverride": "INT"
+          },
+          "choiceKey": "high_elf_cantrip",
+          "displayOrder": 0
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "high_elf_cantrip",
+          "name": "Wizard Cantrip",
+          "description": "Choose one wizard cantrip.",
+          "chooseCount": 1,
+          "optionsSource": "SPELL_LIST",
+          "optionsFilter": {
+            "maxLevel": 0,
+            "casterList": "wizard"
+          },
+          "displayOrder": 0
+        }
+      ]
+    },
+    {
+      "key": "subrace_srd_high_elf_extra_language",
+      "name": "Extra Language",
+      "description": "You can speak, read, and write one extra language of your choice.",
+      "gainedAtLevel": null,
+      "prerequisite": null,
+      "displayOrder": 3,
+      "effects": [
+        {
+          "type": "GRANT_LANGUAGE",
+          "payload": {},
+          "choiceKey": "high_elf_language",
+          "displayOrder": 0
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "high_elf_language",
+          "name": "Extra Language",
+          "description": "Choose one language.",
+          "chooseCount": 1,
+          "optionsSource": "LANGUAGE_LIST",
+          "optionsFilter": {
+            "excludeChosen": true
+          },
+          "displayOrder": 0
+        }
+      ]
+    }
+  ]
+}

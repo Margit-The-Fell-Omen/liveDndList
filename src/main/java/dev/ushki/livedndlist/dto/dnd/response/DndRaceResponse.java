@@ -1,7 +1,5 @@
 package dev.ushki.livedndlist.dto.dnd.response;
 
-import dev.ushki.livedndlist.dto.open5e.Open5eDocumentDto;
-import dev.ushki.livedndlist.dto.open5e.Open5eTraitDto;
 import java.util.List;
 import lombok.Data;
 
@@ -14,6 +12,6 @@ public class DndRaceResponse {
   private boolean isSubspecies;
   private String subraceOf;
   private List<String> subraceOfThis;
-  private List<Open5eTraitDto> traits;
-  private Open5eDocumentDto document;
+  private List<DndTraitResponse> traits;
+  private DndDocumentResponse document;
 }

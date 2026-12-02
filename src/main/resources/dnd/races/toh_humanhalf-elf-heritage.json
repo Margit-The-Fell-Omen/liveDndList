@@ -1,0 +1,23 @@
+{
+  "key": "toh_humanhalf-elf-heritage",
+  "name": "Human/Half-Elf Heritage",
+  "desc": "Your darakhul character was a human or half-elf before transforming into a darakhul. Where there was once light there is now darkness. Where there was once love there is now hunger. You know if the darkness and hunger become all-consuming, you are truly lost. But the powers of your new form are strangely comfortable. How much of your old self is still there, and what can this new form give you that your old one couldn't?",
+  "subspecies": true,
+  "parentRaceKey": "toh_darakhul",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "One ability score of your choice, other than Constitution, increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Versatility",
+      "desc": "The training and experience of your early years was not lost when you became a darakhul. You have proficiency in two skills and one tool of your choice.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

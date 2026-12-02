@@ -6,7 +6,7 @@ import type {
   AbilityScores,
   CharacterAlignment,
   CharacterCreateRequest,
-  Open5eReference
+  CatalogReference
 } from '@/types';
 import {WizardProgress} from './wizard/WizardProgress';
 import {StepGameSystem} from './wizard/StepGameSystem';
@@ -54,7 +54,7 @@ function computeHitPoints(
 // --- Helper to separate 2024 content from legacy/A5E content ---
 function is2024Content(item: {
   key: string;
-  document?: { gamesystem?: Open5eReference }
+  document?: { gamesystem?: CatalogReference }
 }): boolean {
   const sysKey = item.document?.gamesystem?.key?.toLowerCase() || '';
   const itemKey = item.key.toLowerCase();

@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_mystical-talent",
+  "name": "Mystical Talent",
+  "desc": "Choose a class: bard, cleric, druid, herald, sorcerer, warlock, or wizard.",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You learn two cantrips of your choice from the class’s spell list.",
+    "Choose a 1st-level spell to learn from that spell list. Once between long rests, you can cast this spell without expending a spell slot. You can also cast this spell using a spell slot of the appropriate level (or the appropriate number of spell points if you have warlock levels).\r\n\r\nYour spellcasting ability for these spells is Intelligence for wizard, Wisdom for cleric or druid, Charisma for bard, herald, or sorcerer, or your choice of Intelligence, Wisdom, or Charisma for warlock."
+  ],
+  "documentKey": "a5e-ag"
+}

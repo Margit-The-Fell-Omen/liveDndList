@@ -1,0 +1,23 @@
+{
+  "key": "toh_ravenfolk",
+  "name": "Ravenfolk",
+  "desc": "Your darakhul character was a ravenfolk (see Midgard Heroes Handbook) before transforming into a darakhul. Your new form feels different. It is more powerful and less fidgety, and your beak has become razor sharp. There is still room for trickery, of course. But with your new life comes a disconnection from the All Father. Does this loss gnaw at you like your new hunger or do you feel freed from the destiny of your people?",
+  "subspecies": true,
+  "parentRaceKey": "toh_darakhul",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Dexterity score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Sudden Bite and Flight",
+      "desc": "If you surprise a creature during the first round of combat, you can make a bite attack as a bonus action. If it hits, you can immediately take the Dodge action as a reaction.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

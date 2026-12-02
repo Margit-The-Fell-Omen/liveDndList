@@ -1,0 +1,88 @@
+{
+  "key": "toh_animal-lords",
+  "name": "Animal Lords",
+  "desc": "While humanoids have vast pantheons and divine figures of every stripe, the animals of the world have much simpler forms of faith. Among each species there is always one paragon that embodies the animal spirit in a humanoid form, the better to speak to others and represent the animals in the fey courts and the Upper Planes. These timeless entities are connected to every animal of the kind they represent, and their primary concerns are for the well-being of these animals and the natural world as a whole.\n  Your patron is one such animal lord. Animal lords are varied in their motivations and often come into conflict with each other. They each command legions of animal followers and gather information from all of them. Unlike many other patrons, animal lords often have close relationships with those they bind with pacts, some to control, others to guide and advise. You are your animal lord's hand in the affairs of humanoids, and your allies are as numerous as the spiders in the corner or the birds in the sky.\n  You choose a specific animal lord to be your patron using the Animal Lord table. Each type of animal in the world can potentially have an animal lord. If you want to follow a specific type of animal lord, work with your GM to determine the animal lord's affinity and beast type and where that animal lord fits in the world. For a deeper dive on specific animal lords and for their game statistics, see *Creature Codex* and *Tome of Beasts 2*. These books aren't required to choose an animal lord as your patron or to play this class option.\n\n**Animal Lords (table)**\n\n| Animal Lord        | Affinity | Beast Type              |\r\n|--------------------|----------|-------------------------|\r\n| Bat King           | Air      | Bats                    |\r\n| Brother Ox         | Earth    | Hooved mammals          |\r\n| Lord of Vultures   | Air      | Vultures, birds of prey |\r\n| Mouse King         | Earth    | Rodents                 |\r\n| Queen of Birds     | Air      | Birds                   |\r\n| Queen of Cats      | Earth    | Felines                 |\r\n| Queen of Serpents  | Earth    | Reptiles                |\r\n| Queen of Scorpions | Earth    | Arachnids               |\r\n| Toad King          | Water    | Amphibians              |",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_warlock",
+  "parentClassName": "Warlock",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_animal-lords_animalistic-insight",
+      "name": "Animalistic Insight",
+      "desc": "At 1st level, your patron bestows upon you the ability to discern your foe's flaws to aid in its downfall. You can use an action to analyze one creature you can see within 30 feet of you and impart this information to your companions. You and a number of creatures within 30 feet of you equal to your proficiency bonus each gain one of the following benefits (your choice). This benefit lasts for 1 minute or until the analyzed creature dies. \n* You gain a +1 bonus to attack rolls against the analyzed creature. \n* You gain a +1 bonus to the damage roll when you hit the analyzed creature with an attack. \n* You have advantage on saving throws against the spells and effects of the analyzed creature. \n* When the analyzed creature attacks you, you gain a +1 bonus to Armor Class.\nOnce you use this feature, you can't use it again until you finish a short or long rest. When you reach 10th level in this class, each +1 bonus increases to +2.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_animal-lords_call-the-legions",
+      "name": "Call the Legions",
+      "desc": "At 14th level, you can summon a horde of beasts to come to your aid. As an action, you call upon your animal lord, and several beasts of your patron's type appear in unoccupied spaces that you can see within 60 feet of you. This works like a 7th-level *conjure* animals spell, except you don't need to maintain concentration. Once you use this feature, you can't use it again until you finish a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_animal-lords_expanded-spell-list",
+      "name": "Expanded Spell List",
+      "desc": "Animal Lords let you choose from an expanded list of spells when you learn a warlock spell. The Animal Lord Expanded Spells table shows the animal lord spells that are added to the warlock spell list for you, along with the spells associated with your patron's affinity: air, earth, or water.\n\n**Animal Lords Expanded Spells (table)**\n| Spell Level | Animal Lord Spells    | Air Spells       | Earth Spells         | Water Spells      | \n|-------------|-----------------------|------------------|----------------------|-------------------| \n| 1st         | *Speak with Animals*  | *thunderwave*    | *longstrider*        | *fog cloud*       | \n| 2nd         | *mark prey*           | *gust of wind*   | *pass without trace* | *misty step*      | \n| 3rd         | *conjure animals*     | *fly*            | *phantom seed*       | *water breathing* | \n| 4th         | *polymorph*           | *storm of wings* | *sudden stampede*    | *control water*   | \n| 5th         | *commune with nature* | *insect plague*  | *hold monster*       | *cloudkill*       |",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_animal-lords_natural-blessing",
+      "name": "Natural Blessing",
+      "desc": "Starting at 1st level, you learn the *druidcraft* cantrip, and you gain proficiency in the Animal Handling skill.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_animal-lords_patron-companion",
+      "name": "Patron Companion",
+      "desc": "At 6th level, your patron sends you a beast companion that accompanies you on your adventures and is trained to fight alongside you. The companion acts as the animal lord's eyes and ears, allowing your patron to watch over you, and, at times, advise, warn, or otherwise communicate with you.\n  Choose a beast that relates to your patron (as shown in the Beast Type column in the Animal Lords table) that has a challenge rating of 1/4 or lower. If you have the Pact of the Chain Pact Boon, this beast becomes your familiar.\n  Your patron companion is friendly to you and your companions, and you can speak with it as if you shared a language. It obeys your commands and, in combat, it shares your initiative and takes its turn immediately after yours. Your patron companion can move and use its reaction on its own, but, if you don't issue any commands to it, the only action it takes is the Dodge action. You can use a bonus action to direct it to take the Attack, Dash, Disengage, Help, Hide, or Search action or an action listed in its statistics. If you are incapacitated, the companion can take any action of its choice, not just Dodge.\n  If your companion dies, your patron sends a new one to you after 24 hours. If your patron companions die too often, your patron might be reluctant to send a new one or might reprimand you in other ways.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_animal-lords_primal-mastery",
+      "name": "Primal Mastery",
+      "desc": "At 10th level, you can use your bond to your patron to tap into the innate connection between all animals. At the end of each short or long rest, choose one of the following benefits. The benefit lasts until you finish a short or long rest. \n* **Cat Eyes.** You have darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 30 feet. \n* **Chameleonic.** You have advantage on Dexterity (Stealth) checks. \n* **Fangs.** You grow fangs. The fangs are a natural melee weapon, which you can use to make unarmed strikes. When you hit with your fangs, you can use Charisma instead of Strength for the attack, and your fangs deal piercing damage equal to 1d6 + your Charisma modifier, instead of the bludgeoning damage normal for an unarmed strike. \n* **Hold Breath.** You can hold your breath for 10 minutes. \n* **Keen Senses.** You have advantage on Wisdom (Perception) checks that rely on hearing or smell. \n* **Leap.** Your jump distance is doubled. \n* **Spry.** You have advantage on Dexterity (Acrobatics) checks. \n* **Swift.** Your speed increases by 10 feet. \n* **Thick Hide.** You gain a +1 bonus to your Armor Class. \n* **Webbed Limbs.** You have a swimming speed of 20 feet.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

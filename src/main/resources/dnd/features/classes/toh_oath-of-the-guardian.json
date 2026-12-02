@@ -1,0 +1,60 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_oath-of-the-guardian",
+  "features": [
+    {
+      "key": "sub_toh_oath-of-the-guardian_toh_oath_of_the_guardian_aura_of_awareness",
+      "name": "Aura of Awareness",
+      "description": "Starting at 7th level, allies around you are more alert and ready to act. You and friendly creatures within 10 feet of you have advantage on initiative rolls. In addition, you and any of your companions within 10 feet of you can't be surprised except when incapacitated. When you reach 18th level in this class, the range of this aura increases to 30 feet.",
+      "gainedAtLevel": 7,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-guardian_toh_oath_of_the_guardian_band_of_heroes",
+      "name": "Band of Heroes",
+      "description": "At 20th level, you can charge your allies with divine heroism. As an action, you can choose a number of creatures you can see equal to your proficiency bonus, which can include yourself. Each target gains the following benefits for 1 minute: \n* The target is cured of all disease and poison and can't be frightened or poisoned. \n* The target has advantage on Wisdom and Constitution saving throws. \n* The target gains temporary hit points equal to your level.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+      "gainedAtLevel": 20,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-guardian_toh_oath_of_the_guardian_channel_divinity",
+      "name": "Channel Divinity",
+      "description": "When you take this oath at 3rd level, you gain the following two Channel Divinity options. See the Sacred Oath class feature for how Channel Divinity works.\n\n***Inspired Leadership.*** You can use your Channel Divinity to inspire your allies with your faith. As an action, you can choose a number of creatures you can see within 30 feet of you equal to your Charisma modifier (minimum of one). For 1 minute, each target has advantage on Strength, Constitution, and Charisma saving throws.\n\n ***Turn the Wild.*** As an action, you can cause wild creatures to flee from your presence using your Channel Divinity. Each creature within 30 feet of you with an Intelligence score of 4 or less that can see or hear you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage.\n  A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can only use the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-guardian_toh_oath_of_the_guardian_hold_the_line",
+      "name": "Hold the Line",
+      "description": "At 15th level, you can turn an ally's success into an opportunity. When a friendly creature you can see within 20 feet of you is forced to make a saving throw, you can use your reaction to grant a bonus equal to your Charisma modifier (minimum of +1) to the target's saving throw. If the saving throw is successful, the target can make one weapon attack against the attacker as a reaction, provided the attacker is within the weapon's range.\n  You can use this feature a number of times equal to your Charisma modifier (minimum of once), and you regain all expended uses when you finish a long rest.",
+      "gainedAtLevel": 15,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-guardian_toh_oath_of_the_guardian_oath_spells",
+      "name": "Oath Spells",
+      "description": "You gain oath spells at the paladin levels listed in the Oath of the Guardian Spells table. See the Sacred Oath class feature for how oath spells work.\n\n**Oath of the Guardian Spells (table)**\n| Paladin Level  | Spells                                    | \n|----------------|-------------------------------------------| \n| 3rd            | *litany of sure hands*, *shield of faith* | \n| 5th            | *mantle of the brave*, *spiritual weapon* | \n| 9th            | *beacon of hope*, *invested champion*     | \n| 13th           | *banishment*, *inspiring speech*          | \n| 17th           | *creation*, *hallow*                      |",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_oath-of-the-guardian_toh_oath_of_the_guardian_tenets_of_the_guardian",
+      "name": "Tenets of the Guardian",
+      "description": "When you take this oath, you always do so with a particular group, town, region, or government in mind, pledging to protect them.\n\n***Encourage Prosperity.*** You must work hard to bring joy and prosperity to all around you.\n\n***Preserve Order.*** Order must be protected and preserved for all to enjoy. You must work to keep treasured people, objects, and communities safe.\n\n***Decisive Action.*** Threats to peaceful life are often nefarious and subtle. The actions you take to combat such threats should not be.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

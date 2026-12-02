@@ -1,0 +1,47 @@
+{
+  "key": "srd_human",
+  "name": "Human",
+  "desc": "It’s hard to make generalizations about humans, but your human character has these traits.",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [],
+  "documentKey": "srd-2014",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your ability scores each increase by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Speed",
+      "desc": "Your base walking speed is 30 feet.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Age",
+      "desc": "Humans reach adulthood in their late teens and live less than a century.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Alignment",
+      "desc": "Humans tend toward no particular alignment. The best and the worst are found among them.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Size",
+      "desc": "Humans vary widely in height and build, from barely 5 feet to well over 6 feet tall. Regardless of your position in that range, your size is Medium.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Languages",
+      "desc": "You can speak, read, and write Common and one extra language of your choice. Humans typically learn the languages of other peoples they deal with, including obscure dialects. They are fond of sprinkling their speech with words borrowed from other tongues: Orc curses, Elvish musical expressions, Dwarvish military phrases, and so on.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

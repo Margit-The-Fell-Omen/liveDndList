@@ -1,0 +1,35 @@
+{
+  "key": "srd_high-elf",
+  "name": "High Elf",
+  "desc": "As a high elf, you have a keen mind and a mastery of at least the basics of magic. In many fantasy gaming worlds, there are two kinds of high elves. One type is haughty and reclusive, believing themselves to be superior to non-elves and even other elves. The other type is more common and more friendly, and often encountered among humans and other races.",
+  "subspecies": true,
+  "parentRaceKey": "srd_elf",
+  "subracesOfThis": [],
+  "documentKey": "srd-2014",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Intelligence score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Elf Weapon Training",
+      "desc": "You have proficiency with the longsword, shortsword, shortbow, and longbow.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Cantrip",
+      "desc": "You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Extra Language",
+      "desc": "You can speak, read, and write one extra language of your choice.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

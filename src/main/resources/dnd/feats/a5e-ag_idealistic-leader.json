@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_idealistic-leader",
+  "name": "Idealistic Leader",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Any stronghold you have or buy that is of frugal quality is automatically upgraded to average quality at no additional cost.",
+    "You gain a new follower for every 50 staff you have in your stronghold, rather than every 100 staff.",
+    "When you fulfill your destiny, choose a number of followers equal to your proficiency bonus. Each is upgraded to their most expensive version."
+  ],
+  "documentKey": "a5e-ag"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_heraldic-training",
+  "name": "Heraldic Training",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency in your choice of one martial weapon, one rare weapon, or shields.",
+    "You gain two divine lessons of your choice from the herald class."
+  ],
+  "documentKey": "a5e-ag"
+}

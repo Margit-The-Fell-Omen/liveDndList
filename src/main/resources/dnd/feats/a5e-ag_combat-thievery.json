@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_combat-thievery",
+  "name": "Combat Thievery",
+  "desc": "You know how to trade blows for more than inflicting harm.",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency with the Deceptive Stance and Painful Pickpocket maneuvers, and do not have to spend exertion to activate them.",
+    "You gain an expertise die on Sleight of Hand checks."
+  ],
+  "documentKey": "a5e-ag"
+}

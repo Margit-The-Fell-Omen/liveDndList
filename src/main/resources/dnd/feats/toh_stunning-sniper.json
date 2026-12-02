@@ -1,0 +1,12 @@
+{
+  "key": "toh_stunning-sniper",
+  "name": "Stunning Sniper",
+  "desc": "You have mastered the use of ranged weapons to cripple your target from a distance.",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "When you score a critical hit on a ranged attack roll, you can stun the target until the start of your next turn instead of doubling the damage."
+  ],
+  "documentKey": "toh"
+}

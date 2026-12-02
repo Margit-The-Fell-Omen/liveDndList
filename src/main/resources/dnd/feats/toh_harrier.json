@@ -1,0 +1,13 @@
+{
+  "key": "toh_harrier",
+  "name": "Harrier",
+  "desc": "You have learned to maximize the strategic impact of your misty step. You appear in a flash and, while your foe is disoriented, attack with deadly precision. You gain the following benefits:",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Increase your Strength or Dexterity score by 1, to a maximum of 20.",
+    "When you use your Shadow Traveler trait or cast misty step, you have advantage on the next attack you make before the end of your turn."
+  ],
+  "documentKey": "toh"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "srd-2024_skilled",
+  "name": "Skilled",
+  "desc": "",
+  "type": "ORIGIN",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency in any combination of three skills or tools of your choice.",
+    "You can take this feat more than once."
+  ],
+  "documentKey": "srd-2024"
+}

@@ -1,0 +1,29 @@
+{
+  "key": "toh_malkin",
+  "name": "Malkin",
+  "desc": "It's often said curiosity killed the cat, and this applies with equal frequency to catfolk. As a malkin catfolk you are adept at finding clever solutions to escape difficult situations, even (or perhaps especially) situations of your own making. Your diminutive size also gives you an uncanny nimbleness that helps you avoid the worst consequences of your intense inquisitiveness. Most often found in densely populated regions, these catfolk are as curious about the comings and goings of other humanoids as they are about natural or magical phenomena and artifacts. While malkins are sometimes referred to as \"housecats\" by other humanoids and even by other catfolk, doing so in a malkin's hearing is a surefire way to get a face full of claws…",
+  "subspecies": true,
+  "parentRaceKey": "toh_catfolk",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Intelligence score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Curiously Clever",
+      "desc": "You have proficiency in the Investigation skill.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Charmed Curiosity",
+      "desc": "When you roll a 1 on the d20 for a Dexterity check or saving throw, you can reroll the die and must use the new roll.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

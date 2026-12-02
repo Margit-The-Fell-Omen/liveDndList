@@ -1,0 +1,80 @@
+{
+  "key": "open5e_school-of-illusions-and-phantasms",
+  "name": "School of Illusions and Phantasms",
+  "desc": "*Compare to the core book's School of Illusion*\n\nAn illusionist calls forth phantom images and sounds from the plane of shadow to deceive the minds of the unwary. They can create the appearance of an object where none is, and they can also hide real creatures and objects from sight. They can dazzle and disorient with flashes of color, or call forth a target’s deepest inner fears. Practitioners of illusions and phantasms are often some of the most creative wizards, as every time they call upon one of their signature spells, they can make a unique experience for the situation. This school is particularly popular among gnome wizards, who have a history of relying on illusory magic to keep themselves hidden and safe from larger foes.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_wizard",
+  "parentClassName": "Wizard",
+  "documentKey": "open5e",
+  "features": [
+    {
+      "key": "open5e_school-of-illusions-and-phantasms_enhanced-cantrip",
+      "name": "Enhanced Cantrip",
+      "desc": "At 2nd level, you gain one additional cantrip, either _minor illusion_ or, if you already knew this spell, then another that you choose. Your mastery of this spell is such that, when you cast it, you can create an illusory image and a sound with the same casting. When calculating your cantrips known per level, this spell does not count against your total.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_school-of-illusions-and-phantasms_expert-illusionist",
+      "name": "Expert Illusionist",
+      "desc": "Starting at 2nd level when you choose this school, you only need to spend half as much time and gold as normal in order to copy a spell into your spellbook if the spell is from the illusion school.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_school-of-illusions-and-phantasms_mutable-mirage",
+      "name": "Mutable Mirage",
+      "desc": "At 6th level, you can use your action to alter the illusion created by a spell you previously cast. You can only use this feature on spells with a duration of at least 1 minute, and you must be able to see the illusion when you alter it. You cannot change the illusion in a way not allowed by the initial casting of the spell.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_school-of-illusions-and-phantasms_phantasmagoria",
+      "name": "Phantasmagoria",
+      "desc": "Starting at 14th level, you can draw energy from the plane of shadow to give parts of your illusions a temporary physical essence. Any time after you cast an illusion spell of at least 1st level, while the spell is in effect, you can use a bonus action to apply this power to a single nonmagical, inanimate object within the illusion of the spell. For 1 minute, this object can be physically interacted with, but it can’t be used to deal damage.\n\nAs an example, you could create an illusory staircase and scale it, or create an illusory portcullis to bar a pursuer, but you could not dispatch an enemy by dropping an illusory boulder on them.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "open5e_school-of-illusions-and-phantasms_second-semblance",
+      "name": "Second Semblance",
+      "desc": "Starting at 10th level, if you are the target of an attack roll by another creature, you can substitute an illusion of yourself between you and your attacker. You use your reaction, causing the attack to miss you and hit the illusion, and your illusion vanishes afterwards. You can use this feature once per short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

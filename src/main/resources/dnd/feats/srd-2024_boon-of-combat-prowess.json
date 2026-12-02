@@ -1,0 +1,13 @@
+{
+  "key": "srd-2024_boon-of-combat-prowess",
+  "name": "Boon of Combat Prowess",
+  "desc": "You gain the following benefits.",
+  "type": null,
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Increase one ability score of your choice by 1, to a maximum of 30.",
+    "When you miss with an attack roll, you can hit instead. Once you use this benefit, you can't use it again until the start of your next turn."
+  ],
+  "documentKey": "srd-2024"
+}

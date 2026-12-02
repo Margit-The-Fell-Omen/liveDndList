@@ -1,0 +1,29 @@
+{
+  "key": "toh_morel",
+  "name": "Morel",
+  "desc": "Your specialty for your clan was acting as a scout and a wayfinder. Your abilities to avoid problems and locate new sources of food for your clan was instrumental in their survival, and your interactions with other clans helped keep your people alive and well.",
+  "subspecies": true,
+  "parentRaceKey": "toh_mushroomfolk",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Dexterity score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Adaptable Camouflage",
+      "desc": "If you spend at least 1 minute in an environment with ample naturally occurring plants or fungi, such as a grassland, a forest, or an underground fungal cavern, you can adjust your natural coloration to blend in with the local plant life. If you do so, you have advantage on Dexterity (Stealth) checks for the next 24 hours while in that environment.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Clan Scout",
+      "desc": "You have proficiency in the Stealth skill.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

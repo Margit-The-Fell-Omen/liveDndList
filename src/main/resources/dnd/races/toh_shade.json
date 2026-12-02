@@ -1,0 +1,10 @@
+{
+  "key": "toh_shade",
+  "name": "Shade",
+  "desc": "Your shade character has a number of traits that arise from being a shade as well as a few drawn from life.",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": []
+}

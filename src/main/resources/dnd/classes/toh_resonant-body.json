@@ -1,0 +1,80 @@
+{
+  "key": "toh_resonant-body",
+  "name": "Resonant Body",
+  "desc": "You are a conduit for the power that exists in sounds and vibrations, your body a living tuning fork capable of emitting, focusing, muting, and transmuting sound and sonic forms of magic. Perhaps you endured overexposure to transmutation magic, arcane thunder, or the ear-splitting cries of an androsphinx, bukavac (see *Tome of Beasts*), or avalanche screamer (see *Tome of Beasts 2*). Maybe you can trace your lineage to an ancestor who spent an extended period on a plane dominated by elemental lightning and thunder or by unceasing screams of madness; you yourself may have been born on such a cacophonous plane. Alternately, you or a forebear may have suffered prolonged exposure to the deafening thunderclaps of a bronze dragon's lair. Or you may even have been experimented on by aboleths or other maniacal spellcasters, escaping before the transformation was complete.…\n\nWhatever its source, resonant magic infuses your very existence, causing you to manifest one or more unusual characteristics. At your option, you can create a quirk or roll a d6 and consult the Resonant Body Quirks table to determine a quirk for your character.\n\n**Resonant Body Quirks (table)**\n\n| d6  | Quirk  |\r\n|---|---------|\r\n| 1 | You emit a faint hum, audible to any creature within 5 feet of you. |\r\n| 2 | In response to natural or magical thunder, your body flickers into brief transparency with the sound of each thunderclap |\r\n| 3 | Beasts with the Keen Hearing trait initially respond aggressively when you come within 30 feet of them. |\r\n| 4 | If you hold a delicate, nonmagical glass object such as a crystal wine glass for longer than one round, the object shatters. |\r\n| 5 | Every time you speak, your voice randomly changes in pitch, tone, and/or resonance, so that you never sound quite the same. |\r\n| 6 | When another living creature touches you, you emit a brief, faint tone like a chime, the volume of which increases with the force of the touch. |",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_sorcerer",
+  "parentClassName": "Sorcerer",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_resonant-body_resounding-spellcasting",
+      "name": "Resounding Spellcasting",
+      "desc": "Beginning when you reach 18th level, any of your cantrips that deal thunder damage affect even those creatures that avoid the brunt of the effect. When a creature succeeds on a saving throw against a cantrip that deals thunder damage, the creature takes half the cantrip's damage but suffers no additional effect from the cantrip.\n  Moreover, you can increase the power of some of your spells. When you cast a sorcerer spell of 1st through 5th level that deals thunder damage, you can cause the spell to maximize its damage dice. Once you use this feature, you shouldn't use it again until you finish a long rest. Each time you use it again, you take 2d12 force damage for each level of the spell you cast. This force damage ignores any resistance or immunity to force damage you might have.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 18,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_resonant-body_reverberating-quintessence",
+      "name": "Reverberating Quintessence",
+      "desc": "At 1st level, you harbor sonic vibrations within you. You are immune to the deafened condition, and you have tremorsense out to a range of 10 feet. In addition, you have advantage on saving throws against effects that deal thunder damage.\n  When you reach 3rd level in this class, you have resistance to thunder damage, and at 6th level, your tremorsense extends to 20 feet.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_resonant-body_signature-sound",
+      "name": "Signature Sound",
+      "desc": "Starting at 1st level, you can cast the *alarm* spell (audible option only) once without expending a spell slot or requiring material components. Once you cast *alarm* in this way, you can't do so again until you finish a long rest.\nWhen you reach 3rd level in this class, you can expend 3 sorcery points to cast the *shatter* or *silence* spell without expending a spell slot or requiring material components.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_resonant-body_sonic-savant",
+      "name": "Sonic Savant",
+      "desc": "Beginning at 6th level, whenever you use a Metamagic option on a spell that deals thunder damage, deafens creatures, or silences or magnifies sounds, you expend only a fraction of your effort to do so. With these sorts of spells, Metamagic options that normally cost only 1 sorcery point instead cost 0 sorcery points; all other Metamagic options cost half the normal number of sorcery points (rounded up).\n  You can use your Sonic Savant feature to reduce the cost of a number of Metamagic options equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_resonant-body_sound-and-fury",
+      "name": "Sound and Fury",
+      "desc": "At 14th level, your resistance to thunder damage becomes immunity. In addition, when you cast a spell that deals damage, you can change the damage type to thunder. If the spell also imposes a condition on a creature damaged by the spell, you can choose to impose the deafened condition instead. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

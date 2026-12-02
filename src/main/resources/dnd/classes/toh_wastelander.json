@@ -1,0 +1,80 @@
+{
+  "key": "toh_wastelander",
+  "name": "Wastelander",
+  "desc": "Eldritch power and residual magical energy left over from a horrific arcane war is drawn to you as a lodestone is drawn to iron. Perhaps this attraction is due to a pact one of your ancestors made with an ancient eldritch horror. Perhaps it is an unfortunate twist of circumstance. Regardless, your physiology is in a constant state of transformation as a result of your condition. Some sorcerers who arise from magical wastelands embrace their body's modifications, others take to adventuring to find a cure for what they see as their affliction, while others still seek to make a mark on the world before oblivion claims them.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_sorcerer",
+  "parentClassName": "Sorcerer",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_wastelander_aberrant-physiology",
+      "name": "Aberrant Physiology",
+      "desc": "Starting at 1st level, when a creature scores a critical hit on you, you can use your reaction to shift the positions of your vital organs and turn the critical hit into a normal hit. Any effects triggered by critical hit are canceled.\n  You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wastelander_absorb-arcana",
+      "name": "Absorb Arcana",
+      "desc": "Starting at 14th level, when you succeed on a saving throw against a spell that would deal damage to you, you can use your reaction and spend a number of sorcery points equal to the spell's level to reduce the damage to 0.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wastelander_advanced-transformation",
+      "name": "Advanced Transformation",
+      "desc": "At 6th level, your increase in power also increases the concentration of raw magical energy in your blood, further altering your body. The alteration you chose from your Alien Alteration feature evolves as described below. Alternatively, you can choose a second option from the Alien Alteration feature instead of evolving the alteration you chose.\n\n***Caustic Tentacle (Grasping Tentacle).*** Your tentacle excretes acidic mucus. You can use a bonus action to suppress the mucus until the start of your next turn. While the tentacle excretes acidic mucus, it deals an extra 2d6 acid damage to any target it hits. A creature that is grappled by your tentacle at the start of your turn takes the extra acid damage when it takes the bludgeoning damage.\n\n***Cognitive Split (Binary Mind).*** Your cranium expands even further as your brain swells in size. When you use your action to cast a spell, you can use a bonus action to make one melee or ranged weapon attack against a target in range.\n\n***Fell Sprinter (Digitigrade Legs).*** Your legs elongate and your body sheds some of its weight to allow you to reach greater speeds. You can take the Dash or Disengage action as a bonus action on each of your turns. When you Dash, the extra movement you gain is double your speed instead of equal to your speed.\n\n***Third Arm (Prehensile Tail).*** Your tail extends to a length of 15 feet and the end splits into five fingerlike appendages. You can do anything with your tail you could do with a hand, such as wield a weapon. In addition, you can use your tail to drink a potion as a bonus action.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wastelander_alien-alteration",
+      "name": "Alien Alteration",
+      "desc": "At 1st level, the influence of raw magical energy in your bloodline remodeled your form. You choose one of the following features as the alteration from your ancestry.\n\n***Binary Mind.*** Your cranium is larger than most creatures of your type and houses your enlarged brain, which is partitioned in a manner that allows you to work on simultaneous tasks. You can use the Search action or make an Intelligence or Wisdom check as a bonus action on your turn.\n\n***Digitigrade Legs.*** Your legs are similar to the rear legs of a wolf or horse. Your movement speed increases by 10 feet, and you can stand up from prone by spending 5 feet of movement rather than half your speed.\n\n***Grasping Tentacle.*** You can use an action to transform one of your arms into a grotesque tentacle. The tentacle is a natural melee weapon with the reach property, which you can use to make unarmed strikes. When you hit with it, you can use Charisma instead of Strength for the attack, and the tentacle deals bludgeoning damage equal to 1d6 + your Charisma modifier. At the start of your turn, if you are grappling a creature with the tentacle, you can deal 1d6 bludgeoning damage to it. You don't have fine motor control over your tentacle, and you can't wield weapons or shields or do anything that requires manual precision, such as using tools or magic items or performing the somatic components of spells. You can revert your tentacle back into an arm as a bonus action.\n\n***Prehensile Tail.*** You have a prehensile tail, which allows you to take the Use an Object action as a bonus action on your turn. Your tail can't wield weapons or shields, but it is capable of some manual precision, allowing you to use your tail to hold material components or perform the somatic components of spells. In addition, you can interact with up to two objects for free during your movement and action, provided you use your tail to interact with one of the objects.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_wastelander_spontaneous-transformation",
+      "name": "Spontaneous Transformation",
+      "desc": "At 18th level, your body becomes more mutable. You can use a bonus action to gain a second option from the Alien Alteration feature and its evolved form from the Advanced Transformation feature for 1 minute. Once you use this feature, you can't use it again until you finish a short or long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 18,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

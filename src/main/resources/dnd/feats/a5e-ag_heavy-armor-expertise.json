@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_heavy-armor-expertise",
+  "name": "Heavy Armor Expertise",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Your Strength score increases by 1, to a maximum of 20.",
+    "While wearing heavy armor, you reduce all bludgeoning, piercing, and slashing damage from nonmagical weapons by 3."
+  ],
+  "documentKey": "a5e-ag"
+}

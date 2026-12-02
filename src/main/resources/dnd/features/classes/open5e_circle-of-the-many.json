@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "open5e_circle-of-the-many",
+  "features": [
+    {
+      "key": "sub_open5e_circle-of-the-many_open5e_circle_of_the_many_multitude_of_faces",
+      "name": "Multitude of Faces",
+      "description": "Starting at 14th level, your skinchanging powers have become so potent that you can constantly change your appearance. You gain the at will ability to cast the spell *alter self*.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_circle-of-the-many_open5e_circle_of_the_many_natures_talon",
+      "name": "Nature’s Talon",
+      "description": "Beginning at 6th level, when you are in beast shape, your attacks are considered magical for determining a target’s immunity or resistance to them.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_circle-of-the-many_open5e_circle_of_the_many_resilient_transformation",
+      "name": "Resilient Transformation",
+      "description": "When you choose this circle at 2nd level, you gain more control over your Wild Shape ability and can use it more effectively in combat. On your turn, you can use the Wild Shape ability as a bonus action instead of as an action. While you are in beast form, you can also expend a spell slot as a bonus action in order to heal the beast shape’s hit points. You can heal 1d8 hit points for each level of the spell slot that you expended in this way.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_circle-of-the-many_open5e_circle_of_the_many_shape_of_the_elements",
+      "name": "Shape of the Elements",
+      "description": "By 10th level, when you use your Wild Shape ability, you may expend an additional use. When you do so, instead of transforming into a beast, you may transform into a CR 5 elemental: choose air, earth, fire, or water.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    },
+    {
+      "key": "sub_open5e_circle-of-the-many_open5e_circle_of_the_many_strengthened_transformation",
+      "name": "Strengthened Transformation",
+      "description": "Your circle also allows you to transform into more powerful beast forms than other druids. At 2nd level, you can choose a beast with a challenge rating up to 1 when you use your Wild Shape ability, but you must follow the other level limitations for the movement speeds of your beast form. At 3rd level and thereafter, you can choose beasts with a challenge rating of up to one third of your druid level, rounding down.\n\n**Beast Shapes for Circle of the Many (table)**\n\n| Level | Max. CR | Limitations | Example |\r\n|---------|-------------|----------------|--------------|\r\n| 2nd    | 1            | No flying or swimming speed | Brown bear |\r\n| 4th     | 1            | No flying speed | Giant octopus |\r\n| 6th     | 2            | No flying speed | Rhinoceros |\r\n| 8th     | 2            | —               | Giant vampire bat |\r\n| 9th     | 3            | —               | Killer whale |\r\n| 12th   | 4            | —               | Elephant |\r\n| 15th   | 5            | —               | Giant crocodile |\r\n| 18th   | 6            | —               | Mammoth |",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "open5e"
+    }
+  ]
+}

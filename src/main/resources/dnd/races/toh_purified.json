@@ -1,0 +1,29 @@
+{
+  "key": "toh_purified",
+  "name": "Purified",
+  "desc": "You were born into the caste that produces the leaders and planners, the priests and wizards, the generals and officers of drow society. Your people, it is believed, were tested by the beneficent powers you worship, and you passed those tests to become something more. Your innate magic proves your superiority over your fellows.",
+  "subspecies": true,
+  "parentRaceKey": "toh_drow",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Charisma score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Innate Spellcasting",
+      "desc": "You know the poison spray cantrip. When you reach 3rd level, you can cast suggestion once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the tongues spell once and regain the ability to do so when you finish a long rest. Intelligence is your spellcasting ability for these spells.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Born Leader",
+      "desc": "You gain proficiency with two of the following skills of your choice: History, Insight, Performance, and Persuasion.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

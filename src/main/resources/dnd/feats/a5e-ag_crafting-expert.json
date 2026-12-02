@@ -1,0 +1,15 @@
+{
+  "key": "a5e-ag_crafting-expert",
+  "name": "Crafting Expert",
+  "desc": "You have devoted time to studying and practicing the art of crafting, gaining the following benefits:",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Choose one of the following types of crafted item: armor, engineered items, potions, rings and rods, staves and wands, weapons, wondrous items.\r\n\r\nThis feat can be selected multiple times, choosing a different type of crafted item each time.",
+    "You gain advantage on checks made to craft, maintain, and repair that type of item.",
+    "You gain an expertise die on checks made to craft, maintain, and repair items.",
+    "You gain proficiency with two tools of your choice."
+  ],
+  "documentKey": "a5e-ag"
+}

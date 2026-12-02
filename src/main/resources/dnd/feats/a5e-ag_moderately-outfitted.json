@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_moderately-outfitted",
+  "name": "Moderately Outfitted",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Your Strength or Dexterity score increases by 1, to a maximum of 20.",
+    "You gain proficiency with medium armor and shields."
+  ],
+  "documentKey": "a5e-ag"
+}

@@ -2,7 +2,7 @@ package dev.ushki.livedndlist.enums;
 
 public enum AnnotationSource {
   NONE,
-  OPEN5E_SYNC,
+  CATALOG,
   MANUAL,
   FILE_LOADER
 }

@@ -1,0 +1,1004 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "a5e_marshal",
+  "features": [
+    {
+      "key": "cls_a5e_marshal_starting",
+      "name": "Marshal Starting Proficiencies",
+      "description": "**Armor:** Light armor, medium armor, heavy armor, shields\n**Weapons:** Simple weapons, martial weapons\n**Saving Throws:** Wisdom, Charisma\n**Skills:** Choose two from Athletics, History, Insight, Intimidation, Medicine, Perception, and Persuasion",
+      "gainedAtLevel": 1,
+      "displayOrder": 0,
+      "effects": [
+        {
+          "type": "SET_HIT_DIE",
+          "payload": {
+            "die": "d10"
+          },
+          "displayOrder": 0
+        },
+        {
+          "type": "GRANT_ARMOR_PROFICIENCY",
+          "payload": {
+            "category": "LIGHT"
+          },
+          "displayOrder": 1
+        },
+        {
+          "type": "GRANT_ARMOR_PROFICIENCY",
+          "payload": {
+            "category": "MEDIUM"
+          },
+          "displayOrder": 2
+        },
+        {
+          "type": "GRANT_ARMOR_PROFICIENCY",
+          "payload": {
+            "category": "HEAVY"
+          },
+          "displayOrder": 3
+        },
+        {
+          "type": "GRANT_ARMOR_PROFICIENCY",
+          "payload": {
+            "category": "SHIELD"
+          },
+          "displayOrder": 4
+        },
+        {
+          "type": "GRANT_WEAPON_PROFICIENCY",
+          "payload": {
+            "scope": "CATEGORY",
+            "category": "SIMPLE"
+          },
+          "displayOrder": 5
+        },
+        {
+          "type": "GRANT_WEAPON_PROFICIENCY",
+          "payload": {
+            "scope": "CATEGORY",
+            "category": "MARTIAL"
+          },
+          "displayOrder": 6
+        },
+        {
+          "type": "GRANT_SAVING_THROW_PROFICIENCY",
+          "payload": {
+            "ability": "WIS"
+          },
+          "displayOrder": 7
+        },
+        {
+          "type": "GRANT_SAVING_THROW_PROFICIENCY",
+          "payload": {
+            "ability": "CHA"
+          },
+          "displayOrder": 8
+        },
+        {
+          "type": "GRANT_SKILL_PROFICIENCY",
+          "payload": {},
+          "choiceKey": "marshal_skill_1",
+          "displayOrder": 9
+        },
+        {
+          "type": "GRANT_SKILL_PROFICIENCY",
+          "payload": {},
+          "choiceKey": "marshal_skill_2",
+          "displayOrder": 10
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_skill_1",
+          "name": "First Skill",
+          "description": "Choose from Athletics, History, Insight, Intimidation, Medicine, Perception, or Persuasion.",
+          "chooseCount": 1,
+          "optionsSource": "SKILL_LIST",
+          "optionsFilter": {
+            "fromList": [
+              "ATHLETICS",
+              "HISTORY",
+              "INSIGHT",
+              "INTIMIDATION",
+              "MEDICINE",
+              "PERCEPTION",
+              "PERSUASION"
+            ]
+          }
+        },
+        {
+          "choiceKey": "marshal_skill_2",
+          "name": "Second Skill",
+          "description": "Choose another.",
+          "chooseCount": 1,
+          "optionsSource": "SKILL_LIST",
+          "optionsFilter": {
+            "fromList": [
+              "ATHLETICS",
+              "HISTORY",
+              "INSIGHT",
+              "INTIMIDATION",
+              "MEDICINE",
+              "PERCEPTION",
+              "PERSUASION"
+            ],
+            "excludeChosen": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_commanding-presence",
+      "name": "Commanding Presence",
+      "description": "Starting at 1st level, you have a Commanding Presence that extends from you in a 10-foot radius.\n\nWhen you take the Attack action, you can forgo making one attack to allow a creature within range to make an attack instead using its reaction (cast a cantrip or make one weapon attack).\n\nRadius scales: 10 ft (L1), 20 ft (L5), 30 ft (L10), 45 ft (L15), 60 ft (L20).",
+      "gainedAtLevel": 1,
+      "displayOrder": 1,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_rallying-surge",
+      "name": "Rallying Surge",
+      "description": "Also at 1st level, you can use a bonus action to choose a creature within 30 feet. If the target can hear or see you, it regains hit points equal to 1d8 + your marshal level. Once per long rest.\n\nAt 3rd level, you can target two creatures simultaneously. At 7th level, regain use after a short or long rest.",
+      "gainedAtLevel": 1,
+      "displayOrder": 2,
+      "effects": [
+        {
+          "type": "GRANT_RESOURCE",
+          "payload": {
+            "resourceKey": "rallying_surge",
+            "displayName": "Rallying Surge",
+            "usesFormula": {
+              "base": 1
+            },
+            "refresh": "LONG"
+          }
+        },
+        {
+          "type": "GRANT_BONUS_ACTION",
+          "payload": {
+            "name": "Rallying Surge",
+            "description": "Heal one creature (two at L3) within 30 ft for 1d8 + marshal level HP. Short rest recovery at L7.",
+            "resourceKey": "rallying_surge"
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_combat-maneuvers",
+      "name": "Combat Maneuvers",
+      "description": "At 2nd level, you gain the ability to use combat maneuvers. You gain proficiency in two combat traditions and learn two maneuvers.\n\nExertion pool = twice your proficiency bonus, regained on any rest. Maneuvers Known and Maneuver Degree scale per the Marshal table.\n\nYou can replace one known maneuver whenever you learn a new one.",
+      "gainedAtLevel": 2,
+      "displayOrder": 3,
+      "effects": [
+        {
+          "type": "GRANT_RESOURCE",
+          "payload": {
+            "resourceKey": "exertion_pool",
+            "displayName": "Exertion Pool",
+            "usesFormula": {
+              "base": 4
+            },
+            "refresh": "SHORT"
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_lessons-of-war",
+      "name": "Lessons of War",
+      "description": "Also at 2nd level, you learn a lesson of war of your choice. Options include: Exacting, Keep Walking, Lay of the Land, Rewarding Repute, Soldier Kitting, Team Tactics, Teamwork.\n\nLessons Known scale per the Marshal table. At L6, you can instead choose fighter soldiering knacks.",
+      "gainedAtLevel": 2,
+      "displayOrder": 4,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_marshal-archetype",
+      "name": "Marshal Archetype",
+      "description": "At 3rd level, you choose an archetype that focuses on the military stratagems you devise. Your choice grants you features at 3rd level and again at 7th, 11th, 15th, and 18th level.",
+      "gainedAtLevel": 3,
+      "displayOrder": 5,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_mark-foe",
+      "name": "Mark Foe",
+      "description": "Also at 3rd level, you can use a bonus action to choose a creature you can see within 30 feet. Until the start of your next turn, creatures able to hear or see you gain an expertise die on attacks made against that creature.",
+      "gainedAtLevel": 3,
+      "displayOrder": 6,
+      "effects": [
+        {
+          "type": "GRANT_BONUS_ACTION",
+          "payload": {
+            "name": "Mark Foe",
+            "description": "Choose a creature within 30 ft. Allies who can hear/see you gain an expertise die on attacks against it until your next turn."
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_ability-score-improvement-4",
+      "name": "Ability Score Improvement (Level 4)",
+      "description": "You can increase one ability score by 2 or two ability scores by 1, to a maximum of 20.",
+      "gainedAtLevel": 4,
+      "displayOrder": 7,
+      "effects": [
+        {
+          "type": "GRANT_ABILITY_SCORE_IMPROVEMENT",
+          "payload": {
+            "choiceKey": "marshal_asi_l4"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_asi_l4",
+          "name": "ASI",
+          "description": "+2 to one or +1 to two (max 20).",
+          "chooseCount": 1,
+          "optionsSource": "ABILITY_LIST",
+          "optionsFilter": {
+            "distributions": [
+              "2",
+              "1_1"
+            ],
+            "cap": 20
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_combat-directives",
+      "name": "Combat Directives",
+      "description": "Starting at 5th level, you learn one Sanguine Knot combat maneuver (doesn't count against maneuvers known). When a creature makes an attack via your Commanding Presence, it can simultaneously use one Sanguine Knot maneuver you know (free if it has no exertion points, but can't benefit again until a rest).",
+      "gainedAtLevel": 5,
+      "displayOrder": 8,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_extra-attack",
+      "name": "Extra Attack",
+      "description": "Starting at 5th level, you can attack twice instead of once when you take the Attack action. At 11th level, you can attack three times.",
+      "gainedAtLevel": 5,
+      "displayOrder": 9,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_followers",
+      "name": "Followers",
+      "description": "At 5th level, you gain one inexperienced follower. At 10th, 15th, and 20th level, you gain an additional follower or one becomes more experienced. If a follower dies, a replacement arrives after 1 month.",
+      "gainedAtLevel": 5,
+      "displayOrder": 10,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_call-to-arms",
+      "name": "Call to Arms",
+      "description": "Beginning at 6th level, when you roll initiative, you and each creature you choose within your Commanding Presence gains an expertise die to their initiative roll. Additionally, you can switch your initiative result with an ally's.",
+      "gainedAtLevel": 6,
+      "displayOrder": 11,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_marshal-renown",
+      "name": "Marshal Renown",
+      "description": "At 6th level, you add half your proficiency bonus to your Prestige rating. Choose one:\n\n**Famous.** Local authority figures seek you out when you arrive.\n**Infamous.** Commoners hurry away or tell you what you want to know. Expertise die on Intimidation checks.\n**Maverick.** The local watch keeps an eye on you. Heads of illegal organizations may introduce themselves.",
+      "gainedAtLevel": 6,
+      "displayOrder": 12,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "marshal_renown"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_renown",
+          "name": "Marshal Renown",
+          "description": "Choose Famous, Infamous, or Maverick.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "FAMOUS",
+              "INFAMOUS",
+              "MAVERICK"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_versatile-exploration",
+      "name": "Versatile Exploration",
+      "description": "Also at 6th level, whenever you learn a new lesson of war or replace an existing one, you can instead choose from fighter soldiering knacks.",
+      "gainedAtLevel": 6,
+      "displayOrder": 13,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_ability-score-improvement-8",
+      "name": "Ability Score Improvement (Level 8)",
+      "description": "You can increase one ability score by 2 or two ability scores by 1, to a maximum of 20.",
+      "gainedAtLevel": 8,
+      "displayOrder": 14,
+      "effects": [
+        {
+          "type": "GRANT_ABILITY_SCORE_IMPROVEMENT",
+          "payload": {
+            "choiceKey": "marshal_asi_l8"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_asi_l8",
+          "name": "ASI",
+          "description": "+2 to one or +1 to two (max 20).",
+          "chooseCount": 1,
+          "optionsSource": "ABILITY_LIST",
+          "optionsFilter": {
+            "distributions": [
+              "2",
+              "1_1"
+            ],
+            "cap": 20
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_spur-ally",
+      "name": "Spur Ally",
+      "description": "Beginning at 9th level, once per long rest, when a creature you can see that can hear or see you fails an ability check or saving throw, you can use your reaction to allow them to reroll. At 13th level, regain on short or long rest.",
+      "gainedAtLevel": 9,
+      "displayOrder": 15,
+      "effects": [
+        {
+          "type": "GRANT_RESOURCE",
+          "payload": {
+            "resourceKey": "spur_ally",
+            "displayName": "Spur Ally",
+            "usesFormula": {
+              "base": 1
+            },
+            "refresh": "LONG"
+          }
+        },
+        {
+          "type": "GRANT_REACTION",
+          "payload": {
+            "name": "Spur Ally",
+            "description": "Allow an ally who can hear/see you to reroll a failed ability check or saving throw.",
+            "resourceKey": "spur_ally"
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_expanded-directives",
+      "name": "Expanded Directives",
+      "description": "Starting at 10th level, choose one tradition you know combat maneuvers from. You can use Combat Directives to grant uses of maneuvers from that tradition. At 15th level, choose a second tradition.",
+      "gainedAtLevel": 10,
+      "displayOrder": 16,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_rouse-the-troops",
+      "name": "Rouse the Troops",
+      "description": "Also at 10th level, you can spend 1 minute speaking words of encouragement. Each creature of your choice that can hear or understand you can spend any number of Hit Dice to regain HP without finishing a short rest, and if they spend at least one Hit Die they can remove one level of fatigue or strife (once per long rest).",
+      "gainedAtLevel": 10,
+      "displayOrder": 17,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_ability-score-improvement-12",
+      "name": "Ability Score Improvement (Level 12)",
+      "description": "You can increase one ability score by 2 or two ability scores by 1, to a maximum of 20.",
+      "gainedAtLevel": 12,
+      "displayOrder": 18,
+      "effects": [
+        {
+          "type": "GRANT_ABILITY_SCORE_IMPROVEMENT",
+          "payload": {
+            "choiceKey": "marshal_asi_l12"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_asi_l12",
+          "name": "ASI",
+          "description": "+2 to one or +1 to two (max 20).",
+          "chooseCount": 1,
+          "optionsSource": "ABILITY_LIST",
+          "optionsFilter": {
+            "distributions": [
+              "2",
+              "1_1"
+            ],
+            "cap": 20
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_commanding-demeanor",
+      "name": "Commanding Demeanor",
+      "description": "Starting at 12th level, choose one:\n\n**Calm.** Nonverbal intimidation vs NPCs with CR < your level. Expertise die on Insight checks.\n**Resolute.** Expertise die on next INT/WIS/CHA check against a creature after you fail one.\n**Responsive.** Interject in NPC conversations seamlessly. Expertise die on Persuasion checks.",
+      "gainedAtLevel": 12,
+      "displayOrder": 19,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "marshal_demeanor"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_demeanor",
+          "name": "Commanding Demeanor",
+          "description": "Choose Calm, Resolute, or Responsive.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "CALM",
+              "RESOLUTE",
+              "RESPONSIVE"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_dauntless",
+      "name": "Dauntless",
+      "description": "Starting at 13th level, you and creatures you choose have advantage on saving throws against the charmed or frightened conditions while within your Commanding Presence.",
+      "gainedAtLevel": 13,
+      "displayOrder": 20,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_stronghold",
+      "name": "Stronghold",
+      "description": "At 13th level, you gain an average, grade 4 stronghold (castle, house, or training hall). Unlike normal strongholds, you can't sell this stronghold. Upgraded to grade 5 at L16 and grade 6 at L20.",
+      "gainedAtLevel": 13,
+      "displayOrder": 21,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_advantageous-action",
+      "name": "Advantageous Action",
+      "description": "Starting at 14th level, you can use the Help action as a bonus action. When you take the Help action, choose one:\n\n- One frightened creature within 30 ft is no longer frightened\n- One creature within 5 ft gains temporary HP equal to CHA mod (min 1)\n- Touch a living creature at 0 HP; it regains 1 HP",
+      "gainedAtLevel": 14,
+      "displayOrder": 22,
+      "effects": [
+        {
+          "type": "GRANT_BONUS_ACTION",
+          "payload": {
+            "name": "Advantageous Action (Help)",
+            "description": "Use Help as a bonus action. Additionally choose: remove frightened from ally (30 ft), grant temp HP to ally (5 ft), or stabilize at 0 HP (touch)."
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_ability-score-improvement-16",
+      "name": "Ability Score Improvement (Level 16)",
+      "description": "You can increase one ability score by 2 or two ability scores by 1, to a maximum of 20.",
+      "gainedAtLevel": 16,
+      "displayOrder": 23,
+      "effects": [
+        {
+          "type": "GRANT_ABILITY_SCORE_IMPROVEMENT",
+          "payload": {
+            "choiceKey": "marshal_asi_l16"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_asi_l16",
+          "name": "ASI",
+          "description": "+2 to one or +1 to two (max 20).",
+          "chooseCount": 1,
+          "optionsSource": "ABILITY_LIST",
+          "optionsFilter": {
+            "distributions": [
+              "2",
+              "1_1"
+            ],
+            "cap": 20
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_critical-weakness",
+      "name": "Critical Weakness",
+      "description": "Beginning at 17th level, once per rest, you can use a bonus action to choose one creature you can see within 60 feet and expose a flaw in its defenses. Until the end of your next turn, any creature that can hear or see you has advantage on attack rolls against it, and their attacks and spells deal an extra 6 damage to it.",
+      "gainedAtLevel": 17,
+      "displayOrder": 24,
+      "effects": [
+        {
+          "type": "GRANT_RESOURCE",
+          "payload": {
+            "resourceKey": "critical_weakness",
+            "displayName": "Critical Weakness",
+            "usesFormula": {
+              "base": 1
+            },
+            "refresh": "SHORT"
+          }
+        },
+        {
+          "type": "GRANT_BONUS_ACTION",
+          "payload": {
+            "name": "Critical Weakness",
+            "description": "Choose one creature within 60 ft. Until end of your next turn, allies gain advantage on attacks vs it and deal +6 damage.",
+            "resourceKey": "critical_weakness"
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_impressive-reputation",
+      "name": "Impressive Reputation",
+      "description": "Starting at 18th level, choose one:\n\n**Hero.** Nobles and royalty treat you as an equal, granting free food, lodging, and a place in their court.\n**Iconoclast.** 1d4+1 bards/scholars/sages seek you out in settlements to hear your exploits and share information.\n**Slaughterer.** Bandit captains, crimelords, and fiends know your prowess and offer alliances.",
+      "gainedAtLevel": 18,
+      "displayOrder": 25,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "marshal_reputation"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_reputation",
+          "name": "Impressive Reputation",
+          "description": "Choose Hero, Iconoclast, or Slaughterer.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "HERO",
+              "ICONOCLAST",
+              "SLAUGHTERER"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_ability-score-improvement-19",
+      "name": "Ability Score Improvement (Level 19)",
+      "description": "You can increase one ability score by 2 or two ability scores by 1, to a maximum of 20.",
+      "gainedAtLevel": 19,
+      "displayOrder": 26,
+      "effects": [
+        {
+          "type": "GRANT_ABILITY_SCORE_IMPROVEMENT",
+          "payload": {
+            "choiceKey": "marshal_asi_l19"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_asi_l19",
+          "name": "ASI",
+          "description": "+2 to one or +1 to two (max 20).",
+          "chooseCount": 1,
+          "optionsSource": "ABILITY_LIST",
+          "optionsFilter": {
+            "distributions": [
+              "2",
+              "1_1"
+            ],
+            "cap": 20
+          }
+        }
+      ]
+    },
+    {
+      "key": "a5e_marshal_legendary-commander",
+      "name": "Legendary Commander",
+      "description": "At 20th level, creatures within your Commanding Presence add your Charisma modifier (min 1) to saving throws. Additionally, choose one:\n\n**Commander's Expertise.** Creatures using your Commanding Presence gain an expertise die on attacks/maneuvers.\n**Feedback Loop.** When a creature using your Commanding Presence hits, you gain a reaction (use before next turn).\n**Rapid Deployment.** After initiative is rolled, your Speed and chosen allies' Speed increases by 20 ft until combat ends.",
+      "gainedAtLevel": 20,
+      "displayOrder": 27,
+      "effects": [
+        {
+          "type": "NARRATIVE_ONLY",
+          "payload": {},
+          "choiceKey": "marshal_legendary"
+        }
+      ],
+      "choices": [
+        {
+          "choiceKey": "marshal_legendary",
+          "name": "Legendary Commander",
+          "description": "Choose Commander's Expertise, Feedback Loop, or Rapid Deployment.",
+          "chooseCount": 1,
+          "optionsSource": "INLINE",
+          "optionsFilter": {
+            "options": [
+              "COMMANDERS_EXPERTISE",
+              "FEEDBACK_LOOP",
+              "RAPID_DEPLOYMENT"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_proficiency_bonus",
+      "name": "Proficiency Bonus",
+      "description": "",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_commanding_presence_range",
+      "name": "Commanding Presence",
+      "description": "",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_follower_count",
+      "name": "Followers",
+      "description": "",
+      "gainedAtLevel": 5,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_maneuvers_known",
+      "name": "Maneuvers Known",
+      "description": "",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_maneuver_degree",
+      "name": "Maneuver Degree",
+      "description": "",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_lessons_known",
+      "name": "Lessons Known",
+      "description": "",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_ability_score_improvement",
+      "name": "Ability Score Improvement",
+      "description": "At 4th, 8th, 12th, 16th, and 19th level, you can increase one ability score by 2 or two ability scores by 1, to a maximum of 20.",
+      "gainedAtLevel": 4,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_proficiencies",
+      "name": "Proficiencies",
+      "description": "**Armor:** Light armor, medium armor, heavy armor, shields\n**Weapons:** Simple weapons, martial weapons\n**Tools:** None\n**Saving Throws:** Wisdom, Charisma\n**Skills:** Choose two from Athletics, History, Insight, Intimidation, Medicine, Perception, and Persuasion",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_starting_equipment",
+      "name": "Equipment",
+      "description": "You begin the game with 200 gp. You can select your own gear or choose one of the following equipment packages. Also consult the Suggested Equipment section of your chosen background.\n\n- **Skirmisher’s Set (Cost 193 gp):** 6 javelins, longsword, hauberk, light shield, explorer's pack\n- **Soldier's Set (Cost 111 gp):** Battleaxe, scimitar, 2 spears,longbow and quiver with 20 arrows, padded leather, dungeoneer's pack",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_commanding_presence",
+      "name": "Commanding Presence",
+      "description": "Starting at 1st level, you have a Commanding Presence that extends from you in a 10-foot radius.\n\nWhen you take the Attack action, you can forgo making one attack to allow a creature within range of your Commanding Presence to make an attack instead. If the target can hear or see you, it can use its reaction to either cast a cantrip or make one weapon attack.\n\nThe radius of your Commanding Presence increases to 20 feet at 5th level, 30 feet at 10th level, 45 feet at 15th level, and 60 feet at 20th level.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_rallying_surge",
+      "name": "Rallying Surge",
+      "description": "Also starting at 1st level, you can use a bonus action to choose a creature within 30 feet of you. If the target can hear or see you, it regains hit points equal to 1d8 + your marshal level. Once you use this feature, you must finish a long rest before you can use it again\n\nYou can target two creatures simultaneously with this feature at 3rd level, and starting at 7th level you regain use of this feature after finishing a short or long rest",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_combat_maneuvers",
+      "name": "Combat Maneuvers",
+      "description": "At 2nd level, you gain the ability to use combat maneuvers. You gain proficiency in two combat traditions from the following list: Biting Zephyr, Mirror's Glint, Mist and Shade, Rapid Current, Razor's Edge, Sanguine Knot, Spirited Steed, Unending Wheel. You learn two maneuvers of your choice from traditions you are proficient with.\n\nYou gain an exertion pool equal to twice your proficiency bonus, and you regain any spent exertion when you finish a rest. You use your maneuvers by spending points from your exertion pool. The Maneuvers Known column of the Marshal table shows when you learn more maneuvers from a tradition you are proficient with, while the Maneuver Degree column shows the highest-degree maneuver you can select at a given level.\n\nAdditionally, whenever you learn a new maneuver, you can choose one of the maneuvers you know and replace it with another maneuver of the same degree from a tradition you are proficient with.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_lessons_of_war",
+      "name": "Lessons of War",
+      "description": "Also at 2nd level, you learn a lesson of war of your choice. Your lessons are detailed at the end of the class description. The Lessons Known column of the Marshal table shows when you learn more lessons of war.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_marshal_archetype",
+      "name": "Marshal Archetype",
+      "description": "At 3rd level, you choose an archetype that focuses on the military stratagems you devise. Your choice grants you features at 3rd level and again at 7th, 11th, 15th, and 18th level.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_mark_foe",
+      "name": "Mark Foe",
+      "description": "Also at 3rd level, you can use a bonus action to choose a creature you can see within 30 feet. Until the start of your next turn, creatures able to hear or see you gain an expertise die on attacks made against that creature.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_combat_directives",
+      "name": "Combat Directives",
+      "description": "Starting at 5th level, you learn one combat maneuver from the Sanguine Knot tradition. The degree of this maneuver can't be higher than the highest-degree maneuver you can learn. This combat maneuver does not count against the number of combat maneuvers that you know.\n\nIn addition, when a creature makes an attack granted by your Commanding Presence, it can simultaneously use one Sanguine Knot combat maneuver that you know. If the creature does not have any exertion points to spend on combat maneuvers, it does not require exertion points for that use but it can't benefit from Combat Directives again until it finishes a rest.",
+      "gainedAtLevel": 5,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_extra_attack",
+      "name": "Extra Attack",
+      "description": "Starting at 5th level, when you take the Attack action on your turn, you can attack twice instead of once. At 11th level, you can attack three times instead of once.",
+      "gainedAtLevel": 5,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_followers",
+      "name": "Followers",
+      "description": "At 5th level, you gain one inexperienced follower. At 10th, 15th, and 20th level, you gain an additional follower, or one of your followers becomes more experienced. If one of your followers dies, after 1 month you receive word that their replacement is ready to join you.",
+      "gainedAtLevel": 5,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_call_to_arms",
+      "name": "Call to Arms",
+      "description": "Beginning at 6th level, when you roll initiative, you and each creature you choose within your Commanding Presence gains anexpertise die to their initiative roll.\n\nAdditionally, when you roll for initiative, you can switch your result with that of any ally you can see.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_marshal_renown",
+      "name": "Marshal Renown",
+      "description": "At 6th level, you add half your proficiency bonus to your Prestige rating.\n\nIn addition, your reputation strongly affects how you are perceived, and when it becomes known that you are in a settlement, people treat you accordingly. At the Narrator's discretion, there may be settlements (such as an enemy's war camp) where you can't utilize this feature. Choose one of the following:\n\n## Famous\nWhen you arrive in a settlement, after you reveal who you are, local authority figures seek you out to make\n\n## Infamous\nWhen you arrive in a settlement, after you reveal who you are, common folk hurry to get out of your way, and when you corner a commoner to ask about something local, they rapidly tell you whatever details they think you might want to know. In addition, you gain an expertise die on Intimidation checks.\n\n## Maverick\nWhen you arrive in a settlement, after you reveal who you are, the local watch starts keeping an eye on you. Heads of illegal organizations might introduce themselves to you if they have goals well suited to your talents. Additionally, guards expect you're up to no good and are quick to leave their posts to follow you.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_versatile_exploration",
+      "name": "Versatile Exploration",
+      "description": "Also at 6th level, whenever you learn a new lesson of war or replace an existing one, you can instead choose from fighter soldiering knacks.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_spur_ally",
+      "name": "Spur Ally",
+      "description": "Beginning at 9th level, once per long rest, when a creature you can see that can hear or see you fails an ability check or saving throw, you can use your reaction to allow them to reroll the triggering ability check or saving throw.\n\nStarting at 13th level, you regain use of this feature after finishing a short or long rest.",
+      "gainedAtLevel": 9,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_expanded_directives",
+      "name": "Expanded Directives",
+      "description": "Starting at 10th level, your capacity to direct your companions broadens. Choose one tradition that you know combat maneuvers from. You are able to use Combat Directives to grant uses of combat maneuvers from the chosen tradition.\n\nAt 15th level, choose a second tradition that you know combat maneuvers from.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_rouse_the_troops",
+      "name": "Rouse the Troops",
+      "description": "Also starting at 10th level, you can spend 1 minute speaking words of encouragement and support to reinvigorate your companions. Each creature of your choice that can hear or understand you can spend any number of Hit Dice to regain hit points without having to finish a short rest. In addition, each creature spends at least one Hit Die in this way can remove one level of fatigue or strife it is currently suffering. Once a creature has removed a level of fatigue or strife in this way, it can't do so again until it finishes a long rest.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_commanding_demeanor",
+      "name": "Commanding Demeanor",
+      "description": "Starting at 12th level, the lessons you've learned on the battlefield become useful tools beyond the realm of combat. Choose one of the following:\n\n## Calm\nWhen you first meet an NPC, you can choose to remain silent and communicate through nonverbal cues. So long as the NPC has a CR lower than your level, you remain silent for 1 minute, and the NPC stays within sight of you for the duration, they act as if you succeeded on an Intimidation check.\n\nIn addition, you gain an expertise die on Insight checks.\n\n## Resolute\nWhenever you make an Intelligence, Wisdom, or Charisma check against a creature and fail, you gain an expertise die on your next Intelligence, Wisdom, or Charisma check made against that creature.\n\n## Responsive\nWhen you overhear an interesting conversation between NPCs, you can interject so seamlessly and casually that the speakers think they already know you, answering one question you ask before realizing that they don't. In addition, you gain an expertise die on Persuasion checks.",
+      "gainedAtLevel": 12,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_dauntless",
+      "name": "Dauntless",
+      "description": "Starting at 13th level, you and creatures you choose have advantage on saving throws against the charmed or frightened conditions while within your Commanding Presence.",
+      "gainedAtLevel": 13,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_stronghold",
+      "name": "Stronghold",
+      "description": "Also at 13th level, you gain an average, grade 4 stronghold (castle, house, or training hall). Unlike normal strongholds, you can't sell this stronghold",
+      "gainedAtLevel": 13,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_advantageous_action",
+      "name": "Advantageous Action",
+      "description": "Starting at 14th level, you can use the Help action as a bonus action. In addition, when you take the Help action, choose one of the following effects:\n\n- One frightened creature within 30 feet that can hear or see you is no longer frightened.\n- One creature within 5 feet gains temporary hit points equal to your Charisma modifier (minimum 1).\n- You touch a living creature that has 0 hit points. The creature regains 1 hit point.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_greater_stronghold",
+      "name": "Greater Stronghold",
+      "description": "At 16th level, your stronghold is upgraded to grade 5.",
+      "gainedAtLevel": 16,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_critical_weakness",
+      "name": "Critical Weakness",
+      "description": "Beginning at 17th level, you can focus your mind to identify any enemy's weaknesses. Once per rest, you can use a bonus action to choose one creature you can see within 60 feet and expose a flaw in its defenses. Until the end of your next turn, any creature that can hear or see you has advantage on attack rolls made against that creature, and their attacks and spells deal an extra 6 damage to it.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_impresive_reputation",
+      "name": "Impressive Reputation",
+      "description": "Starting at 18th level, you choose one of the following:\n\n## Hero\nNobles and royalty treat you as an equal, granting you free food, lodging, and a place in their court for a number of days up to your marshal level.\n\n## Iconoclast\nWhenever you arrive in a settlement, you are visited by 1d4+1 bards, scholars, and sages who ask you to recount your recent exploits. In exchange, they each either share a piece of information they think might be relevant to your current quest or make an Intelligence, Wisdom, or Charisma check (with a +5 bonus) to answer a specific question on your behalf.\n\n## Slaughterer\nBandit and pirate captains, crimelords, intelligent monsters of ill intent, and even fiends know who you are and that you are a valuable ally, doing their best to persuade you to take up the sword against their enemies. Whenever you encounter such a creature, it spends its first action (even in combat) declaring that it knows of your prowess and offering an alliance.",
+      "gainedAtLevel": 18,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_legendary_commander",
+      "name": "Legendary Commander",
+      "description": "At 20th level, creatures within your Commanding Presence add your Charisma modifier (minimum 1) to saving throws. Additionally, choose one of the following:\n\n## Commander's Expertise\nWhenever a creature uses your Commanding Presence to make an attack or use a combat maneuver, it gains an expertise die. If the combat maneuver has a save DC, it increases by an amount equal to the result of the expertise die. This expertise die can be increased to a maximum of a d12.\n\n## Feedback Loop\nWhenever a creature uses your Commanding Presence and successfully hits a target, you gain a reaction. You must use this reaction before the start of your next turn or it is lost.\n\n## Rapid Deployment\nAfter initiative is rolled and until combat ends, your Speed increases by 20 feet, and creatures you choose that can see or hear you increase their Speed by 20 feet.",
+      "gainedAtLevel": 20,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_supreme_stronghold",
+      "name": "Supreme Stronghold",
+      "description": "Also at 20th level, your stronghold is upgraded to grade 6.",
+      "gainedAtLevel": 20,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    },
+    {
+      "key": "sub_a5e_marshal_a5e_marshal_lessons_of_war_list",
+      "name": "Lessons of War",
+      "description": "When you gain access to a new lesson of war, choose one of the following.\n\n### Exacting\nYou gain proficiency with navigator's tools, or if you're already proficient, an expertise die on checks made using them. When determining the distance you travel while journeying, you can make a DC 10 navigator's tools check to travel an additional number of miles equal to your proficiency bonus.\n\n### Keep Walking\nOnce between long rests, you can choose a number of allies equal to twice your proficiency bonus who can hear or see you. Each ally can travel an additional hour before needing to make a Constitution saving throw for a forced march.\n\n### Lay of the Land\nBy spending 10 minutes observing the area in a 2-mile radius, you can spend 2 exertion points to pick out where there are choke points, large swaths of cover, watercourses, vegetation that can offer concealment, ridgelines, and so on. You gain an expertise die on Engineering and Survival checks made within the area, as well as on checks made to prepare an ambush or realize you are being ambushed.\n\n### Rewarding Repute\nWhenever you visit a settlement, the commoners there tell you all the valuable information they can about their home, including the history of nearby ruins, the general features of the immediate wilderness, and how populated the region is. You gain an expertise die on Nature and Survival checks made within 10 miles of any settlement you have visited.\n\n### Soldier Kitting\nYou and a number of creatures equal to your proficiency bonus can carry one additional bulky item.\n\n### Team Tactics\nWhen more than one creature takes the Help action to aid an ally making an ability check, for each additional creature helping the check is made with a +1 bonus. Only a number of additional creatures equal to half your proficiency bonus are able to Help in this way.\n\n### Teamwork\nWhen you are involved in a group check, all members of the check gain an expertise die. Once you use this feature, you can't do so again until you finish a long rest.",
+      "gainedAtLevel": 1,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "a5e-ag"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "srd-2024_champion",
+  "features": [
+    {
+      "key": "sub_srd-2024_champion_srd_2024_fighter_champion_additional_fighting_style",
+      "name": "Additional Fighting Style",
+      "description": "You gain another Fighting Style feat of your choice.",
+      "gainedAtLevel": 7,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_champion_srd_2024_fighter_champion_heroic_warrior",
+      "name": "Heroic Warrior",
+      "description": "The thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_champion_srd_2024_fighter_champion_improved_critical",
+      "name": "Improved Critical",
+      "description": "Your attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_champion_srd_2024_fighter_champion_remarkable_athlete",
+      "name": "Remarkable Athlete",
+      "description": "Thanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_champion_srd_2024_fighter_champion_superior_critical",
+      "name": "Superior Critical",
+      "description": "Your attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.",
+      "gainedAtLevel": 15,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    },
+    {
+      "key": "sub_srd-2024_champion_srd_2024_fighter_champion_survivor",
+      "name": "Survivor",
+      "description": "You attain the pinnacle of resilience in battle, giving you these benefits.\n\n**Defy Death**. You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n**Heroic Rally**. At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point.",
+      "gainedAtLevel": 18,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "srd-2024"
+    }
+  ]
+}

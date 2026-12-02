@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_fear-breaker",
+  "name": "Fear Breaker",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency with the Victory Pose maneuver and do not have to spend exertion to activate it. In addition, you may use this maneuver with up to three different weapons you select instead of just one, and affect allies within 60 feet.",
+    "An ally affected by your Victory Pose gains an expertise die on their next saving throw against fear, and if they are rattled the condition ends for them."
+  ],
+  "documentKey": "a5e-ag"
+}

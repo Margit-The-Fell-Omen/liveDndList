@@ -1,0 +1,68 @@
+{
+  "key": "toh_catfolk",
+  "name": "Catfolk",
+  "desc": "Your catfolk character has the following traits.",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [
+    "toh_malkin",
+    "toh_pantheran"
+  ],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Dexterity score increases by 2.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Speed",
+      "desc": "Your base walking speed is 30 feet.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Darkvision",
+      "desc": "You have a cat's keen senses, especially in the dark. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Age",
+      "desc": "Catfolk mature at the same rate as humans and can live just past a century.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Alignment",
+      "desc": "Catfolk tend toward two extremes. Some are free-spirited and chaotic, letting impulse and fancy guide their decisions. Others are devoted to duty and personal honor. Typically, catfolk deem concepts such as good and evil as less important than freedom or their oaths.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Size",
+      "desc": "Catfolk have a similar stature to humans but are generally leaner and more muscular. Your size is Medium",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Languages",
+      "desc": "You can speak, read, and write Common.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Cat's Claws",
+      "desc": "Your sharp claws can cut with ease. Your claws are natural melee weapons, which you can use to make unarmed strikes. When you hit with a claw, your claw deals slashing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Hunter's Senses",
+      "desc": "You have proficiency in the Perception and Stealth skills.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

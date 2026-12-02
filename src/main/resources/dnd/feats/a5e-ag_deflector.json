@@ -1,0 +1,12 @@
+{
+  "key": "a5e-ag_deflector",
+  "name": "Deflector",
+  "desc": "When you are wielding a finesse weapon with which you are proficient and would be hit by a melee attack, you can use your reaction to add your proficiency bonus to your Armor Class against that attack.",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "When you are wielding a finesse weapon with which you are proficient and would be hit by a melee attack, you can use your reaction to add your proficiency bonus to your Armor Class against that attack."
+  ],
+  "documentKey": "a5e-ag"
+}

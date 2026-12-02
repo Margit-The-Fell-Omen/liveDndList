@@ -1,0 +1,13 @@
+{
+  "key": "srd-2024_boon-of-truesight",
+  "name": "Boon of Truesight",
+  "desc": "You gain the following benefits.",
+  "type": null,
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Increase one ability score of your choice by 1, to a maximum of 30.",
+    "You have Truesight with a range of 60 feet."
+  ],
+  "documentKey": "srd-2024"
+}

@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_cat-burglar",
+  "features": [
+    {
+      "key": "sub_toh_cat-burglar_toh_cat_burglar_artful_dodger",
+      "name": "Artful Dodger",
+      "description": "At 3rd level, alert to the dangers posed by hidden traps and wards, you have advantage on saving throws made to avoid or resist a trap or a magic effect with a trigger, such as the *glyph of warding* spell, and you have resistance to the damage dealt by such effects.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_cat-burglar_toh_cat_burglar_breaking_and_entering",
+      "name": "Breaking and Entering",
+      "description": "At 13th level, when you make an attack against a door, gate, window, shutters, bars, or similar object or structure that is blocking or barring an egress, you have advantage on the attack roll, and you can add your Sneak Attack damage on a hit. You can choose for this damage to be audible out to a range of 100 feet or to be audible only within 5 feet of the point where you hit the object or structure. Similarly, you can choose for this damage to appear more or less impactful than it actually is, such as neatly carving a hole for you to squeeze through a wall or window or bursting a door off its hinges.\n\nYour expertise at deftly dismantling crafted works extends to constructs and undead. You don't need advantage on the attack roll to use your Sneak Attack feature against constructs and undead. As normal, you can't use Sneak Attack if you have disadvantage on the attack roll.",
+      "gainedAtLevel": 13,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_cat-burglar_toh_cat_burglar_cats_eye",
+      "name": "Cat's Eye",
+      "description": "Starting at 9th level, you have advantage on Wisdom (Perception) or Intelligence (Investigation) checks made to find or disarm traps, locate secret or hidden doors, discern the existence of an illusion, or spot a *glyph of warding*. You can also search for traps while traveling at a normal pace, instead of only while at a slow pace.",
+      "gainedAtLevel": 9,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_cat-burglar_toh_cat_burglar_master_burglar",
+      "name": "Master Burglar",
+      "description": "At 17th level, you can slip past a fire-breathing statue unscathed or tread lightly enough to not set off a pressure plate. The first time on each of your turns 118 that you would trigger a trap or magic effect with a trigger, such as the *glyph of warding* spell, you can choose to not trigger it.\n  As a bonus action, you can choose a number of creatures equal to your proficiency bonus that you can see within 30 feet of you and grant them the effects of this feature for 1 hour. Once you grant this feature to others, you can't do so again until you finish a long rest.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_cat-burglar_toh_cat_burglar_up_over_and_in",
+      "name": "Up, Over, and In",
+      "description": "Beginning when you choose this archetype at 3rd level, you have a climbing speed equal to your walking speed. If you already have a climbing speed equal to or greater than your walking speed, it increases by 5 feet. In addition, when you are falling, you can use your reaction to soften the fall. You reduce the falling damage you take by an amount equal to your proficiency bonus + your rogue level. You don't land prone, unless the damage you take from the fall would reduce you to less than half your hit point maximum.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

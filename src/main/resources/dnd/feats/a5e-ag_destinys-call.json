@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_destinys-call",
+  "name": "Destiny’s Call",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "An ability score of your choice increases by 1.",
+    "When you gain inspiration through your destiny’s source of inspiration, you can choose one party member within 30 feet of you. That party member gains inspiration if they don’t have it already. Once you inspire a party member in this way, you can’t use this feature again on that party member until you finish a long rest."
+  ],
+  "documentKey": "a5e-ag"
+}

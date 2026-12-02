@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_way-of-the-wildcat",
+  "features": [
+    {
+      "key": "sub_toh_way-of-the-wildcat_toh_way_of_the_wildcat_enhanced_agility",
+      "name": "Enhanced Agility",
+      "description": "When you choose this tradition at 3rd level, you gain proficiency in the Acrobatics skill if you don't already have it. When you move at least 10 feet on your turn, you have advantage on the next Dexterity (Acrobatics) check you make before the start of your next turn.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-wildcat_toh_way_of_the_wildcat_feline_reflexes",
+      "name": "Feline Reflexes",
+      "description": "Also at 3rd level, the inner power infusing your reflexes augments your nimbleness and makes it harder to hit you. When a creature you can see misses you with an attack, the next attack against you before the start of your next turn is made with disadvantage. This can happen only once each turn. If you spend 2 ki points when a creature you can see misses you with an attack, you can take the Dodge action as a reaction instead.\n  You can't benefit from this feature if your speed is 0.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-wildcat_toh_way_of_the_wildcat_hundred_step_strike",
+      "name": "Hundred Step Strike",
+      "description": "At 17th level, you can use your Springing Pounce feature as many times each turn as you want, provided you have the movement and attacks to do so. You must still spend 1 ki point each time you channel your momentum into your attack. Each time you move after hitting a creature in this way, you don't provoke opportunity attacks. If you miss an attack, further movement provokes opportunity attacks as normal.\n  If you use Flurry of Blows with Springing Pounce and hit a different creature with each attack, you can make one additional Springing Pounce attack without spending ki, provided you have the movement to do so.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-wildcat_toh_way_of_the_wildcat_improved_feline_reflexes",
+      "name": "Improved Feline Reflexes",
+      "description": "Starting at 11th level, when you take no damage after succeeding on a Dexterity saving throw as a result of the Evasion monk class feature, you can use your reaction to move up to half your speed toward the source of the effect, such as the dragon or spellcaster that exhaled the lightning or cast the *fireball* that you avoided. If you end this movement within 5 feet of the source, you can spend 3 ki points to make one unarmed strike against it.",
+      "gainedAtLevel": 11,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-wildcat_toh_way_of_the_wildcat_springing_pounce",
+      "name": "Springing Pounce",
+      "description": "Starting at 6th level, when you move at least 10 feet straight toward a creature and hit it with an attack on the same turn, you can spend 1 ki point to channel your momentum into your attack, dealing extra damage or pushing the target (your choice). If dealing extra damage, the attack deals extra damage of the weapon's type equal to a roll of your Martial Arts die + your Wisdom modifier. If pushing the target, the target must succeed on a Strength saving throw or be pushed up to 10 feet away from you. If you used Step of the Wind to Dash before making the attack, the target has disadvantage on the saving throw.\n  You can use this feature only once per turn.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 package dev.ushki.livedndlist.dto.dnd.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import dev.ushki.livedndlist.dto.open5e.Open5eDocumentDto;
 import dev.ushki.livedndlist.enums.DndFeatType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
@@ -40,6 +39,6 @@ public class DndFeatResponse {
   private List<String> benefits;
 
   @Schema(description = "Source document metadata")
-  private Open5eDocumentDto document;
+  private DndDocumentResponse document;
 
 }

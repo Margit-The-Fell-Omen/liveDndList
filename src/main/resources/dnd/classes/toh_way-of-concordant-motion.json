@@ -1,0 +1,67 @@
+{
+  "key": "toh_way-of-concordant-motion",
+  "name": "Way of Concordant Motion",
+  "desc": "The monks of Concordant Motion follow a tradition developed and honed by various goblin and kobold clans that favored tactics involving swarming warriors. The tradition combines tactical disciplines designed to encourage groups to work as one unit with practical strategies for enhancing allies. Where many warrior-monks view ki as a power best kept within, the Way of Concordant Motion teaches its followers to project their ki into their allies through ascetic meditation and mental exercises. Followers of this tradition value teamwork and promote functioning as a cohesive whole above any search for triumph or glory.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_monk",
+  "parentClassName": "Monk",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_way-of-concordant-motion_concordant-mind",
+      "name": "Concordant Mind",
+      "desc": "At 17th level, you have mastered the ability to empower your allies with your ki. As an action, you can expend 5 ki points and empower each ally of your choice within 30 feet of you. Each empowered ally immediately gains the benefits of all three of your Cooperative Ki features. This allows each empowered ally to both move and take the Dodge action as a reaction. Once you use this feature, you can't use it again until you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 17,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-concordant-motion_cooperative-ki",
+      "name": "Cooperative Ki",
+      "desc": "Starting when you choose this tradition at 3rd level, when you spend ki on certain features, you can share some of the effects with your allies.\n\n***Flurry of Blows.*** When you spend ki to use Flurry of Blows, you can use a bonus action to empower up to two allies you can see within 30 feet of you instead of making two unarmed strikes. The next time an empowered ally hits a creature with an attack before the start of your next turn, the ally's attack deals extra damage of the attack's type equal to a roll of your Martial Arts die *+* your Wisdom modifier.\n\n***Patient Defense.*** When you spend ki to use Patient Defense, you can spend 1 additional ki point to share this defense with one ally you can see within 30 feet of you. That ally can immediately use the Dodge action as a reaction.\n\n***Step of the Wind.*** When you spend ki to use Step of the Wind, you can spend 1 additional ki point to share your mobility with one ally you can see within 30 feet of you. That ally can use a reaction to immediately move up to half its speed. This movement doesn't provoke opportunity attacks.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-concordant-motion_coordinated-maneuvers",
+      "name": "Coordinated Maneuvers",
+      "desc": "Starting at 11th level, when you use your Cooperative Ki feature to share your Patient Defense or Step of the Wind, you can target a number of allies equal to your proficiency bonus. You must spend 1 ki point for each ally you target.\n  In addition, when you use your Cooperative Ki feature to empower your allies with your Flurry of Blows, you can make two unarmed strikes as part of the same bonus action.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 11,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_way-of-concordant-motion_deflect-strike",
+      "name": "Deflect Strike",
+      "desc": "At 6th level, when an ally you can see within 30 feet is hit by a melee attack, you can spend 2 ki points as a reaction to move up to half your speed toward the ally. If you move to within 5 feet of the ally, the damage the ally takes from the attack is reduced by 1d10 + your Dexterity modifier + your monk level. If this reduces the damage to 0, you can immediately make one unarmed strike against the attacker.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

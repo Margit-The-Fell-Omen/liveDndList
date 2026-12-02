@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_spellsmith",
+  "features": [
+    {
+      "key": "sub_toh_spellsmith_toh_spellsmith_arcane_emendation",
+      "name": "Arcane Emendation",
+      "description": "Beginning when you choose this tradition at 2nd level, you can manipulate the magical energy in scrolls to change the spells written on them. While holding a scroll, you can spend 1 hour for each level of the spell focusing on the magic within the scroll to change the spell on the scroll to another spell. The new spell must be of the same school, must be on the wizard spell list, and must be of the same or lower level than the original spell. If the new spell has any material components with a cost, you must provide those when changing the scroll's original spell to the new spell, and the components are consumed as the new spell's magic overwrites the original spell on the scroll.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_spellsmith_toh_spellsmith_spell_duality",
+      "name": "Spell Duality",
+      "description": "At 14th level, you become a master at manipulating and extending the magical energy of your longlasting spells. You can concentrate on two spells simultaneously. If you cast a third spell that requires concentration, you lose concentration on the oldest spell. When you take damage while concentrating on a spell and must make a Constitution saving throw to maintain concentration, you make one saving throw for each source of damage, as normal. You don't have to make one saving throw for each spell you are maintaining.\n  If you are concentrating on two spells and fail a Constitution saving throw to maintain concentration because of taking damage, you lose concentration on the oldest spell. If you are concentrating on two spells and lose concentration on both spells in 1 round, you suffer one level of exhaustion.",
+      "gainedAtLevel": 14,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_spellsmith_toh_spellsmith_spell_honing",
+      "name": "Spell Honing",
+      "description": "At 6th level, you can hold onto the magic of lasting spells or siphon off some of their magic to amplify spells you cast. If your concentration is broken (willingly or unwillingly), the spell's magic lingers, causing the spell's effects to remain until the end of your next turn.\n  In addition, while concentrating on a spell with a duration of concentration up to 1 minute or concentration up to 10 minutes, you can amplify a wizard spell you cast of 1st level or higher. When you amplify a spell in this way, the duration of the spell on which you are concentrating is reduced by a number of rounds (if the duration is concentration up to 1 minute) or minutes (if the duration is concentration up to 10 minutes) equal to the amplified spell's level. You can choose only one of the following options when amplifying a spell: \n* Increase the saving throw DC by 2 \n* Increase the spell attack bonus by 2 \n* Add your Intelligence modifier to one damage roll of the spell\n  You can amplify a spell this way a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_spellsmith_toh_spellsmith_spell_reversion",
+      "name": "Spell Reversion",
+      "description": "At 10th level, you learn to manipulate the magical energy of spells cast against you. When you must make a saving throw to end an ongoing effect, such as the frightened condition of the fear spell or the slowing effect of a copper dragon's slowing breath, you have advantage on the saving throw.\n  In addition, when an ongoing condition you successfully end on yourself was from a spell cast by a creature you can see, you can use your reaction to force that creature to make the same saving throw against your spell save DC. On a failed save, the creature suffers the effect or condition you just ended on yourself until the end of its next turn. For example, if you succeed on the saving throw to end the paralyzed condition on yourself from the hold person spell cast by a spellcaster you can see, you can force that spellcaster to make a Wisdom saving throw against your spell save DC, and that spellcaster becomes paralyzed until the end of its next turn on a failed save.",
+      "gainedAtLevel": 10,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_spellsmith_toh_spellsmith_spell_transformation",
+      "name": "Spell Transformation",
+      "description": "At 2nd level, you learn to mold the latent magical energy of your spells to cast new spells. While concentrating on a wizard spell that you cast using a spell slot, you can use an action to end your concentration on that spell and use the energy to cast another wizard spell you have prepared without expending a spell slot. The new spell must be half the level (minimum of 1st) of the spell on which you were concentrating, and the new spell's casting time must be 1 action.\n  You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.",
+      "gainedAtLevel": 2,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

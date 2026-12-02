@@ -1,11 +1,9 @@
 package dev.ushki.livedndlist.controller;
 
-import dev.ushki.livedndlist.dto.open5e.sync.SyncResultDto;
-import dev.ushki.livedndlist.dto.open5e.sync.SyncStatusDto;
 import dev.ushki.livedndlist.dto.dnd.request.SpellRequest;
+import dev.ushki.livedndlist.dto.dnd.response.SpellResponse;
 import dev.ushki.livedndlist.dto.response.ApiResponse;
 import dev.ushki.livedndlist.dto.response.PageResponse;
-import dev.ushki.livedndlist.dto.dnd.response.SpellResponse;
 import dev.ushki.livedndlist.enums.SpellSchool;
 import dev.ushki.livedndlist.service.SpellService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,9 +15,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -40,7 +36,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @Tag(name = "Spells", description = "Spell catalog management endpoints")
 @SecurityRequirement(name = "bearerAuth")
-@Slf4j
 public class SpellController {
 
   private final SpellService spellService;
@@ -94,46 +89,6 @@ public class SpellController {
       @Parameter(description = "Spell ID", example = "1", required = true)
       @PathVariable Long id) {
     return ApiResponse.success(spellService.getById(id));
-  }
-
-  @PostMapping("/sync")
-  @Operation(summary = "Sync all spells with Open5e",
-      description = "Get all spells from Open5e API")
-  @ApiResponses(value = {
-      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200",
-          description = "Search results returned"),
-      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401",
-          description = "Unauthorized",
-          content = @Content)
-  })
-  public ApiResponse<SyncResultDto> syncAll() {
-    log.info("Received request to sync all classes");
-    SyncResultDto result = spellService.syncAllSpells();
-    return result.isSuccess() ? ApiResponse.success(result)
-        : ApiResponse.error(result.getMessage(), result);
-  }
-
-  @PostMapping("/sync/async")
-  @Operation(summary = "Sync all spells with Open5e async",
-      description = "Get all spells async from Open5e API")
-  @ApiResponses(value = {
-      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200",
-          description = "Search results returned"),
-      @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401",
-          description = "Unauthorized",
-          content = @Content)
-  })
-  public ApiResponse<SyncResultDto> syncAllAsync() {
-    log.info("Received request to async sync all classes");
-
-    SyncStatusDto status = spellService.getSyncStatus();
-    if (status.isInProgress()) {
-      return ApiResponse.error("Sync already in progress");
-    }
-
-    CompletableFuture.runAsync(spellService::syncAllSpells);
-
-    return ApiResponse.success("Sync started. Check status at: GET /api/sync/classes/status");
   }
 
   @GetMapping("/search")

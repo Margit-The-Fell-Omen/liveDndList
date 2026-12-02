@@ -1,0 +1,135 @@
+{
+  "key": "toh_underfoot",
+  "name": "Underfoot",
+  "desc": "Though most rogues prefer ambushing their opponents from the shadows, erina rogues ambush their opponents from below. These Underfoot use druidic magic and their natural aptitude for burrowing to defend their forest homes. The Underfoot are an elite order of burrow warriors in every erina colony. Using a combination of guerilla attacks and druidic magic, they are a force to be reckoned with, diving into fights nose-forward.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_rogue",
+  "parentClassName": "Rogue",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_underfoot_cantrips",
+      "name": "Cantrips",
+      "desc": "You learn three cantrips: *shillelagh* and two other cantrips of your choice from the druid spell list. You learn another druid cantrip of your choice at 10th level.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_death-from-below",
+      "name": "Death From Below",
+      "desc": "Beginning at 13th level, when you move at least 10 feet underground toward a target, your next attack against the target with your *shillelagh* weapon has advantage.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 13,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_restriction-erina",
+      "name": "Restriction: Erina",
+      "desc": "You can choose this roguish archetype only if you are an erina.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_spell-slots",
+      "name": "Spell Slots",
+      "desc": "The Underfoot Spellcasting table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these spells, you must expend one of these slots at the spell-s level or higher. You regain all expended spell slots when you finish a long rest.\n  For example, if you know the 1st-level spell *longstrider* and have a 1st-level and a 2nd-level spell slot available, you can cast *longstrider* using either slot.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_spellcasting",
+      "name": "Spellcasting",
+      "desc": "When you reach 3rd level, you gain the ability to cast spells drawn from the magic of the wilds.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_spellcasting-ability",
+      "name": "Spellcasting Ability",
+      "desc": "Wisdom is your spellcasting ability for your druid spells. Your magic draws upon your connection with the natural world. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a druid spell you cast and when making an attack roll with one.\n\n**Spell save DC** = 8 + your proficiency bonus + your Wisdom modifier.\n\n**Spell attack modifier** = your proficiency bonus + your Wisdom modifier.\n\n**Underfoot Spellcasting (table)**\n| Rouge Level  | Cantrips Known | Spells Known | 1st | 2nd | 3rd | 4th | \n|--------------|----------------|--------------|-----|-----|-----|-----| \n| 3rd          | 3              | 3              | 2   | -   | -   | -   | \n| 4th          | 3              | 4              | 3   | -   | -   | -   | \n| 5th          | 3              | 4              | 3   | -   | -   | -   | \n| 6th          | 3              | 4              | 3   | -   | -   | -   | \n| 7th          | 3              | 5              | 4   | 2   | -   | -   | \n| 8th          | 3              | 6              | 4   | 2   | -   | -   | \n| 9th          | 3              | 6              | 4   | 2   | -   | -   | \n| 10th         | 4              | 7              | 4   | 3   | -   | -   | \n| 11th         | 4              | 8              | 4   | 3   | -   | -   | \n| 12th         | 4              | 8              | 4   | 3   | -   | -   | \n| 13th         | 4              | 9              | 4   | 3   | 2   | -   | \n| 14th         | 4              | 10             | 4   | 3   | 2   | -   | \n| 15th         | 4              | 10             | 4   | 3   | 2   | -   | \n| 16th         | 4              | 11             | 4   | 3   | 3   | -   | \n| 17th         | 4              | 11             | 4   | 3   | 3   | -   | \n| 18th         | 4              | 11             | 4   | 3   | 3   | -   | \n| 19th         | 4              | 12             | 4   | 3   | 3   | 1   | \n| 20th         | 4              | 13             | 4   | 3   | 3   | 1   |",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_spells-known-of-1st-level-and-higher",
+      "name": "Spells Known of 1st-Level and Higher",
+      "desc": "You know three 1st-level druid spells of your choice, two of which you must choose from the divination and transmutation spells on the druid spell list. The Spells Known column of the Underfoot Spellcasting table shows when you learn more druid spells of 1st level or higher. Each of these spells must be a divination or transmutation spell of your choice and must be of a level for which you have spell slots. The spells you learn at 8th, 14th, and 20th level can be from any school of magic.\n  When you gain a level in this class, you can choose one of the druid spells you know and replace it with another spell from the druid spell list. The new spell must be of a level for which you have spell slots, and it must be a divination or transmutation spell, unless you-re replacing the spell you gained at 3rd, 8th, 14th, or 20th level.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_undermine",
+      "name": "Undermine",
+      "desc": "Beginning at 9th level, you can use your action to dig a hole under a Large or smaller creature within 5 feet of you. That creature must succeed on a Dexterity saving throw (DC = 8 + your proficiency bonus + your Dexterity modifier) or fall prone. If the target fails its saving throw, you can make one weapon attack against that target as a bonus action.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 9,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_versatile-shillelagh",
+      "name": "Versatile Shillelagh",
+      "desc": "Beginning at 3rd level, when you cast *shillelagh*, the spell is modified in the following ways: \n* Its duration increases to 1 hour. \n* The spell ends early only if another creature holds the weapon or if the weapon is more than 5 feet away from you for 1 minute or more. \n* Your Sneak Attack feature can be applied to attack rolls made with your *shillelagh* weapon.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 3,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_underfoot_vicious",
+      "name": "Vicious",
+      "desc": "At 17th level, when you use your Death From Below feature and hit the target with your *shillelagh* weapon, the target is restrained by vegetation and soil until the end of its next turn.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 17,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

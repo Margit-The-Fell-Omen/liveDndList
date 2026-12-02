@@ -1,0 +1,35 @@
+{
+  "key": "toh_favored",
+  "name": "Favored",
+  "desc": "A few special mushroomfolk grow to become shamans, generals, and other types of leaders. Your spores invite cooperation, peace, and healing among your allies. Others look to you for guidance and succor in the harsh underground environs.",
+  "subspecies": true,
+  "parentRaceKey": "toh_mushroomfolk",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Charisma score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Blessed Help",
+      "desc": "Your intuition and connection to your allies allows you to assist and protect them. You know the spare the dying cantrip. When you reach 3rd level, you can cast the bless spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Clan Leader",
+      "desc": "You have proficiency in the Persuasion skill.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Restful Spores",
+      "desc": "If you or any friendly creatures within 30 feet of you regain hit points at the end of a short rest by spending one or more Hit Dice, each of those creatures regains additional hit points equal to your proficiency bonus. Once a creature benefits from your restful spores, it can't do so again until it finishes a long rest.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

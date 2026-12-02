@@ -1,0 +1,41 @@
+{
+  "key": "srd-2024_human",
+  "name": "Human",
+  "desc": "",
+  "subspecies": false,
+  "parentRaceKey": null,
+  "subracesOfThis": [],
+  "documentKey": "srd-2024",
+  "traits": [
+    {
+      "name": "Size",
+      "desc": "Medium (about 4–7 feet tall) or Small (about 2–4 feet tall), chosen when you select this species",
+      "type": "SIZE",
+      "order": 1
+    },
+    {
+      "name": "Speed",
+      "desc": "30 feet",
+      "type": "SPEED",
+      "order": 2
+    },
+    {
+      "name": "Resourceful",
+      "desc": "You gain Heroic Inspiration whenever you finish a Long Rest.",
+      "type": null,
+      "order": 3
+    },
+    {
+      "name": "Skillful",
+      "desc": "You gain proficiency in one skill of your choice.",
+      "type": null,
+      "order": 4
+    },
+    {
+      "name": "Versatile",
+      "desc": "You gain an Origin feat of your choice (see \"Feats\"). Skilled is recommended.",
+      "type": null,
+      "order": 5
+    }
+  ]
+}

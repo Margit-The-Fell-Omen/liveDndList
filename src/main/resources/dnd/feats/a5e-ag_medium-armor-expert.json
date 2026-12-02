@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_medium-armor-expert",
+  "name": "Medium Armor Expert",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "Medium armor doesn’t impose disadvantage on your Dexterity (Stealth) checks.",
+    "When you are wearing medium armor, the maximum Dexterity modifier you can add to your Armor Class increases to 3."
+  ],
+  "documentKey": "a5e-ag"
+}

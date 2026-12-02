@@ -1,0 +1,35 @@
+{
+  "key": "toh_acid-cap",
+  "name": "Acid Cap",
+  "desc": "You were one of the warriors and guardians of your clan, using your strength and acid spores to protect your clanmates and your territory.",
+  "subspecies": true,
+  "parentRaceKey": "toh_mushroomfolk",
+  "subracesOfThis": [],
+  "documentKey": "toh",
+  "traits": [
+    {
+      "name": "Ability Score Increase",
+      "desc": "Your Strength score increases by 1.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Acid Cap Resistance",
+      "desc": "You have resistance to acid damage.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Acid Spores",
+      "desc": "When you are hit by a melee weapon attack within 5 feet of you, you can use your reaction to emit acidic spores. If you do, the attacker takes acid damage equal to half your level (rounded up). You can use your acid spores a number of times equal to your Constitution modifier (a minimum of once). You regain any expended uses when you finish a long rest.",
+      "type": null,
+      "order": null
+    },
+    {
+      "name": "Clan Athlete",
+      "desc": "You have proficiency in the Athletics skill.",
+      "type": null,
+      "order": null
+    }
+  ]
+}

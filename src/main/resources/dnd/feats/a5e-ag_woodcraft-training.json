@@ -1,0 +1,13 @@
+{
+  "key": "a5e-ag_woodcraft-training",
+  "name": "Woodcraft Training",
+  "desc": "",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency with the herbalism kit, navigator’s kit, a simple ranged weapon, or a martial ranged weapon.",
+    "You gain two exploration knacks of your choice from the ranger class."
+  ],
+  "documentKey": "a5e-ag"
+}

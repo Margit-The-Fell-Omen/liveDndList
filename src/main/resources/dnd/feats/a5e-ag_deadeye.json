@@ -1,0 +1,14 @@
+{
+  "key": "a5e-ag_deadeye",
+  "name": "Deadeye",
+  "desc": "Your natural talent or skill makes you lethal with a ranged weapon.",
+  "type": "GENERAL",
+  "hasPrerequisite": false,
+  "prerequisite": null,
+  "benefits": [
+    "You gain proficiency with the Farshot Stance and Ricochet maneuvers, and do not have to spend exertion to activate them.",
+    "Before you make an attack with a ranged weapon you are proficient with, you can choose to take a penalty on the attack roll equal to your proficiency bonus. If the attack hits, you deal extra damage equal to double your proficiency bonus. This extra damage does not double on a critical hit.",
+    "You ignore half cover and three-quarters cover when making a ranged weapon attack."
+  ],
+  "documentKey": "a5e-ag"
+}

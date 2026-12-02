@@ -1,0 +1,51 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_way-of-the-unerring-arrow",
+  "features": [
+    {
+      "key": "sub_toh_way-of-the-unerring-arrow_toh_way_of_the_unerring_arrow_archery_training",
+      "name": "Archery Training",
+      "description": "When you choose this tradition at 3rd level, your particular martial arts training guides you to master the use of bows. The shortbow and longbow are monk weapons for you. Being within 5 feet of a hostile creature doesn't impose disadvantage on your ranged attack rolls with shortbows or longbows.\n  When you make an unarmed strike as a bonus action as part of your Martial Arts feature or as part of a Flurry of Blows, you can choose for the unarmed strike to deal piercing damage as you jab the target with an arrow.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-unerring-arrow_toh_way_of_the_unerring_arrow_flurry_of_deflection",
+      "name": "Flurry of Deflection",
+      "description": "At 3rd level, you get additional reactions equal to your proficiency bonus, but these reactions can be used only for your Deflect Missiles monk class feature. If you reduce the damage of the ranged weapon attack to 0 and the missile can be fired with a shortbow or longbow, you can spend 1 ki point to make a ranged attack with your shortbow or longbow, using the missile you caught as ammunition.\n  At 9th level, when you use Deflect Missiles, the damage you take from the attack is reduced by 2d10 + your Dexterity modifier + your monk level.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-unerring-arrow_toh_way_of_the_unerring_arrow_improbable_shot",
+      "name": "Improbable Shot",
+      "description": "At 17th level, when you use your Needle Eye of Insight feature to ignore cover, you can spend 3 ki points to ignore all forms of cover instead. The arrow even passes through solid barriers, provided you have seen the target within the past minute and it is within your weapon's normal range.\n  Alternatively, you can spend 5 ki points to strike a target you have seen within the past minute that is now on a different plane or in an extradimensional space, such as through the *plane shift* or *rope trick* spells or a phase spider's Ethereal Jaunt trait. If you do so, you can't use this feature in this way again until you finish a long rest.",
+      "gainedAtLevel": 17,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-unerring-arrow_toh_way_of_the_unerring_arrow_needle_eye_of_insight",
+      "name": "Needle Eye of Insight",
+      "description": "At 6th level, your attacks with shortbows and longbows count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage. In addition, when you make a ranged attack with a shortbow or longbow, you can spend 1 ki point to cause your ranged attacks to ignore half cover and three-quarters cover until the start of your next turn.",
+      "gainedAtLevel": 6,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_way-of-the-unerring-arrow_toh_way_of_the_unerring_arrow_steel_rain_blossom",
+      "name": "Steel Rain Blossom",
+      "description": "At 11th level, you can fire arrows in a deadly rain. While wielding a shortbow or longbow, you can use an action to fire an arcing arrow at a point you can see within your weapon's normal range. As the arrow descends onto the point, it magically replicates into dozens of arrows. Each creature within 15 feet of that point must succeed on a Dexterity saving throw or take piercing damage equal to two rolls of your Martial Arts die. A creature behind total cover automatically succeeds on this saving throw. You can increase the steel rain's damage by spending ki points. Each point you spend, to a maximum of 3, increases the damage by one Martial Arts die.\n  In addition, when you would make an unarmed strike as a bonus action as part of your Martial Arts feature or as part of a Flurry of Blows, you can choose to make a ranged attack with a shortbow or longbow instead.",
+      "gainedAtLevel": 11,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+{
+  "key": "srd_cleric",
+  "name": "Cleric",
+  "desc": "",
+  "hitDice": "D8",
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [
+    "CHARISMA",
+    "WISDOM"
+  ],
+  "parentClassKey": null,
+  "parentClassName": null,
+  "documentKey": "srd-2014",
+  "features": [
+    {
+      "key": "srd_cleric_ability-score-improvement",
+      "name": "Ability Score Improvement",
+      "desc": "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 4,
+          "detail": null
+        },
+        {
+          "level": 8,
+          "detail": null
+        },
+        {
+          "level": 16,
+          "detail": null
+        },
+        {
+          "level": 19,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_cleric_cantrips-known",
+      "name": "Cantrips Known",
+      "desc": "[Column data]",
+      "featureType": "CLASS_TABLE_DATA",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "3"
+        },
+        {
+          "level": 2,
+          "columnValue": "3"
+        },
+        {
+          "level": 3,
+          "columnValue": "3"
+        },
+        {
+          "level": 4,
+          "columnValue": "4"
+        },
+        {
+          "level": 5,
+          "columnValue": "4"
+        },
+        {
+          "level": 6,
+          "columnValue": "4"
+        },
+        {
+          "level": 7,
+          "columnValue": "4"
+        },
+        {
+          "level": 8,
+          "columnValue": "4"
+        },
+        {
+          "level": 9,
+          "columnValue": "4"
+        },
+        {
+          "level": 10,
+          "columnValue": "5"
+        },
+        {
+          "level": 11,
+          "columnValue": "5"
+        },
+        {
+          "level": 12,
+          "columnValue": "5"
+        },
+        {
+          "level": 13,
+          "columnValue": "5"
+        },
+        {
+          "level": 14,
+          "columnValue": "5"
+        },
+        {
+          "level": 15,
+          "columnValue": "5"
+        },
+        {
+          "level": 16,
+          "columnValue": "5"
+        },
+        {
+          "level": 17,
+          "columnValue": "5"
+        },
+        {
+          "level": 18,
+          "columnValue": "5"
+        },
+        {
+          "level": 19,
+          "columnValue": "5"
+        },
+        {
+          "level": 20,
+          "columnValue": "5"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_channel-divinity",
+      "name": "Channel Divinity",
+      "desc": "At 2nd level, you gain the ability to channel divine energy directly from your deity, using that energy to fuel magical effects. You start with two such effects: Turn Undead and an effect determined by your domain. Some domains grant you additional effects as you advance in levels, as noted in the domain description.\r\n\r\nWhen you use your Channel Divinity, you choose which effect to create. You must then finish a short or long rest to use your Channel Divinity again.\r\n\r\nSome Channel Divinity effects require saving throws. When you use such an effect from this class, the DC equals your cleric spell save DC.\r\n\r\nBeginning at 6th level, you can use your Channel Divinity twice between rests, and beginning at 18th level, you can use it three times between rests. When you finish a short or long rest, you regain your expended uses.\r\n\r\n### Channel Divinity: Turn Undead\r\n\r\nAs an action, you present your holy symbol and speak a prayer censuring the undead. Each undead that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes any damage.\r\n\r\nA turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": "1/rest"
+        },
+        {
+          "level": 6,
+          "detail": "2/rest"
+        },
+        {
+          "level": 18,
+          "detail": "3/rest"
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_cleric_destroy-undead",
+      "name": "Destroy Undead",
+      "desc": "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold, as shown in the Destroy Undead table. \r\n\r\n### Destroy Undead (table)\r\n\r\n| Cleric Level | Destroys Undead of CR... | \r\n|---|---|\r\n| 5th | 1/2 or lower |\r\n| 8th | 1 or lower |\r\n| 11th | 2 or lower |\r\n| 14th | 3 or lower | \r\n| 17th | 4 or lower |",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 5,
+          "detail": "CR 1/2"
+        },
+        {
+          "level": 8,
+          "detail": "CR 1"
+        },
+        {
+          "level": 11,
+          "detail": "CR 2"
+        },
+        {
+          "level": 14,
+          "detail": "CR 3"
+        },
+        {
+          "level": 17,
+          "detail": "CR 4"
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_cleric_divine-domain",
+      "name": "Divine Domain",
+      "desc": "Choose one domain related to your deity, such as  Life. Each domain is detailed at the end of the class  description, and each one provides examples of gods  associated with it. Your choice grants you domain  spells and other features when you choose it at 1st  level. It also grants you additional ways to use Channel Divinity when you gain that feature at 2nd  level, and additional benefits at 6th, 8th, and 17th  levels.\r\n\r\n### Domain Spells\r\nEach domain has a list of spells—its domain spells—that you gain at the cleric levels noted in the domain  description. Once you gain a domain spell, you always have it prepared, and it doesn’t count against the number of spells you can prepare each day. \r\nIf you have a domain spell that doesn’t appear on the cleric spell list, the spell is nonetheless a cleric spell for you.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_cleric_divine-intervention",
+      "name": "Divine Intervention",
+      "desc": "Beginning at 10th level, you can call on your deity to intervene on your behalf when your need is great.\r\n\r\nImploring your deity's aid requires you to use your action. Describe the assistance you seek, and roll percentile dice. If you roll a number equal to or lower than your cleric level, your deity intervenes. The GM chooses the nature of the intervention; the effect of any cleric spell or cleric domain spell would be appropriate.\r\n\r\nIf your deity intervenes, you can't use this feature again for 7 days. Otherwise, you can use it again after you finish a long rest.\r\n\r\nAt 20th level, your call for intervention succeeds automatically, no roll required.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        },
+        {
+          "level": 20,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_cleric_equipment",
+      "name": "Equipment",
+      "desc": "You start with the following equipment, in addition to the equipment granted by your background:\r\n* (*a*) a mace or (*b*) a warhammer (if proficient)\r\n* (*a*) scale mail, (*b*) leather armor, or (*c*) chain mail (if proficient)\r\n* (*a*) a light crossbow and 20 bolts or (*b*) any simple weapon\r\n* (*a*) a priest’s pack or (*b*) an explorer’s pack\r\n* A shield and a holy symbol",
+      "featureType": "STARTING_EQUIPMENT",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_cleric_proficiencies",
+      "name": "Proficiencies",
+      "desc": "**Armor:** Light armor, medium armor, shields\r\n**Weapons:** Simple weapons\r\n**Tools:** None\r\n**Saving Throws:** Wisdom, Charisma\r\n**Skills:** Choose two from History, Insight, Medicine, Persuasion, and Religion",
+      "featureType": "PROFICIENCIES",
+      "gainedAt": [],
+      "dataForClassTable": []
+    },
+    {
+      "key": "srd_cleric_proficiency-bonus",
+      "name": "Proficiency Bonus",
+      "desc": "[Column data]",
+      "featureType": "PROFICIENCY_BONUS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "+2"
+        },
+        {
+          "level": 2,
+          "columnValue": "+2"
+        },
+        {
+          "level": 3,
+          "columnValue": "+2"
+        },
+        {
+          "level": 4,
+          "columnValue": "+2"
+        },
+        {
+          "level": 5,
+          "columnValue": "+3"
+        },
+        {
+          "level": 6,
+          "columnValue": "+3"
+        },
+        {
+          "level": 7,
+          "columnValue": "+3"
+        },
+        {
+          "level": 8,
+          "columnValue": "+3"
+        },
+        {
+          "level": 9,
+          "columnValue": "+4"
+        },
+        {
+          "level": 10,
+          "columnValue": "+4"
+        },
+        {
+          "level": 11,
+          "columnValue": "+4"
+        },
+        {
+          "level": 12,
+          "columnValue": "+4"
+        },
+        {
+          "level": 13,
+          "columnValue": "+5"
+        },
+        {
+          "level": 14,
+          "columnValue": "+5"
+        },
+        {
+          "level": 15,
+          "columnValue": "+5"
+        },
+        {
+          "level": 16,
+          "columnValue": "+5"
+        },
+        {
+          "level": 17,
+          "columnValue": "+6"
+        },
+        {
+          "level": 18,
+          "columnValue": "+6"
+        },
+        {
+          "level": 19,
+          "columnValue": "+6"
+        },
+        {
+          "level": 20,
+          "columnValue": "+6"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-1st",
+      "name": "1st",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 1,
+          "columnValue": "2"
+        },
+        {
+          "level": 2,
+          "columnValue": "3"
+        },
+        {
+          "level": 3,
+          "columnValue": "4"
+        },
+        {
+          "level": 4,
+          "columnValue": "4"
+        },
+        {
+          "level": 5,
+          "columnValue": "4"
+        },
+        {
+          "level": 6,
+          "columnValue": "4"
+        },
+        {
+          "level": 7,
+          "columnValue": "4"
+        },
+        {
+          "level": 8,
+          "columnValue": "4"
+        },
+        {
+          "level": 9,
+          "columnValue": "4"
+        },
+        {
+          "level": 10,
+          "columnValue": "4"
+        },
+        {
+          "level": 11,
+          "columnValue": "4"
+        },
+        {
+          "level": 12,
+          "columnValue": "4"
+        },
+        {
+          "level": 13,
+          "columnValue": "4"
+        },
+        {
+          "level": 14,
+          "columnValue": "4"
+        },
+        {
+          "level": 15,
+          "columnValue": "4"
+        },
+        {
+          "level": 16,
+          "columnValue": "4"
+        },
+        {
+          "level": 17,
+          "columnValue": "4"
+        },
+        {
+          "level": 18,
+          "columnValue": "4"
+        },
+        {
+          "level": 19,
+          "columnValue": "4"
+        },
+        {
+          "level": 20,
+          "columnValue": "4"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-2nd",
+      "name": "2nd",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 4,
+          "columnValue": "2"
+        },
+        {
+          "level": 4,
+          "columnValue": "3"
+        },
+        {
+          "level": 5,
+          "columnValue": "3"
+        },
+        {
+          "level": 6,
+          "columnValue": "3"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-3rd",
+      "name": "3rd",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 5,
+          "columnValue": "2"
+        },
+        {
+          "level": 6,
+          "columnValue": "3"
+        },
+        {
+          "level": 7,
+          "columnValue": "3"
+        },
+        {
+          "level": 8,
+          "columnValue": "3"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-4th",
+      "name": "4th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 7,
+          "columnValue": "1"
+        },
+        {
+          "level": 8,
+          "columnValue": "2"
+        },
+        {
+          "level": 9,
+          "columnValue": "3"
+        },
+        {
+          "level": 10,
+          "columnValue": "3"
+        },
+        {
+          "level": 11,
+          "columnValue": "3"
+        },
+        {
+          "level": 12,
+          "columnValue": "3"
+        },
+        {
+          "level": 13,
+          "columnValue": "3"
+        },
+        {
+          "level": 14,
+          "columnValue": "3"
+        },
+        {
+          "level": 15,
+          "columnValue": "3"
+        },
+        {
+          "level": 16,
+          "columnValue": "3"
+        },
+        {
+          "level": 17,
+          "columnValue": "3"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-5th",
+      "name": "5th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 9,
+          "columnValue": "1"
+        },
+        {
+          "level": 10,
+          "columnValue": "2"
+        },
+        {
+          "level": 11,
+          "columnValue": "2"
+        },
+        {
+          "level": 12,
+          "columnValue": "2"
+        },
+        {
+          "level": 13,
+          "columnValue": "2"
+        },
+        {
+          "level": 14,
+          "columnValue": "2"
+        },
+        {
+          "level": 15,
+          "columnValue": "2"
+        },
+        {
+          "level": 16,
+          "columnValue": "2"
+        },
+        {
+          "level": 17,
+          "columnValue": "2"
+        },
+        {
+          "level": 18,
+          "columnValue": "3"
+        },
+        {
+          "level": 19,
+          "columnValue": "3"
+        },
+        {
+          "level": 20,
+          "columnValue": "3"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-6th",
+      "name": "6th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 11,
+          "columnValue": "1"
+        },
+        {
+          "level": 12,
+          "columnValue": "1"
+        },
+        {
+          "level": 13,
+          "columnValue": "1"
+        },
+        {
+          "level": 14,
+          "columnValue": "1"
+        },
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "2"
+        },
+        {
+          "level": 20,
+          "columnValue": "2"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-7th",
+      "name": "7th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 13,
+          "columnValue": "1"
+        },
+        {
+          "level": 14,
+          "columnValue": "1"
+        },
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "2"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-8th",
+      "name": "8th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 15,
+          "columnValue": "1"
+        },
+        {
+          "level": 16,
+          "columnValue": "1"
+        },
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "1"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_slots-9th",
+      "name": "9th",
+      "desc": "[Column data]",
+      "featureType": "SPELL_SLOTS",
+      "gainedAt": [],
+      "dataForClassTable": [
+        {
+          "level": 17,
+          "columnValue": "1"
+        },
+        {
+          "level": 18,
+          "columnValue": "1"
+        },
+        {
+          "level": 19,
+          "columnValue": "1"
+        },
+        {
+          "level": 20,
+          "columnValue": "1"
+        }
+      ]
+    },
+    {
+      "key": "srd_cleric_spellcasting",
+      "name": "Spellcasting",
+      "desc": "As a conduit for divine power, you can cast cleric spells.\r\n\r\n###Cantrips\r\n\r\nAt 1st level, you know three cantrips of your choice from the cleric spell list. You learn additional cleric cantrips of your choice at higher levels, as shown in the Cantrips Known column of the Cleric table.\r\nPreparing and Casting Spells\r\n\r\nThe Cleric table shows how many spell slots you have to cast your spells of 1st level and higher. To cast one of these spells, you must expend a slot of the spell's level or higher. You regain all expended spell slots when you finish a long rest.\r\n\r\nYou prepare the list of cleric spells that are available for you to cast, choosing from the cleric spell list. When you do so, choose a number of cleric spells equal to your Wisdom modifier + your cleric level (minimum of one spell). The spells must be of a level for which you have spell slots.\r\n\r\nFor example, if you are a 3rd-level cleric, you have four 1st-level and two 2nd-level spell slots. With a Wisdom of 16, your list of prepared spells can include six spells of 1st or 2nd level, in any combination. If you prepare the 1st-level spell cure wounds, you can cast it using a 1st-level or 2nd-level slot. Casting the spell doesn't remove it from your list of prepared spells.\r\n\r\nYou can change your list of prepared spells when you finish a long rest. Preparing a new list of cleric spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.\r\n\r\n###Spellcasting Ability\r\n\r\nWisdom is your spellcasting ability for your cleric spells. The power of your spells comes from your devotion to your deity. You use your Wisdom whenever a cleric spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a cleric spell you cast and when making an attack roll with one.\r\n\r\n**Spell save DC** = 8 + your proficiency bonus + your Wisdom modifier\r\n\r\n**Spell attack modifier** = your proficiency bonus + your Wisdom modifier\r\n\r\n###Ritual Casting\r\n\r\nYou can cast a cleric spell as a ritual if that spell has the ritual tag and you have the spell prepared.\r\n\r\n###Spellcasting Focus\r\n\r\nYou can use a holy symbol (see chapter 5, “Equipment”) as a spellcasting focus for your cleric spells.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 1,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "sourceType": "CLASS",
+  "sourceKey": "toh_snake-speaker",
+  "features": [
+    {
+      "key": "sub_toh_snake-speaker_toh_snake_speaker_decoy_skin",
+      "name": "Decoy Skin",
+      "description": "Starting at 15th level, you learn to magically shed your skin and use it as an animate decoy. As an action, you can shed your skin, which creates a duplicate of yourself. The duplicate appears in an unoccupied space within 10 feet of you. It looks like you, has your Armor Class and saving throw bonuses, and has hit points equal to three times your ranger level. It lasts for 10 minutes or until it is reduced to 0 hit points.\n  As a bonus action, you can command it to move up to your speed, using any form of movement you possess, but it must remain within 120 feet of you. Your decoy can't take actions or use your class features, but it otherwise moves as directed. While your decoy is within 5 feet of you, its appearance and movements so closely mimic yours that when a creature that can reach you and your decoy makes an attack against you, it has a 50 percent change of hitting your decoy instead.\n  It looks exactly as you looked when you used this feature, and it is a convincing duplicate of you. A creature can discern that it isn't you with a successful Intelligence (Investigation) check against your spell save DC.\nOnce you use this feature, you can't use it again until you finish a long rest.",
+      "gainedAtLevel": 15,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_snake-speaker_toh_snake_speaker_scaly_transition",
+      "name": "Scaly Transition",
+      "description": "Beginning at 3rd level, you can take on limited serpentine aspects. When you finish a long rest, select one of the following features. You gain the benefit of the chosen feature until the next time you finish a long rest. Starting at 11th level, you can select two options when you finish a long rest.\n\n***Bite.*** You develop venomous fangs. When you use the Attack action and attack with a weapon, you can use a bonus action to bite a target within 5 feet of you with your fangs. You are proficient with the fangs, which deal piercing damage equal to 1d4 + your Strength or Dexterity modifier (your choice) plus 1d8 poison damage on a hit.\n\n***Keen Smell.*** Your nose and olfactory organs change to resemble those belonging to a snake. You have advantage on Wisdom (Perception) checks that rely on scent and on Wisdom (Insight) checks.\n\n***Poison Resistance.*** You have resistance to poison damage.\n\n***Scales.*** Scales sprout along your body. When you aren't wearing armor, your AC equals 13 + your Dexterity modifier.\n\n***Serpentine Movement.*** You have a climbing speed of 30 feet.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_snake-speaker_toh_snake_speaker_serpent_shape",
+      "name": "Serpent Shape",
+      "description": "When you reach 7th level, you can use an action to cast *polymorph* on yourself, assuming the shape of a giant constrictor snake, flying snake, or giant poisonous snake. While you are in the form of a snake, you retain your Intelligence, Wisdom, and Charisma scores. Once you use this feature, you can't use it again until you finish a long rest.\n  Starting at 15th level, you retain the benefits of your Scaly Transition feature while in the form of a snake, and you can use this feature twice between rests.",
+      "gainedAtLevel": 7,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_snake-speaker_toh_snake_speaker_sinuous_dance",
+      "name": "Sinuous Dance",
+      "description": "Beginning at 11th level, your physical movements can beguile your enemies and strengthen your magic. You can choose to use Dexterity as your spellcasting ability score instead of Wisdom.\n  In addition, when you cast a spell, you can add your Dexterity and Wisdom modifiers together and use the result as your spellcasting ability modifier when determining the DC or spell attack bonus for that spell. Once you use this feature, you can't use it again until you finish a short or long rest.",
+      "gainedAtLevel": 11,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_snake-speaker_toh_snake_speaker_snake_speaker_magic",
+      "name": "Snake Speaker Magic",
+      "description": "Starting at 3rd level, you learn an additional spell when you reach certain levels in this class, as shown in the Snake Speaker Spells table. The spell counts as a ranger spell for you, but it doesn't count against the number of ranger spells you know.\n\n**Snake Speaker Spells**\n| Ranger Level  | Spells            | \n|---------------|-------------------| \n| 3rd           | *charm person*    | \n| 5th           | *suggestion*      | \n| 9th           | *tongues*         | \n| 13th          | *confusion*       | \n| 17th          | *dominate person* |",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    },
+    {
+      "key": "sub_toh_snake-speaker_toh_snake_speaker_speak_with_snakes",
+      "name": "Speak with Snakes",
+      "description": "Starting at 3rd level, you can comprehend and verbally communicate with snakes. A snake's knowledge and awareness are limited by its Intelligence, but it can give you information about things it has perceived within the last day. You can persuade a snake to perform small favors for you, such as carrying a written message to a nearby companion.",
+      "gainedAtLevel": 3,
+      "prerequisite": null,
+      "displayOrder": 0,
+      "documentKey": "toh"
+    }
+  ]
+}

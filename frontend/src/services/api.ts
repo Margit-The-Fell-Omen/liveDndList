@@ -354,10 +354,10 @@ export const authApi = {
 };
 
 export const referenceDataApi = {
-  getRaces: async (): Promise<Race[]> => fetchWithAuth<Race[]>('/sync/races/list'),
-  getClasses: async (): Promise<CharacterClass[]> => fetchWithAuth<CharacterClass[]>('/sync/classes/list'),
-  getBackgrounds: async (): Promise<Background[]> => fetchWithAuth<Background[]>('/backgrounds/list'),
-  getFeats: async (): Promise<DndFeat[]> => fetchWithAuth<DndFeat[]>('/sync/feat/list'),
+  getRaces: async (): Promise<Race[]> => fetchWithAuth<Race[]>('/catalog/races'),
+  getClasses: async (): Promise<CharacterClass[]> => fetchWithAuth<CharacterClass[]>('/catalog/classes'),
+  getBackgrounds: async (): Promise<Background[]> => fetchWithAuth<Background[]>('/catalog/backgrounds'),
+  getFeats: async (): Promise<DndFeat[]> => fetchWithAuth<DndFeat[]>('/catalog/feats'),
 };
 
 export const charactersApi = {

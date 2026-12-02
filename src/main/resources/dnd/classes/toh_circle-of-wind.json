@@ -1,0 +1,106 @@
+{
+  "key": "toh_circle-of-wind",
+  "name": "Circle of Wind",
+  "desc": "Founded in deserts, badlands, and grasslands, where wind dominates and controls the landscape, the teachings of the Circle of Wind have spread far and wide, like a mighty storm. Druids who follow this circle's teachings embrace the mercurial winds to create several effects.",
+  "hitDice": null,
+  "hitDiceName": null,
+  "hitPointsOn1stLevel": null,
+  "hitPointsOnHigherLevels": null,
+  "savingThrows": [],
+  "parentClassKey": "srd_druid",
+  "parentClassName": "Druid",
+  "documentKey": "toh",
+  "features": [
+    {
+      "key": "toh_circle-of-wind_bonus-cantrip",
+      "name": "Bonus Cantrip",
+      "desc": "At 2nd level when you choose this circle, you learn the *message* cantrip.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_circle-of-wind_circle-spells",
+      "name": "Circle Spells",
+      "desc": "The magic of the wind flows through you, granting access to certain spells. At 3rd, 5th, 7th, and 9th level, you gain access to the spells listed for that level in the Circle of Wind Spells table.\n  Once you gain access to one of these spells, you always have it prepared, and it doesn't count against the number of spells you can prepare each day. If you gain access to a spell that doesn't appear on the druid spell list, the spell is nonetheless a druid spell for you.\n\n**Circle of Wind Spells**\n| Druid Level  | Spells                                                | \n|--------------|-------------------------------------------------------| \n| 3rd          | *blur*, *gust of wind*                                | \n| 5th          | *fly*, *lightning bolt*                               | \n| 7th          | *conjure minor elementals*, *freedom of movement*     | \n| 9th          | *cloudkill*, *conjure elemental* (air elemental only) |",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 9,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_circle-of-wind_comforting-breezes",
+      "name": "Comforting Breezes",
+      "desc": "Beginning at 6th level, as an action, you can summon a gentle breeze that extends in a 30-foot cone from you. Choose a number of targets in the area equal to your Wisdom modifier (minimum of 1). You end one disease or the blinded, deafened, paralyzed, or poisoned condition on each target. Once you use this feature, you can't use it again until you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_circle-of-wind_feathered-form",
+      "name": "Feathered Form",
+      "desc": "Starting at 2nd level, when you use your Wild Shape to magically assume the shape of a beast, it can have a flying speed (you ignore “no flying speed” in the Limitations column of the Beast Shapes table but must abide by the other limitations there).",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 2,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_circle-of-wind_hunger-of-storms-fury",
+      "name": "Hunger of Storm's Fury",
+      "desc": "Beginning at 14th level, when you succeed on a saving throw against a spell or effect that deals lightning damage, you take no damage and instead regain a number of hit points equal to the lightning damage dealt. Once you use this feature, you can't use it again until you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 14,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_circle-of-wind_updraft",
+      "name": "Updraft",
+      "desc": "Also at 6th level, you can expend one use of Wild Shape as a bonus action to summon a powerful wind. You and each creature of your choice within 10 feet of you end the grappled or restrained conditions. You can fly up to 30 feet as part of this bonus action, and each creature that you affect with this wind can use a reaction to fly up to 30 feet. This movement doesn't provoke opportunity attacks.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 6,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    },
+    {
+      "key": "toh_circle-of-wind_vizier-of-the-winds",
+      "name": "Vizier of the Winds",
+      "desc": "Starting at 10th level, you can ask the winds one question, and they whisper secrets back to you. You can cast *commune* without preparing the spell or expending a spell slot. Once you use this feature, you can't use it again until you finish a long rest.",
+      "featureType": "CLASS_LEVEL_FEATURE",
+      "gainedAt": [
+        {
+          "level": 10,
+          "detail": null
+        }
+      ],
+      "dataForClassTable": []
+    }
+  ]
+}
