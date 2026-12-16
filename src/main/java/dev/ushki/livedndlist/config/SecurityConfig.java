@@ -94,7 +94,7 @@ public class SecurityConfig {
             // After permitting the public paths, require authentication for all other /api/v1/ endpoints.
             .requestMatchers("/api/v1/users/me").authenticated()
             .requestMatchers("/api/v1/users", "/api/v1/users/**").hasRole("ADMIN")
-            .requestMatchers("/api/v1/vtm/admin/**").hasRole("ADMIN")
+            .requestMatchers("/api/v1/vtm/admin/**").authenticated()
             .requestMatchers("/api/v1/**").authenticated()
 
             // For any other request not matched above, deny it. This is a secure default.

@@ -26,20 +26,6 @@ function ProtectedRoute({children}: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-function AdminRoute({children}: { children: React.ReactNode }) {
-  const {user, loading} = useAuth();
-
-  if (loading) {
-    return <div>Loading session...</div>;
-  }
-
-  if (!user?.roles?.includes('ROLE_ADMIN')) {
-    return <Navigate to="/" replace/>;
-  }
-
-  return <>{children}</>;
-}
-
 function ProtectedLayout() {
   return (
       <ProtectedRoute>
@@ -62,10 +48,7 @@ function AuthenticatedRoutes() {
         <Route path="/auth" element={<AuthPage/>}/>
         <Route element={<ProtectedLayout/>}>
           <Route path="/" element={<MainPage/>}/>
-          <Route
-              path="/vtm/admin"
-              element={<AdminRoute><VtmDbAdminPage/></AdminRoute>}
-          />
+          <Route path="/vtm/admin" element={<VtmDbAdminPage/>}/>
         </Route>
         <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>
